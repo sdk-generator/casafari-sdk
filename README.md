@@ -64,12 +64,10 @@ Each route is one class under `CasafariSDK\Resources\` (instance) and `CasafariS
 its path; the request body and the query parameters are typed models.
 
 ```php
-use CasafariSDK\GetParams\Api\V1\References\Locations\ByCoordinates;
+use CasafariSDK\Params\Query\Api\V1\References\Locations\ByCoordinates\Get as ByCoordinates;
 use CasafariSDK\Resources\Api\V1\References\Locations\ByCoordinates as LocationByCoordinates;
 
-$params = new ByCoordinates();
-$params->latitude = 41.3874;     // -90..90: a value outside the range is refused when you call, nothing is sent
-$params->longitude = 2.1686;
+$params = new ByCoordinates(latitude: 41.3874, longitude: 2.1686);
 
 $location = $client->resource(LocationByCoordinates::class)->get($params);   // ReferenceLocationV1
 echo $location->name;

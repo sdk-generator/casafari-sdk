@@ -44,10 +44,10 @@ final class Typeahead extends \CasafariSDK\Client
      *
      * Returns location typeahead suggestions within the given country (ES or PT).
      */
-    public function post(?\CasafariSDK\DTOs\Api\LocationsTypeAheadFilterV1 $payload = null): \CasafariSDK\DTOs\Api\TypeAheadV1
+    public function post(\CasafariSDK\DTOs\Api\LocationsTypeAheadFilterV1|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \CasafariSDK\DTOs\Api\TypeAheadV1
     {
         /** @var \CasafariSDK\DTOs\Api\TypeAheadV1 $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 

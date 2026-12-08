@@ -173,9 +173,9 @@ final class Activate extends \CasafariSDK\CasafariAPISDK
      * HMAC-SHA256 signature over the raw request body using the secret from `PUT /crm/webhook`
      * (rotate it via `POST /crm/webhook/rotate-secret`).
      */
-    public static function post(\CasafariSDK\DTOs\AlertsApi\CrmFeedIds\RequestSchema $payload): void
+    public static function post(\CasafariSDK\DTOs\AlertsApi\CrmFeedIds\RequestSchema $body): void
     {
-        self::client()->resource(\CasafariSDK\Resources\AlertsApi\Crm\AlertFeeds\Activate::class)->post($payload);
+        self::client()->resource(\CasafariSDK\Resources\AlertsApi\Crm\AlertFeeds\Activate::class)->post($body);
     }
 
 }

@@ -49,10 +49,10 @@ final class Analysis extends \CasafariSDK\Client
      *
      * Market analysis based on the requested property parameters.
      */
-    public function post(\CasafariSDK\DTOs\MarketAnalyticsApi\Analysis\Request $payload): \CasafariSDK\DTOs\MarketAnalyticsApi\Analysis\Response
+    public function post(\CasafariSDK\DTOs\MarketAnalyticsApi\Analysis\Request $body): \CasafariSDK\DTOs\MarketAnalyticsApi\Analysis\Response
     {
         /** @var \CasafariSDK\DTOs\MarketAnalyticsApi\Analysis\Response $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 

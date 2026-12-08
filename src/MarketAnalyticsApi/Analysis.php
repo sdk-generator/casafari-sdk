@@ -11,9 +11,9 @@ final class Analysis extends \CasafariSDK\CasafariAPISDK
      *
      * Market analysis based on the requested property parameters.
      */
-    public static function post(\CasafariSDK\DTOs\MarketAnalyticsApi\Analysis\Request $payload): \CasafariSDK\DTOs\MarketAnalyticsApi\Analysis\Response
+    public static function post(\CasafariSDK\DTOs\MarketAnalyticsApi\Analysis\Request $body): \CasafariSDK\DTOs\MarketAnalyticsApi\Analysis\Response
     {
-        return self::client()->resource(\CasafariSDK\Resources\MarketAnalyticsApi\Analysis::class)->post($payload);
+        return self::client()->resource(\CasafariSDK\Resources\MarketAnalyticsApi\Analysis::class)->post($body);
     }
 
 }

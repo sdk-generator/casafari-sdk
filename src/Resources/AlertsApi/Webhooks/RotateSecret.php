@@ -39,10 +39,10 @@ final class RotateSecret extends \CasafariSDK\Client
      *
      * Issues a new current signing secret. By default the previous secrets stay valid for a **24-hour grace window** so you can install the new key before removing the old one. Pass `{"immediate": true}` to revoke all previous secrets right away — use this only when a secret is compromised.
      */
-    public function post(\CasafariSDK\DTOs\AlertsApi\RotateSecret\RequestSchema $payload): \CasafariSDK\DTOs\AlertsApi\RotateSecret\ResponseSchema
+    public function post(\CasafariSDK\DTOs\AlertsApi\RotateSecret\RequestSchema $body): \CasafariSDK\DTOs\AlertsApi\RotateSecret\ResponseSchema
     {
         /** @var \CasafariSDK\DTOs\AlertsApi\RotateSecret\ResponseSchema $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 

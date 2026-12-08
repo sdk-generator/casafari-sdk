@@ -11,9 +11,9 @@ final class Feeds extends \CasafariSDK\CasafariAPISDK
      *
      * Returns a paginated list of feeds, sorted newest first. Follow `next_url` directly to get the next page - it is an opaque URL, do not construct it manually.
      */
-    public static function get(?\CasafariSDK\GetParams\AlertsApi\Feeds $params = null): \CasafariSDK\DTOs\AlertsApi\FeedList\ResponseSchema
+    public static function get(?\CasafariSDK\Params\Query\AlertsApi\Feeds\Get $query = null): \CasafariSDK\DTOs\AlertsApi\FeedList\ResponseSchema
     {
-        return self::client()->resource(\CasafariSDK\Resources\AlertsApi\Feeds::class)->get($params);
+        return self::client()->resource(\CasafariSDK\Resources\AlertsApi\Feeds::class)->get($query);
     }
 
     /** POST /alerts-api/feeds [operationId: alerts-api__post__feeds] */
@@ -174,9 +174,9 @@ final class Feeds extends \CasafariSDK\CasafariAPISDK
      * HMAC-SHA256 signature over the raw request body using the secret from `PUT /webhooks`
      * (rotate it via `POST /webhooks/rotate-secret`).
      */
-    public static function post(\CasafariSDK\DTOs\AlertsApi\CreateAlertFeed\RequestSchema $payload): \CasafariSDK\DTOs\AlertsApi\FeedDetail\ResponseSchema
+    public static function post(\CasafariSDK\DTOs\AlertsApi\CreateAlertFeed\RequestSchema $body): \CasafariSDK\DTOs\AlertsApi\FeedDetail\ResponseSchema
     {
-        return self::client()->resource(\CasafariSDK\Resources\AlertsApi\Feeds::class)->post($payload);
+        return self::client()->resource(\CasafariSDK\Resources\AlertsApi\Feeds::class)->post($body);
     }
 
     /** DELETE /alerts-api/feeds/{feed_id} [operationId: alerts-api__delete__feeds__{feed_id}] */
@@ -209,9 +209,9 @@ final class Feeds extends \CasafariSDK\CasafariAPISDK
      *
      * Matching switches to the new filters as soon as the call returns. Alerts already queued for delivery are unaffected and still carry the feed name they matched under.
      */
-    public static function putByFeedId(int $feed_id, \CasafariSDK\DTOs\AlertsApi\CreateAlertFeed\RequestSchema $payload): \CasafariSDK\DTOs\AlertsApi\FeedDetail\ResponseSchema
+    public static function putByFeedId(int $feed_id, \CasafariSDK\DTOs\AlertsApi\CreateAlertFeed\RequestSchema $body): \CasafariSDK\DTOs\AlertsApi\FeedDetail\ResponseSchema
     {
-        return self::client()->resource(\CasafariSDK\Resources\AlertsApi\Feeds::class)->putByFeedId($feed_id, $payload);
+        return self::client()->resource(\CasafariSDK\Resources\AlertsApi\Feeds::class)->putByFeedId($feed_id, $body);
     }
 
 }

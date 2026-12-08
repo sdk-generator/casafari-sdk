@@ -213,9 +213,9 @@ final class Activate extends \CasafariSDK\Client
      * HMAC-SHA256 signature over the raw request body using the secret from `PUT /crm/webhook`
      * (rotate it via `POST /crm/webhook/rotate-secret`).
      */
-    public function post(\CasafariSDK\DTOs\AlertsApi\CrmFeedIds\RequestSchema $payload): void
+    public function post(\CasafariSDK\DTOs\AlertsApi\CrmFeedIds\RequestSchema $body): void
     {
-        $this->executeBody(self::operation(self::POST), $payload);
+        $this->executeInputs(self::operation(self::POST), body: $body);
         return;
     }
 

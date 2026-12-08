@@ -41,7 +41,7 @@ final class Types extends \CasafariSDK\Client
     public function get(): \CasafariSDK\Collections\Api\V1\References\Types\Get\ReferencesTypesCollection
     {
         /** @var \CasafariSDK\Collections\Api\V1\References\Types\Get\ReferencesTypesCollection $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 

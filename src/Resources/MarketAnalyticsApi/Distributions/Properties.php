@@ -57,10 +57,10 @@ final class Properties extends \CasafariSDK\Client
      *
      * Returns the properties lightweight data sample and distribution quartiles.<br>Lightweight data includes only price and location data.
      */
-    public function post(\CasafariSDK\DTOs\MarketAnalyticsApi\PropertiesDistribution\RequestSchema $payload): ?\CasafariSDK\DTOs\MarketAnalyticsApi\PropertiesDistribution\ResponseSchema
+    public function post(\CasafariSDK\DTOs\MarketAnalyticsApi\PropertiesDistribution\RequestSchema $body): ?\CasafariSDK\DTOs\MarketAnalyticsApi\PropertiesDistribution\ResponseSchema
     {
         /** @var ?\CasafariSDK\DTOs\MarketAnalyticsApi\PropertiesDistribution\ResponseSchema $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 

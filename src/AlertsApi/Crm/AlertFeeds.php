@@ -11,9 +11,9 @@ final class AlertFeeds extends \CasafariSDK\CasafariAPISDK
      *
      * Returns the alert feeds of every active agent in your company (and its child companies), newest first. Follow `next_url` directly to get the next page - it is an opaque URL, do not construct it manually.
      */
-    public static function get(?\CasafariSDK\GetParams\AlertsApi\Crm\AlertFeeds $params = null): \CasafariSDK\DTOs\AlertsApi\CrmFeedList\ResponseSchema
+    public static function get(?\CasafariSDK\Params\Query\AlertsApi\Crm\AlertFeeds\Get $query = null): \CasafariSDK\DTOs\AlertsApi\CrmFeedList\ResponseSchema
     {
-        return self::client()->resource(\CasafariSDK\Resources\AlertsApi\Crm\AlertFeeds::class)->get($params);
+        return self::client()->resource(\CasafariSDK\Resources\AlertsApi\Crm\AlertFeeds::class)->get($query);
     }
 
 }

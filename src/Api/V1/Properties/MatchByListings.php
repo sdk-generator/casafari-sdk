@@ -11,12 +11,9 @@ final class MatchByListings extends \CasafariSDK\CasafariAPISDK
      *
      * Returns a mapping properties IDs to listing IDs.
      */
-    public static function post(?\CasafariSDK\DTOs\Api\PropertiesSearchByListingIDsRequestV1 $payload = null): \CasafariSDK\DTOs\Api\PropertiesSearchByListingIDsResponseV1
+    public static function post(\CasafariSDK\DTOs\Api\PropertiesSearchByListingIDsRequestV1|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \CasafariSDK\DTOs\Api\PropertiesSearchByListingIDsResponseV1
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\CasafariSDK\Resources\Api\V1\Properties\MatchByListings::class)->post();
-        }
-        return self::client()->resource(\CasafariSDK\Resources\Api\V1\Properties\MatchByListings::class)->post($payload);
+        return self::client()->resource(\CasafariSDK\Resources\Api\V1\Properties\MatchByListings::class)->post($body);
     }
 
 }

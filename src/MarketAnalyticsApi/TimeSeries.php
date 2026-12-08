@@ -11,9 +11,9 @@ final class TimeSeries extends \CasafariSDK\CasafariAPISDK
      *
      * Returns time series data for the real estate market.<br>Each time series unit includes the interval start date based on the provided `date_interval` and a value corresponding to the selected `data_point`.
      */
-    public static function post(\CasafariSDK\DTOs\MarketAnalyticsApi\TimeSeries\RequestSchema $payload): ?\CasafariSDK\Collections\MarketAnalyticsApi\TimeSeries\Post\MarketAnalyticsApiTimeSeriesCollection
+    public static function post(\CasafariSDK\DTOs\MarketAnalyticsApi\TimeSeries\RequestSchema $body): ?\CasafariSDK\Collections\MarketAnalyticsApi\TimeSeries\Post\MarketAnalyticsApiTimeSeriesCollection
     {
-        return self::client()->resource(\CasafariSDK\Resources\MarketAnalyticsApi\TimeSeries::class)->post($payload);
+        return self::client()->resource(\CasafariSDK\Resources\MarketAnalyticsApi\TimeSeries::class)->post($body);
     }
 
 }

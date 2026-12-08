@@ -11,9 +11,9 @@ final class Agencies extends \CasafariSDK\CasafariAPISDK
      *
      * Returns a list of all possible agencies with user restrictions.
      */
-    public static function get(\CasafariSDK\GetParams\Api\V1\References\Agencies $params): \CasafariSDK\Collections\Api\V1\References\Agencies\Get\ReferencesAgenciesCollection
+    public static function get(?\CasafariSDK\Params\Query\Api\V1\References\Agencies\Get $query = null): \CasafariSDK\Collections\Api\V1\References\Agencies\Get\ReferencesAgenciesCollection
     {
-        return self::client()->resource(\CasafariSDK\Resources\Api\V1\References\Agencies::class)->get($params);
+        return self::client()->resource(\CasafariSDK\Resources\Api\V1\References\Agencies::class)->get($query);
     }
 
 }

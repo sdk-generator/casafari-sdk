@@ -12,12 +12,9 @@ final class SmartLinks extends \CasafariSDK\CasafariAPISDK
      * Generates a smart link that provides detailed property information
      *     with customizable components, branding, and user/company information overrides.
      */
-    public static function post(?\CasafariSDK\DTOs\Api\CreateSmartLinkRequestV1 $payload = null): \CasafariSDK\DTOs\Api\CreateSmartLinkResponseV1
+    public static function post(\CasafariSDK\DTOs\Api\CreateSmartLinkRequestV1|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \CasafariSDK\DTOs\Api\CreateSmartLinkResponseV1
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\CasafariSDK\Resources\Api\V1\Properties\SmartLinks::class)->post();
-        }
-        return self::client()->resource(\CasafariSDK\Resources\Api\V1\Properties\SmartLinks::class)->post($payload);
+        return self::client()->resource(\CasafariSDK\Resources\Api\V1\Properties\SmartLinks::class)->post($body);
     }
 
 }

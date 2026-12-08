@@ -49,10 +49,10 @@ final class Search extends \CasafariSDK\Client
      *
      * Returns comparable properties by the given parameters.
      */
-    public function post(?\CasafariSDK\DTOs\Api\SearchComparablesRequestV1 $payload = null): \CasafariSDK\DTOs\Api\SearchComparablesResponseV1
+    public function post(\CasafariSDK\DTOs\Api\SearchComparablesRequestV1|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \CasafariSDK\DTOs\Api\SearchComparablesResponseV1
     {
         /** @var \CasafariSDK\DTOs\Api\SearchComparablesResponseV1 $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 

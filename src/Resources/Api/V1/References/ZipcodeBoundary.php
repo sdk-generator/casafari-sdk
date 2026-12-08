@@ -44,10 +44,10 @@ final class ZipcodeBoundary extends \CasafariSDK\Client
      *
      * Get zipcode boundary by zipcode and country code.
      */
-    public function post(?\CasafariSDK\DTOs\Api\ZipCodeBoundaryFilterV1 $payload = null): \CasafariSDK\DTOs\Api\ZipCodeBoundaryV1
+    public function post(\CasafariSDK\DTOs\Api\ZipCodeBoundaryFilterV1|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \CasafariSDK\DTOs\Api\ZipCodeBoundaryV1
     {
         /** @var \CasafariSDK\DTOs\Api\ZipCodeBoundaryV1 $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 

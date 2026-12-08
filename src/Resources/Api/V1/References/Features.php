@@ -41,7 +41,7 @@ final class Features extends \CasafariSDK\Client
     public function get(): \CasafariSDK\Collections\Api\V1\References\Features\Get\ReferencesFeaturesCollection
     {
         /** @var \CasafariSDK\Collections\Api\V1\References\Features\Get\ReferencesFeaturesCollection $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 

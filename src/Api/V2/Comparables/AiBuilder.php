@@ -12,12 +12,9 @@ final class AiBuilder extends \CasafariSDK\CasafariAPISDK
      * Initializes an AI Builder session from a saved CMA (valuation) and returns
      *     the generated report ID along with the URL of the AI Builder session.
      */
-    public static function post(?\CasafariSDK\DTOs\Api\AIBuilderRequestV2 $payload = null): \CasafariSDK\DTOs\Api\AIBuilderResponseV2
+    public static function post(\CasafariSDK\DTOs\Api\AIBuilderRequestV2|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \CasafariSDK\DTOs\Api\AIBuilderResponseV2
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\CasafariSDK\Resources\Api\V2\Comparables\AiBuilder::class)->post();
-        }
-        return self::client()->resource(\CasafariSDK\Resources\Api\V2\Comparables\AiBuilder::class)->post($payload);
+        return self::client()->resource(\CasafariSDK\Resources\Api\V2\Comparables\AiBuilder::class)->post($body);
     }
 
 }

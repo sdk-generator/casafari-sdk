@@ -38,10 +38,10 @@ final class Feeds extends \CasafariSDK\Client
      *
      * Returns all alerts feeds for currently authenticated user.
      */
-    public function get(?\CasafariSDK\GetParams\Api\V1\ListingAlerts\Feeds $params = null): \CasafariSDK\Collections\Api\V1\ListingAlerts\Feeds\Get\ListingAlertsFeedsCollection
+    public function get(?\CasafariSDK\Params\Query\Api\V1\ListingAlerts\Feeds\Get $query = null): \CasafariSDK\Collections\Api\V1\ListingAlerts\Feeds\Get\ListingAlertsFeedsCollection
     {
         /** @var \CasafariSDK\Collections\Api\V1\ListingAlerts\Feeds\Get\ListingAlertsFeedsCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -96,10 +96,10 @@ final class Feeds extends \CasafariSDK\Client
      *     [get alerts by feed](/#operation/getAlertsFeed) endpoint
      *     to get alerts filtered by feed filter conditions.
      */
-    public function post(?\CasafariSDK\DTOs\Api\AlertsFeedV1 $payload = null): \CasafariSDK\DTOs\Api\AlertsFeedV1
+    public function post(\CasafariSDK\DTOs\Api\AlertsFeedV1|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \CasafariSDK\DTOs\Api\AlertsFeedV1
     {
         /** @var \CasafariSDK\DTOs\Api\AlertsFeedV1 $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -144,7 +144,7 @@ final class Feeds extends \CasafariSDK\Client
     public function deleteById(string $id): \CasafariSDK\Responses\Api\V1\ListingAlerts\Feeds\ById\Delete
     {
         /** @var \CasafariSDK\Responses\Api\V1\ListingAlerts\Feeds\ById\Delete $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: ['id' => $id]);
         return $result;
     }
 
@@ -191,10 +191,10 @@ final class Feeds extends \CasafariSDK\Client
      *
      * Returns paginated list of alerts (by feed ID) for currently authenticated user.
      */
-    public function getById(string $id, ?\CasafariSDK\GetParams\Api\V1\ListingAlerts\Feeds\ById $params = null): \CasafariSDK\Collections\Api\V1\ListingAlerts\Feeds\ById\Get\FeedsByIdCollection
+    public function getById(string $id, ?\CasafariSDK\Params\Query\Api\V1\ListingAlerts\Feeds\ById\Get $query = null): \CasafariSDK\Collections\Api\V1\ListingAlerts\Feeds\ById\Get\FeedsByIdCollection
     {
         /** @var \CasafariSDK\Collections\Api\V1\ListingAlerts\Feeds\ById\Get\FeedsByIdCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], query: $query);
         return $result;
     }
 

@@ -41,7 +41,7 @@ final class Conditions extends \CasafariSDK\Client
     public function get(): \CasafariSDK\Collections\Api\V1\References\Conditions\Get\ReferencesConditionsCollection
     {
         /** @var \CasafariSDK\Collections\Api\V1\References\Conditions\Get\ReferencesConditionsCollection $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 

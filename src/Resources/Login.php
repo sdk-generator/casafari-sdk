@@ -29,10 +29,10 @@ final class Login extends \CasafariSDK\Client
     /**
      * Login
      */
-    public function post(\CasafariSDK\DTOs\UserManagement\Login\RequestSchema $payload): \CasafariSDK\DTOs\UserManagement\JWTToken\ResponseSchema
+    public function post(\CasafariSDK\DTOs\UserManagement\Login\RequestSchema $body): \CasafariSDK\DTOs\UserManagement\JWTToken\ResponseSchema
     {
         /** @var \CasafariSDK\DTOs\UserManagement\JWTToken\ResponseSchema $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 

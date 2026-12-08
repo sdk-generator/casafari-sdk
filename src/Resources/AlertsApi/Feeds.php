@@ -33,10 +33,10 @@ final class Feeds extends \CasafariSDK\Client
      *
      * Returns a paginated list of feeds, sorted newest first. Follow `next_url` directly to get the next page - it is an opaque URL, do not construct it manually.
      */
-    public function get(?\CasafariSDK\GetParams\AlertsApi\Feeds $params = null): \CasafariSDK\DTOs\AlertsApi\FeedList\ResponseSchema
+    public function get(?\CasafariSDK\Params\Query\AlertsApi\Feeds\Get $query = null): \CasafariSDK\DTOs\AlertsApi\FeedList\ResponseSchema
     {
         /** @var \CasafariSDK\DTOs\AlertsApi\FeedList\ResponseSchema $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -231,10 +231,10 @@ final class Feeds extends \CasafariSDK\Client
      * HMAC-SHA256 signature over the raw request body using the secret from `PUT /webhooks`
      * (rotate it via `POST /webhooks/rotate-secret`).
      */
-    public function post(\CasafariSDK\DTOs\AlertsApi\CreateAlertFeed\RequestSchema $payload): \CasafariSDK\DTOs\AlertsApi\FeedDetail\ResponseSchema
+    public function post(\CasafariSDK\DTOs\AlertsApi\CreateAlertFeed\RequestSchema $body): \CasafariSDK\DTOs\AlertsApi\FeedDetail\ResponseSchema
     {
         /** @var \CasafariSDK\DTOs\AlertsApi\FeedDetail\ResponseSchema $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -274,7 +274,7 @@ final class Feeds extends \CasafariSDK\Client
     public function deleteByFeedId(int $feed_id): \CasafariSDK\DTOs\AlertsApi\Success\ResponseSchema
     {
         /** @var \CasafariSDK\DTOs\AlertsApi\Success\ResponseSchema $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_FEED_ID), path: ['feed_id' => $feed_id]);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_FEED_ID), path: ['feed_id' => $feed_id]);
         return $result;
     }
 
@@ -314,7 +314,7 @@ final class Feeds extends \CasafariSDK\Client
     public function getByFeedId(int $feed_id): \CasafariSDK\DTOs\AlertsApi\FeedDetail\ResponseSchema
     {
         /** @var \CasafariSDK\DTOs\AlertsApi\FeedDetail\ResponseSchema $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_FEED_ID), path: ['feed_id' => $feed_id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_FEED_ID), path: ['feed_id' => $feed_id]);
         return $result;
     }
 
@@ -359,10 +359,10 @@ final class Feeds extends \CasafariSDK\Client
      *
      * Matching switches to the new filters as soon as the call returns. Alerts already queued for delivery are unaffected and still carry the feed name they matched under.
      */
-    public function putByFeedId(int $feed_id, \CasafariSDK\DTOs\AlertsApi\CreateAlertFeed\RequestSchema $payload): \CasafariSDK\DTOs\AlertsApi\FeedDetail\ResponseSchema
+    public function putByFeedId(int $feed_id, \CasafariSDK\DTOs\AlertsApi\CreateAlertFeed\RequestSchema $body): \CasafariSDK\DTOs\AlertsApi\FeedDetail\ResponseSchema
     {
         /** @var \CasafariSDK\DTOs\AlertsApi\FeedDetail\ResponseSchema $result */
-        $result = $this->executeBody(self::operation(self::PUT_BY_FEED_ID), $payload, path: ['feed_id' => $feed_id]);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_FEED_ID), path: ['feed_id' => $feed_id], body: $body);
         return $result;
     }
 

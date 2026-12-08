@@ -13,9 +13,9 @@ final class Deactivate extends \CasafariSDK\CasafariAPISDK
      *
      * All-or-nothing request. If any feed ID in `feed_ids` doesn't exist in your company, the API returns 404 with `"detail": "Feeds not found."` and no feeds are deactivated, including the valid ones. Send only the IDs of existing feeds.
      */
-    public static function post(\CasafariSDK\DTOs\AlertsApi\CrmFeedIds\RequestSchema $payload): void
+    public static function post(\CasafariSDK\DTOs\AlertsApi\CrmFeedIds\RequestSchema $body): void
     {
-        self::client()->resource(\CasafariSDK\Resources\AlertsApi\Crm\AlertFeeds\Deactivate::class)->post($payload);
+        self::client()->resource(\CasafariSDK\Resources\AlertsApi\Crm\AlertFeeds\Deactivate::class)->post($body);
     }
 
 }

@@ -38,10 +38,11 @@ final class ByCoordinates extends \CasafariSDK\Client
      *
      * Returns a location for the given coordinates with user restrictions.
      */
-    public function get(\CasafariSDK\GetParams\Api\V1\References\Locations\ByCoordinates $params): \CasafariSDK\DTOs\Api\ReferenceLocationV1
+    public function get(?\CasafariSDK\Params\Query\Api\V1\References\Locations\ByCoordinates\Get $query = null): \CasafariSDK\DTOs\Api\ReferenceLocationV1
     {
+        if ($query === null) { throw new \InvalidArgumentException('Required query parameters are absent.'); }
         /** @var \CasafariSDK\DTOs\Api\ReferenceLocationV1 $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
