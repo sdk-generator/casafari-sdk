@@ -49,10 +49,10 @@ final class Update extends \CasafariSDK\Client
      *
      * Update alerts feed by id.
      */
-    public function put(string $id, ?\CasafariSDK\DTOs\Api\AlertsFeedV1 $payload = null): \CasafariSDK\DTOs\Api\AlertsFeedV1
+    public function put(string $id, \CasafariSDK\DTOs\Api\AlertsFeedV1|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \CasafariSDK\DTOs\Api\AlertsFeedV1
     {
         /** @var \CasafariSDK\DTOs\Api\AlertsFeedV1 $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::PUT), $payload, path: ['id' => $id]) : $this->executeArguments(self::operation(self::PUT), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::PUT), path: ['id' => $id], body: $body);
         return $result;
     }
 

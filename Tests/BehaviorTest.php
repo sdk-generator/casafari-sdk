@@ -8,7 +8,7 @@ use CasafariSDK\Configuration;
 use CasafariSDK\DTOs\Api\ReferenceLocationV1;
 use CasafariSDK\DTOs\Api\TypesV1;
 use CasafariSDK\DTOs\UserManagement\Login\RequestSchema;
-use CasafariSDK\GetParams\Api\V1\References\Locations\ByCoordinates;
+use CasafariSDK\Params\Query\Api\V1\References\Locations\ByCoordinates\Get as ByCoordinates;
 use CasafariSDK\Middlewares\EchoMiddleware;
 use CasafariSDK\Middlewares\LogMiddleware;
 use CasafariSDK\Resources\Api\V1\References\Locations\ByCoordinates as ByCoordinatesResource;
@@ -143,9 +143,7 @@ final class BehaviorTest extends TestCase
     {
         $history = [];
         $client = Client::connect(self::configuration([self::json('{"administrative_level":"city","location_id":7,"locations_structure":[],"name":"Barcelona","parent_id":3}')], $history));
-        $params = new ByCoordinates();
-        $params->latitude = 41.3874;
-        $params->longitude = 2.1686;
+        $params = new ByCoordinates(latitude: 41.3874, longitude: 2.1686);
 
         $location = $client->resource(ByCoordinatesResource::class)->get($params);
 

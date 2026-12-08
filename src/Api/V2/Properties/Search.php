@@ -11,9 +11,9 @@ final class Search extends \CasafariSDK\CasafariAPISDK
      *
      * Search properties.
      */
-    public static function post(?\CasafariSDK\PostParams\Api\V2\Properties\Search $params = null): \CasafariSDK\Collections\Api\V2\Properties\Search\Post\PropertiesSearchCollection
+    public static function post(\CasafariSDK\DTOs\Api\PropertiesSearchRequestV2|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\CasafariSDK\Params\Query\Api\V2\Properties\Search\Post $query = null): \CasafariSDK\Collections\Api\V2\Properties\Search\Post\PropertiesSearchCollection
     {
-        return self::client()->resource(\CasafariSDK\Resources\Api\V2\Properties\Search::class)->post($params);
+        return self::client()->resource(\CasafariSDK\Resources\Api\V2\Properties\Search::class)->post($body, $query);
     }
 
 }

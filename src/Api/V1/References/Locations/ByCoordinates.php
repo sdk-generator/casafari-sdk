@@ -11,9 +11,9 @@ final class ByCoordinates extends \CasafariSDK\CasafariAPISDK
      *
      * Returns a location for the given coordinates with user restrictions.
      */
-    public static function get(\CasafariSDK\GetParams\Api\V1\References\Locations\ByCoordinates $params): \CasafariSDK\DTOs\Api\ReferenceLocationV1
+    public static function get(?\CasafariSDK\Params\Query\Api\V1\References\Locations\ByCoordinates\Get $query = null): \CasafariSDK\DTOs\Api\ReferenceLocationV1
     {
-        return self::client()->resource(\CasafariSDK\Resources\Api\V1\References\Locations\ByCoordinates::class)->get($params);
+        return self::client()->resource(\CasafariSDK\Resources\Api\V1\References\Locations\ByCoordinates::class)->get($query);
     }
 
 }

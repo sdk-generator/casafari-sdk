@@ -49,10 +49,10 @@ final class ComparablesPrices extends \CasafariSDK\Client
      *
      * Returns estimated prices by the given parameters.
      */
-    public function post(?\CasafariSDK\DTOs\Api\ComparablesPricesRequestV1 $payload = null): \CasafariSDK\DTOs\Api\ComparablesPricesV1
+    public function post(\CasafariSDK\DTOs\Api\ComparablesPricesRequestV1|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \CasafariSDK\DTOs\Api\ComparablesPricesV1
     {
         /** @var \CasafariSDK\DTOs\Api\ComparablesPricesV1 $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 

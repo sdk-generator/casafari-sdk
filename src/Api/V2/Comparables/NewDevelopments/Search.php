@@ -14,12 +14,9 @@ final class Search extends \CasafariSDK\CasafariAPISDK
      *     `include_gap: true` to get the ND vs resale asking-price gap per m². The regular
      *     `POST api/v2/comparables/search` endpoint remains resale-only.
      */
-    public static function post(?\CasafariSDK\DTOs\Api\SearchNewDevelopmentComparablesRequestV2 $payload = null): \CasafariSDK\DTOs\Api\SearchNewDevelopmentComparablesResponseV2
+    public static function post(\CasafariSDK\DTOs\Api\SearchNewDevelopmentComparablesRequestV2|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \CasafariSDK\DTOs\Api\SearchNewDevelopmentComparablesResponseV2
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\CasafariSDK\Resources\Api\V2\Comparables\NewDevelopments\Search::class)->post();
-        }
-        return self::client()->resource(\CasafariSDK\Resources\Api\V2\Comparables\NewDevelopments\Search::class)->post($payload);
+        return self::client()->resource(\CasafariSDK\Resources\Api\V2\Comparables\NewDevelopments\Search::class)->post($body);
     }
 
 }

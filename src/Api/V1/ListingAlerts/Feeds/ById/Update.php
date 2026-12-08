@@ -11,12 +11,9 @@ final class Update extends \CasafariSDK\CasafariAPISDK
      *
      * Update alerts feed by id.
      */
-    public static function put(string $id, ?\CasafariSDK\DTOs\Api\AlertsFeedV1 $payload = null): \CasafariSDK\DTOs\Api\AlertsFeedV1
+    public static function put(string $id, \CasafariSDK\DTOs\Api\AlertsFeedV1|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \CasafariSDK\DTOs\Api\AlertsFeedV1
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\CasafariSDK\Resources\Api\V1\ListingAlerts\Feeds\ById\Update::class)->put($id);
-        }
-        return self::client()->resource(\CasafariSDK\Resources\Api\V1\ListingAlerts\Feeds\ById\Update::class)->put($id, $payload);
+        return self::client()->resource(\CasafariSDK\Resources\Api\V1\ListingAlerts\Feeds\ById\Update::class)->put($id, $body);
     }
 
 }

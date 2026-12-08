@@ -11,9 +11,9 @@ final class Sources extends \CasafariSDK\CasafariAPISDK
      *
      * Returns a list of all domains for the requested location.
      */
-    public static function get(\CasafariSDK\GetParams\Api\V1\References\Sources $params): \CasafariSDK\Collections\Api\V1\References\Sources\Get\ReferencesSourcesCollection
+    public static function get(?\CasafariSDK\Params\Query\Api\V1\References\Sources\Get $query = null): \CasafariSDK\Collections\Api\V1\References\Sources\Get\ReferencesSourcesCollection
     {
-        return self::client()->resource(\CasafariSDK\Resources\Api\V1\References\Sources::class)->get($params);
+        return self::client()->resource(\CasafariSDK\Resources\Api\V1\References\Sources::class)->get($query);
     }
 
 }

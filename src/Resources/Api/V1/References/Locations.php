@@ -44,10 +44,10 @@ final class Locations extends \CasafariSDK\Client
      *
      * Returns a list of all possible locations with user restrictions.
      */
-    public function post(?\CasafariSDK\DTOs\Api\GetLocationsV1 $payload = null): \CasafariSDK\DTOs\Api\LocationsV1
+    public function post(\CasafariSDK\DTOs\Api\GetLocationsV1|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \CasafariSDK\DTOs\Api\LocationsV1
     {
         /** @var \CasafariSDK\DTOs\Api\LocationsV1 $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 

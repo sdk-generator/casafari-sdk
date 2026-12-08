@@ -57,10 +57,10 @@ final class Bedrooms extends \CasafariSDK\Client
      *
      * Returns property distribution based on the number of bedrooms.<br>Each distribution unit includes the bedroom count, number of matching properties, and related analysis.
      */
-    public function post(\CasafariSDK\DTOs\MarketAnalyticsApi\BedroomsDistribution\RequestSchema $payload): ?\CasafariSDK\Collections\MarketAnalyticsApi\Distributions\Bedrooms\Post\DistributionsBedroomsCollection
+    public function post(\CasafariSDK\DTOs\MarketAnalyticsApi\BedroomsDistribution\RequestSchema $body): ?\CasafariSDK\Collections\MarketAnalyticsApi\Distributions\Bedrooms\Post\DistributionsBedroomsCollection
     {
         /** @var ?\CasafariSDK\Collections\MarketAnalyticsApi\Distributions\Bedrooms\Post\DistributionsBedroomsCollection $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 

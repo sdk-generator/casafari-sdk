@@ -33,10 +33,10 @@ final class AlertFeeds extends \CasafariSDK\Client
      *
      * Returns the alert feeds of every active agent in your company (and its child companies), newest first. Follow `next_url` directly to get the next page - it is an opaque URL, do not construct it manually.
      */
-    public function get(?\CasafariSDK\GetParams\AlertsApi\Crm\AlertFeeds $params = null): \CasafariSDK\DTOs\AlertsApi\CrmFeedList\ResponseSchema
+    public function get(?\CasafariSDK\Params\Query\AlertsApi\Crm\AlertFeeds\Get $query = null): \CasafariSDK\DTOs\AlertsApi\CrmFeedList\ResponseSchema
     {
         /** @var \CasafariSDK\DTOs\AlertsApi\CrmFeedList\ResponseSchema $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 

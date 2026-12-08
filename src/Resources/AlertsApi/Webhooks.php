@@ -52,10 +52,10 @@ final class Webhooks extends \CasafariSDK\Client
      *
      * A signing secret is provisioned on the first call and returned in `secret` **once**; later calls return `secret: null`. Lost it? Use `POST /webhooks/rotate-secret`.
      */
-    public function put(\CasafariSDK\DTOs\AlertsApi\SetWebhook\RequestSchema $payload): \CasafariSDK\DTOs\AlertsApi\SetWebhook\ResponseSchema
+    public function put(\CasafariSDK\DTOs\AlertsApi\SetWebhook\RequestSchema $body): \CasafariSDK\DTOs\AlertsApi\SetWebhook\ResponseSchema
     {
         /** @var \CasafariSDK\DTOs\AlertsApi\SetWebhook\ResponseSchema $result */
-        $result = $this->executeBody(self::operation(self::PUT), $payload);
+        $result = $this->executeInputs(self::operation(self::PUT), body: $body);
         return $result;
     }
 

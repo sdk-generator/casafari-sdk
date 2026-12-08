@@ -1,8 +1,6 @@
 # Releasing Casafari SDK
 
-**Current public baseline:** [v0.1.0](https://github.com/sdk-generator/casafari-sdk/releases/tag/v0.1.0)
-at commit `121295207bc8b6f3d2a003413dee8a20ba4d81ae`.
-It was tagged and released manually. It must never be retagged or overwritten.
+The root `VERSION` file records the release version. Use `composer regenerate` to rebuild from the saved OpenAPI contract with the generator in Composer's development dependencies.
 
 - Package: https://packagist.org/packages/sdk-generator/casafari-sdk
 - Default branch: `master` (protected)
@@ -36,14 +34,11 @@ after** a pull request changing the root `VERSION` file merges to `master`.
 6. Verify the new tag and release in GitHub, then verify synchronization
    at https://packagist.org/packages/sdk-generator/casafari-sdk.
    If webhook sync is delayed, use Packagist's Update action.
-7. Smoke-test installation in a clean PHP 8.3+ consumer project:
+7. Smoke-test installation in a clean PHP 8.4+ consumer project:
    
    ```sh
-   composer require sdk-generator/casafari-sdk:^0.1
+   composer require sdk-generator/casafari-sdk
    ```
-
-The first merge that introduces `VERSION=0.1.0` does **not** recreate
-`v0.1.0`: the workflow detects the existing tag and leaves it alone.
 
 ## Library-specific points
 

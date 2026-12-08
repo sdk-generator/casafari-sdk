@@ -38,10 +38,11 @@ final class Sources extends \CasafariSDK\Client
      *
      * Returns a list of all domains for the requested location.
      */
-    public function get(\CasafariSDK\GetParams\Api\V1\References\Sources $params): \CasafariSDK\Collections\Api\V1\References\Sources\Get\ReferencesSourcesCollection
+    public function get(?\CasafariSDK\Params\Query\Api\V1\References\Sources\Get $query = null): \CasafariSDK\Collections\Api\V1\References\Sources\Get\ReferencesSourcesCollection
     {
+        if ($query === null) { throw new \InvalidArgumentException('Required query parameters are absent.'); }
         /** @var \CasafariSDK\Collections\Api\V1\References\Sources\Get\ReferencesSourcesCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 

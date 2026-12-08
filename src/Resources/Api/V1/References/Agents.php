@@ -38,10 +38,11 @@ final class Agents extends \CasafariSDK\Client
      *
      * Returns a list of all possible agents with user restrictions.
      */
-    public function get(\CasafariSDK\GetParams\Api\V1\References\Agents $params): \CasafariSDK\Collections\Api\V1\References\Agents\Get\ReferencesAgentsCollection
+    public function get(?\CasafariSDK\Params\Query\Api\V1\References\Agents\Get $query = null): \CasafariSDK\Collections\Api\V1\References\Agents\Get\ReferencesAgentsCollection
     {
+        if ($query === null) { throw new \InvalidArgumentException('Required query parameters are absent.'); }
         /** @var \CasafariSDK\Collections\Api\V1\References\Agents\Get\ReferencesAgentsCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 

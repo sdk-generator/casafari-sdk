@@ -22,7 +22,7 @@ final class RefreshToken extends \CasafariSDK\Client
     public function get(): \CasafariSDK\DTOs\UserManagement\JWTRefreshToken\ResponseSchema
     {
         /** @var \CasafariSDK\DTOs\UserManagement\JWTRefreshToken\ResponseSchema $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 

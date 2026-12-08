@@ -9,9 +9,9 @@ final class Login extends \CasafariSDK\CasafariAPISDK
     /**
      * Login
      */
-    public static function post(\CasafariSDK\DTOs\UserManagement\Login\RequestSchema $payload): \CasafariSDK\DTOs\UserManagement\JWTToken\ResponseSchema
+    public static function post(\CasafariSDK\DTOs\UserManagement\Login\RequestSchema $body): \CasafariSDK\DTOs\UserManagement\JWTToken\ResponseSchema
     {
-        return self::client()->resource(\CasafariSDK\Resources\Login::class)->post($payload);
+        return self::client()->resource(\CasafariSDK\Resources\Login::class)->post($body);
     }
 
 }
