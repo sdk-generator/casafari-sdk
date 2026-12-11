@@ -21,39 +21,39 @@ final class FeaturesDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Property characteristics.
      */
-    public ?\CasafariSDK\Collections\Api\SearchNewDevelopmentComparablesResponseV2\ResultsItem\Features\CharacteristicsCollection $characteristics;
+    public ?\CasafariSDK\Collections\CharacteristicEnumArray $characteristics;
     /**
      * Cardinal direction the property faces. <br/><strong>This field is deprecated and will be removed in the next major update.</strong><br/><strong>Please, use `directions` field instead.</strong>
      */
-    public ?\CasafariSDK\Enums\Api\SearchNewDevelopmentComparablesResponseV2\ResultsItem\Features\DirectionEnum $direction;
+    public ?\CasafariSDK\Enums\DirectionEnum $direction;
     /**
      * List of cardinal directions the property faces.
      */
-    public ?\CasafariSDK\Collections\Api\SearchNewDevelopmentComparablesResponseV2\ResultsItem\Features\DirectionsCollection $directions;
+    public ?\CasafariSDK\Collections\DirectionEnumArray $directions;
     /**
      * Floor type.
      */
-    public ?\CasafariSDK\Enums\Api\SearchNewDevelopmentComparablesResponseV2\ResultsItem\Features\FloorEnum $floor;
+    public ?\CasafariSDK\Enums\FloorCategoryEnum $floor;
     /**
      * Property view orientation.
      */
-    public ?\CasafariSDK\Enums\Api\SearchNewDevelopmentComparablesResponseV2\ResultsItem\Features\OrientationEnum $orientation;
+    public ?\CasafariSDK\Enums\OrientationEnum $orientation;
     /**
      * View from the property. <br/><strong>This field is deprecated and will be removed in the next major update.</strong><br/><strong>Please, use `views` field instead.</strong>
      */
-    public ?\CasafariSDK\Enums\Api\SearchNewDevelopmentComparablesResponseV2\ResultsItem\Features\ViewEnum $view;
+    public ?\CasafariSDK\Enums\ViewEnum $view;
     /**
      * List of views from the property.
      */
-    public ?\CasafariSDK\Collections\Api\SearchNewDevelopmentComparablesResponseV2\ResultsItem\Features\ViewsCollection $views;
+    public ?\CasafariSDK\Collections\ViewEnumArray $views;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'direction' => $value === null || is_string($value) ? $this->direction = $value === null ? null : \CasafariSDK\Enums\Api\SearchNewDevelopmentComparablesResponseV2\ResultsItem\Features\DirectionEnum::from($value) : parent::assignMember($name, $value),
-            'floor' => $value === null || is_string($value) ? $this->floor = $value === null ? null : \CasafariSDK\Enums\Api\SearchNewDevelopmentComparablesResponseV2\ResultsItem\Features\FloorEnum::from($value) : parent::assignMember($name, $value),
-            'orientation' => $value === null || is_string($value) ? $this->orientation = $value === null ? null : \CasafariSDK\Enums\Api\SearchNewDevelopmentComparablesResponseV2\ResultsItem\Features\OrientationEnum::from($value) : parent::assignMember($name, $value),
-            'view' => $value === null || is_string($value) ? $this->view = $value === null ? null : \CasafariSDK\Enums\Api\SearchNewDevelopmentComparablesResponseV2\ResultsItem\Features\ViewEnum::from($value) : parent::assignMember($name, $value),
+            'direction' => $value === null || is_string($value) ? $this->direction = $value === null ? null : \CasafariSDK\Enums\DirectionEnum::from($value) : parent::assignMember($name, $value),
+            'floor' => $value === null || is_string($value) ? $this->floor = $value === null ? null : \CasafariSDK\Enums\FloorCategoryEnum::from($value) : parent::assignMember($name, $value),
+            'orientation' => $value === null || is_string($value) ? $this->orientation = $value === null ? null : \CasafariSDK\Enums\OrientationEnum::from($value) : parent::assignMember($name, $value),
+            'view' => $value === null || is_string($value) ? $this->view = $value === null ? null : \CasafariSDK\Enums\ViewEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

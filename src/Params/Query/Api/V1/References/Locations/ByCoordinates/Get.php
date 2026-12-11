@@ -9,13 +9,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     'latitude',
     'longitude',
 ];
-    public const array OPERATION_FIELDS = [
-    'query' => [
-        'lang' => 'lang',
-        'latitude' => 'latitude',
-        'longitude' => 'longitude',
-    ],
-];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array VALIDATION = [
     'latitude' => [

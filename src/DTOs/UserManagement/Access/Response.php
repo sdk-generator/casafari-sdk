@@ -24,14 +24,14 @@ final class Response extends \SDKGenerator\Runtime\DTO
     ],
 ];
 
-    public \CasafariSDK\Collections\IntegerCollection $allowed_locations {
+    public \TypedArray\IntegerArray $allowed_locations {
         set {
             $this->assigning('allowed_locations', $value);
             $this->allowed_locations = $value;
         }
     }
     public string $company_id;
-    public \CasafariSDK\Collections\IntegerCollection $country_ids {
+    public \TypedArray\IntegerArray $country_ids {
         set {
             $this->assigning('country_ids', $value);
             $this->country_ids = $value;
@@ -42,9 +42,9 @@ final class Response extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'allowed_locations' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item)) ? $this->allowed_locations = new \CasafariSDK\Collections\IntegerCollection($value) : parent::assignMember($name, $value),
+            'allowed_locations' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\IntegerArray::class, 'int')) !== null ? $this->allowed_locations = $list : parent::assignMember($name, $value),
             'company_id' => is_string($value) ? $this->company_id = $value : parent::assignMember($name, $value),
-            'country_ids' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item)) ? $this->country_ids = new \CasafariSDK\Collections\IntegerCollection($value) : parent::assignMember($name, $value),
+            'country_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\IntegerArray::class, 'int')) !== null ? $this->country_ids = $list : parent::assignMember($name, $value),
             'user_id' => is_int($value) ? $this->user_id = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

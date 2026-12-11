@@ -11,14 +11,14 @@ final class CharacteristicsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Exclude properties that contain any of these characteristics.
      */
-    public \CasafariSDK\Collections\Api\SearchComparablesRequestV2\Characteristics\ExcludeCollection $exclude;
+    public \CasafariSDK\Collections\CharacteristicEnumArray $exclude;
     /**
      * Include only properties that have all these characteristics.
      */
-    public \CasafariSDK\Collections\Api\SearchComparablesRequestV2\Characteristics\MustHaveCollection $must_have;
+    public \CasafariSDK\Collections\CharacteristicEnumArray $must_have;
     /**
      * Include properties that have any of these characteristics.
      */
-    public \CasafariSDK\Collections\Api\SearchComparablesRequestV2\Characteristics\ToHaveCollection $nice_to_have;
+    public \CasafariSDK\Collections\CharacteristicEnumArray $nice_to_have;
 
 }

@@ -84,7 +84,7 @@ final class ListingsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Companies to which the listing belongs.
      */
-    public \CasafariSDK\Collections\Api\PropertiesSearchResponseV1\ListingsItem\CompaniesCollection $companies;
+    public \CasafariSDK\Collections\Api\PropertiesSearchResponseV1\ListingsItem\CompaniesArray $companies;
     /**
      * Construction year.
      */
@@ -166,7 +166,7 @@ final class ListingsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Current rent status of the listing.
      */
-    public \CasafariSDK\Enums\Api\PropertiesSearchResponseV1\ListingsItem\RentStatusEnum $rent_status;
+    public \CasafariSDK\Enums\RentStatusEnum $rent_status;
     /**
      * Number of rooms.
      */
@@ -186,7 +186,7 @@ final class ListingsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Current sale status of the listing.
      */
-    public \CasafariSDK\Enums\Api\PropertiesSearchResponseV1\ListingsItem\SaleStatusEnum $sale_status;
+    public \CasafariSDK\Enums\SaleStatusEnum $sale_status;
     /**
      * The name of the source where the listing is displayed.
      */
@@ -198,7 +198,7 @@ final class ListingsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * List of the thumbnail image URLs.
      */
-    public \CasafariSDK\Collections\StringCollection $thumbnails;
+    public \TypedArray\StringArray $thumbnails;
     /**
      * Total area.
      */
@@ -231,15 +231,15 @@ final class ListingsDTO extends \SDKGenerator\Runtime\DTO
             'rent_currency' => is_string($value) ? $this->rent_currency = $value : parent::assignMember($name, $value),
             'rent_price' => is_int($value) ? $this->rent_price = $value : parent::assignMember($name, $value),
             'rent_price_base' => is_int($value) ? $this->rent_price_base = $value : parent::assignMember($name, $value),
-            'rent_status' => is_string($value) ? $this->rent_status = \CasafariSDK\Enums\Api\PropertiesSearchResponseV1\ListingsItem\RentStatusEnum::from($value) : parent::assignMember($name, $value),
+            'rent_status' => is_string($value) ? $this->rent_status = \CasafariSDK\Enums\RentStatusEnum::from($value) : parent::assignMember($name, $value),
             'rooms' => is_int($value) ? $this->rooms = $value : parent::assignMember($name, $value),
             'sale_currency' => is_string($value) ? $this->sale_currency = $value : parent::assignMember($name, $value),
             'sale_price' => is_int($value) ? $this->sale_price = $value : parent::assignMember($name, $value),
             'sale_price_base' => is_int($value) ? $this->sale_price_base = $value : parent::assignMember($name, $value),
-            'sale_status' => is_string($value) ? $this->sale_status = \CasafariSDK\Enums\Api\PropertiesSearchResponseV1\ListingsItem\SaleStatusEnum::from($value) : parent::assignMember($name, $value),
+            'sale_status' => is_string($value) ? $this->sale_status = \CasafariSDK\Enums\SaleStatusEnum::from($value) : parent::assignMember($name, $value),
             'source_name' => is_string($value) ? $this->source_name = $value : parent::assignMember($name, $value),
             'terrace_area' => is_int($value) ? $this->terrace_area = $value : parent::assignMember($name, $value),
-            'thumbnails' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->thumbnails = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'thumbnails' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->thumbnails = $list : parent::assignMember($name, $value),
             'total_area' => is_int($value) ? $this->total_area = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

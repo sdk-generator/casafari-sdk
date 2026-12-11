@@ -9,13 +9,6 @@ final class AlertsSearchFilterV1 extends \SDKGenerator\Runtime\DTO
     'operation',
 ];
 
-    protected const array PROPERTY_MAP = [
-    'private' => 'private_',
-];
-    protected const array WIRE_PROPERTY_MAP = [
-    'private_' => 'private',
-];
-
     protected const array VALIDATION = [
     'alert_date_from' => [
         'format' => 'date',
@@ -131,7 +124,7 @@ final class AlertsSearchFilterV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Alert subtypes.
      */
-    public \CasafariSDK\Collections\Api\AlertsSearchFilterV1\AlertSubtypesCollection $alert_subtypes;
+    public \CasafariSDK\Collections\AlertSubtypeEnumArray $alert_subtypes;
     /**
      * Whether to return alerts from auction property listings.
      */
@@ -179,11 +172,11 @@ final class AlertsSearchFilterV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Property characteristics.
      */
-    public \CasafariSDK\Collections\Api\AlertsSearchFilterV1\CharacteristicsCollection $characteristics;
+    public \CasafariSDK\Collections\CharacteristicEnumArray $characteristics;
     /**
      * Property conditions, as returned by the [GET /api/v1/references/conditions](/#operation/api__get__v1__references__conditions) endpoint.
      */
-    public \CasafariSDK\Collections\Api\AlertsSearchFilterV1\ConditionsCollection $conditions;
+    public \CasafariSDK\Collections\ConditionEnumArray $conditions;
     /**
      * Minimum construction year.
      */
@@ -247,7 +240,7 @@ final class AlertsSearchFilterV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Closed polygon of geo-points to search within. First and last points must match.<br/><strong>This field is deprecated and will be removed in the next major update.</strong><br/><strong>Please, use `custom_locations` field instead.</strong>
      */
-    public \CasafariSDK\Collections\Api\AlertsSearchFilterV1\CustomLocationCollection $custom_location {
+    public \CasafariSDK\Collections\Api\AlertsSearchFilterV1\CustomLocationArray $custom_location {
         set {
             $this->assigning('custom_location', $value);
             $this->custom_location = $value;
@@ -256,7 +249,7 @@ final class AlertsSearchFilterV1 extends \SDKGenerator\Runtime\DTO
     /**
      * List of closed polygons of geo-points to search within. Each polygon must contain at least 4 points. First and last points must match in each polygon. Maximum 4 polygons allowed.
      */
-    public \CasafariSDK\Collections\Api\AlertsSearchFilterV1\CustomLocationsArray\CustomLocationsCollection $custom_locations {
+    public \CasafariSDK\Collections\Api\AlertsSearchFilterV1\CustomLocationsArrayArray $custom_locations {
         set {
             $this->assigning('custom_locations', $value);
             $this->custom_locations = $value;
@@ -265,11 +258,11 @@ final class AlertsSearchFilterV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Cardinal direction the property faces. "<br/><strong>This field is deprecated and will be removed in the next major update.</strong><br/><strong>Please, use `directions` field instead.</strong>
      */
-    public \CasafariSDK\Enums\Api\AlertsSearchFilterV1\DirectionEnum $direction;
+    public \CasafariSDK\Enums\DirectionEnum $direction;
     /**
      * List of cardinal directions the property faces.
      */
-    public \CasafariSDK\Collections\Api\AlertsSearchFilterV1\DirectionsCollection $directions;
+    public \CasafariSDK\Collections\DirectionEnumArray $directions;
     /**
      * Whether to return alerts exclusively from specific listings rather than from all related to the property listings.<br/>Can be passed only along with at least one of the fields: `private`, `with_agencies`, `without_agencies`.
      */
@@ -277,11 +270,11 @@ final class AlertsSearchFilterV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Floor type. <br/><strong>This field is deprecated and will be removed in the next major update.</strong><br/><strong>Please, use `floors` field instead.</strong>
      */
-    public \CasafariSDK\Enums\Api\AlertsSearchFilterV1\FloorEnum $floor;
+    public \CasafariSDK\Enums\FloorCategoryEnum $floor;
     /**
      * List of floor types.
      */
-    public \CasafariSDK\Collections\Api\AlertsSearchFilterV1\FloorsCollection $floors;
+    public \CasafariSDK\Collections\FloorCategoryEnumArray $floors;
     /**
      * Whether to return alerts only from listings with or without agency name.
      */
@@ -297,11 +290,11 @@ final class AlertsSearchFilterV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Return alerts only for properties from specified agents. To find allowed agent names use the [GET /api/v1/references/agents](/#operation/api__get__v1__references__agents) endpoint.
      */
-    public \CasafariSDK\Collections\StringCollection $listing_agents;
+    public \TypedArray\StringArray $listing_agents;
     /**
      * List of listing IDs.
      */
-    public \CasafariSDK\Collections\Api\AlertsFeedV1\Filter\ListingIdsCollection $listing_ids {
+    public \CasafariSDK\Collections\IntegerMinimum1Array $listing_ids {
         set {
             $this->assigning('listing_ids', $value);
             $this->listing_ids = $value;
@@ -310,7 +303,7 @@ final class AlertsSearchFilterV1 extends \SDKGenerator\Runtime\DTO
     /**
      * List of location IDs, as returned by the [POST /api/v1/references/locations](/#operation/api__post__v1__references__locations) endpoint.
      */
-    public \CasafariSDK\Collections\Api\AlertsFeedV1\Filter\LocationIdsCollection $location_ids {
+    public \CasafariSDK\Collections\IntegerMaximum2147483647Minimum1Array $location_ids {
         set {
             $this->assigning('location_ids', $value);
             $this->location_ids = $value;
@@ -323,11 +316,11 @@ final class AlertsSearchFilterV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Operation type.
      */
-    public \CasafariSDK\Enums\Api\AlertsSearchFilterV1\OperationEnum $operation;
+    public \CasafariSDK\Enums\Operation\AlertsApiEnum $operation;
     /**
      * Property view orientation.
      */
-    public \CasafariSDK\Enums\Api\AlertsSearchFilterV1\OrientationEnum $orientation;
+    public \CasafariSDK\Enums\OrientationEnum $orientation;
     /**
      * Minimum plot area.
      */
@@ -385,11 +378,11 @@ final class AlertsSearchFilterV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Whether to return alerts only from properties listed by a private individual, as opposed to an agent or a professional.
      */
-    public bool $private_;
+    public bool $private;
     /**
      * List of property IDs.
      */
-    public \CasafariSDK\Collections\Api\AlertsFeedV1\Filter\ListingIdsCollection $property_ids {
+    public \CasafariSDK\Collections\IntegerMinimum1Array $property_ids {
         set {
             $this->assigning('property_ids', $value);
             $this->property_ids = $value;
@@ -398,11 +391,11 @@ final class AlertsSearchFilterV1 extends \SDKGenerator\Runtime\DTO
     /**
      * List of reference numbers from listings.
      */
-    public \CasafariSDK\Collections\StringCollection $ref_numbers;
+    public \TypedArray\StringArray $ref_numbers;
     /**
      * Current status of the listing.
      */
-    public \CasafariSDK\Collections\Api\AlertsSearchFilterV1\StatusesCollection $statuses;
+    public \CasafariSDK\Collections\Statuses\V1FilterEnumArray $statuses;
     /**
      * Minimum total area.
      */
@@ -424,23 +417,23 @@ final class AlertsSearchFilterV1 extends \SDKGenerator\Runtime\DTO
     /**
      * <br>Country availability per type is available at the [GET /api/v1/references/types](/#operation/api__get__v1__references__types) endpoint.<br><br>Property types by type groups:<br/><strong>apartment:</strong> dachgeschosswohnung, etagenwohnung, erdgeschosswohnung, penthouse, studio, apartment, duplex<br/><strong>house:</strong> zweifamilienhaus, palace, chalet, reihenendhaus, reihenmittelhaus, townhouse, einfamilienhaus, bungalow, family_house (<span style="color:red">DEPRECATED</span>), country_house, house, landwirtschaftliche_betriebe, reihenhaus, country_estate, villa<br/><strong>room:</strong> room<br/><strong>building:</strong> apartment_building, office_building, mix_use_building<br/><strong>investment:</strong> werkstatt, retail, hotel, industrial, office, other_commercial, warehouse, restaurant<br/><strong>plot:</strong> plot (<span style="color:red">DEPRECATED</span>), urban_plot, rural_plot<br/><strong>other:</strong> parking, garage, other
      */
-    public \CasafariSDK\Collections\Api\AlertsSearchFilterV1\TypesCollection $types;
+    public \CasafariSDK\Collections\TypeEnumArray $types;
     /**
      * View from the property. "<br/><strong>This field is deprecated and will be removed in the next major update.</strong><br/><strong>Please, use `views` field instead.</strong>"
      */
-    public \CasafariSDK\Enums\Api\AlertsSearchFilterV1\ViewEnum $view;
+    public \CasafariSDK\Enums\ViewEnum $view;
     /**
      * List of views from the property.
      */
-    public \CasafariSDK\Collections\Api\AlertsSearchFilterV1\ViewsCollection $views;
+    public \CasafariSDK\Collections\ViewEnumArray $views;
     /**
      * Return alerts only for properties from specified agencies, companies or sources. To find allowed agency names use the [GET /api/v1/references/agencies](/#operation/api__get__v1__references__agencies) endpoint.
      */
-    public \CasafariSDK\Collections\StringCollection $with_agencies;
+    public \TypedArray\StringArray $with_agencies;
     /**
      * Exclude alerts for properties from specified agencies, companies or sources. To find allowed agency names use the [GET /api/v1/references/agencies](/#operation/api__get__v1__references__agencies) endpoint.
      */
-    public \CasafariSDK\Collections\StringCollection $without_agencies;
+    public \TypedArray\StringArray $without_agencies;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -459,32 +452,32 @@ final class AlertsSearchFilterV1 extends \SDKGenerator\Runtime\DTO
             'created_at_to' => is_string($value) ? $this->created_at_to = $value : parent::assignMember($name, $value),
             'created_at_with_photos_from' => is_string($value) ? $this->created_at_with_photos_from = $value : parent::assignMember($name, $value),
             'created_at_with_photos_to' => is_string($value) ? $this->created_at_with_photos_to = $value : parent::assignMember($name, $value),
-            'direction' => is_string($value) ? $this->direction = \CasafariSDK\Enums\Api\AlertsSearchFilterV1\DirectionEnum::from($value) : parent::assignMember($name, $value),
+            'direction' => is_string($value) ? $this->direction = \CasafariSDK\Enums\DirectionEnum::from($value) : parent::assignMember($name, $value),
             'exclusive' => is_bool($value) ? $this->exclusive = $value : parent::assignMember($name, $value),
-            'floor' => is_string($value) ? $this->floor = \CasafariSDK\Enums\Api\AlertsSearchFilterV1\FloorEnum::from($value) : parent::assignMember($name, $value),
+            'floor' => is_string($value) ? $this->floor = \CasafariSDK\Enums\FloorCategoryEnum::from($value) : parent::assignMember($name, $value),
             'has_agency_name' => is_bool($value) ? $this->has_agency_name = $value : parent::assignMember($name, $value),
             'has_email' => is_bool($value) ? $this->has_email = $value : parent::assignMember($name, $value),
             'has_phone' => is_bool($value) ? $this->has_phone = $value : parent::assignMember($name, $value),
-            'listing_agents' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->listing_agents = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'listing_ids' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item)) ? $this->listing_ids = new \CasafariSDK\Collections\Api\AlertsFeedV1\Filter\ListingIdsCollection($value) : parent::assignMember($name, $value),
-            'location_ids' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item)) ? $this->location_ids = new \CasafariSDK\Collections\Api\AlertsFeedV1\Filter\LocationIdsCollection($value) : parent::assignMember($name, $value),
+            'listing_agents' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->listing_agents = $list : parent::assignMember($name, $value),
+            'listing_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \CasafariSDK\Collections\IntegerMinimum1Array::class, 'int')) !== null ? $this->listing_ids = $list : parent::assignMember($name, $value),
+            'location_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \CasafariSDK\Collections\IntegerMaximum2147483647Minimum1Array::class, 'int')) !== null ? $this->location_ids = $list : parent::assignMember($name, $value),
             'new_development' => is_bool($value) ? $this->new_development = $value : parent::assignMember($name, $value),
-            'operation' => is_string($value) ? $this->operation = \CasafariSDK\Enums\Api\AlertsSearchFilterV1\OperationEnum::from($value) : parent::assignMember($name, $value),
-            'orientation' => is_string($value) ? $this->orientation = \CasafariSDK\Enums\Api\AlertsSearchFilterV1\OrientationEnum::from($value) : parent::assignMember($name, $value),
+            'operation' => is_string($value) ? $this->operation = \CasafariSDK\Enums\Operation\AlertsApiEnum::from($value) : parent::assignMember($name, $value),
+            'orientation' => is_string($value) ? $this->orientation = \CasafariSDK\Enums\OrientationEnum::from($value) : parent::assignMember($name, $value),
             'plot_area_from' => is_int($value) ? $this->plot_area_from = $value : parent::assignMember($name, $value),
             'plot_area_to' => is_int($value) ? $this->plot_area_to = $value : parent::assignMember($name, $value),
             'price_from' => is_int($value) ? $this->price_from = $value : parent::assignMember($name, $value),
             'price_per_sqm_from' => is_int($value) ? $this->price_per_sqm_from = $value : parent::assignMember($name, $value),
             'price_per_sqm_to' => is_int($value) ? $this->price_per_sqm_to = $value : parent::assignMember($name, $value),
             'price_to' => is_int($value) ? $this->price_to = $value : parent::assignMember($name, $value),
-            'private' => is_bool($value) ? $this->private_ = $value : parent::assignMember($name, $value),
-            'property_ids' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item)) ? $this->property_ids = new \CasafariSDK\Collections\Api\AlertsFeedV1\Filter\ListingIdsCollection($value) : parent::assignMember($name, $value),
-            'ref_numbers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->ref_numbers = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'private' => is_bool($value) ? $this->private = $value : parent::assignMember($name, $value),
+            'property_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \CasafariSDK\Collections\IntegerMinimum1Array::class, 'int')) !== null ? $this->property_ids = $list : parent::assignMember($name, $value),
+            'ref_numbers' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->ref_numbers = $list : parent::assignMember($name, $value),
             'total_area_from' => is_int($value) ? $this->total_area_from = $value : parent::assignMember($name, $value),
             'total_area_to' => is_int($value) ? $this->total_area_to = $value : parent::assignMember($name, $value),
-            'view' => is_string($value) ? $this->view = \CasafariSDK\Enums\Api\AlertsSearchFilterV1\ViewEnum::from($value) : parent::assignMember($name, $value),
-            'with_agencies' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->with_agencies = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'without_agencies' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->without_agencies = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'view' => is_string($value) ? $this->view = \CasafariSDK\Enums\ViewEnum::from($value) : parent::assignMember($name, $value),
+            'with_agencies' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->with_agencies = $list : parent::assignMember($name, $value),
+            'without_agencies' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->without_agencies = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

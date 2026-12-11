@@ -5,14 +5,7 @@ namespace CasafariSDK\Params\Query\Api\V1\Properties\Search;
 
 final class Post extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-    'query' => [
-        'limit' => 'limit',
-        'offset' => 'offset',
-        'order' => 'order',
-        'order_by' => 'order_by',
-    ],
-];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array VALIDATION = [
     'limit' => [
@@ -35,10 +28,10 @@ final class Post extends \SDKGenerator\Runtime\QueryParams
             $this->offset = $value;
         }
     }
-    public ?\CasafariSDK\Enums\Api\V1\Properties\Search\Post\Query\QueryOrderEnum $order;
-    public ?\CasafariSDK\Enums\Api\V1\Properties\Search\Post\Query\OrderByEnum $order_by;
+    public ?\CasafariSDK\Enums\OrderEnum $order;
+    public ?\CasafariSDK\Enums\OrderBy\PropertiesSearchEnum $order_by;
 
-    public function __construct(int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $offset = \SDKGenerator\Runtime\Omitted::Value, \CasafariSDK\Enums\Api\V1\Properties\Search\Post\Query\QueryOrderEnum|null|\SDKGenerator\Runtime\Omitted $order = \SDKGenerator\Runtime\Omitted::Value, \CasafariSDK\Enums\Api\V1\Properties\Search\Post\Query\OrderByEnum|null|\SDKGenerator\Runtime\Omitted $order_by = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $offset = \SDKGenerator\Runtime\Omitted::Value, \CasafariSDK\Enums\OrderEnum|null|\SDKGenerator\Runtime\Omitted $order = \SDKGenerator\Runtime\Omitted::Value, \CasafariSDK\Enums\OrderBy\PropertiesSearchEnum|null|\SDKGenerator\Runtime\Omitted $order_by = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($limit !== \SDKGenerator\Runtime\Omitted::Value) { $this->limit = $limit; }
         if ($offset !== \SDKGenerator\Runtime\Omitted::Value) { $this->offset = $offset; }

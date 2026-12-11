@@ -16,11 +16,6 @@ final class Search extends \CasafariSDK\Client
                 'OAuth2ClientCredentials' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\CasafariSDK\\Responses\\Errors\\Status400Response',
-            401 => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
-            403 => '\\CasafariSDK\\Responses\\Errors\\Status403Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\CasafariSDK\\Responses\\Errors\\Status400Response',

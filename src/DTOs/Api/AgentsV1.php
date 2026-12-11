@@ -12,12 +12,12 @@ final class AgentsV1 extends \SDKGenerator\Runtime\DTO
     /**
      * The list of suggested agents.
      */
-    public \CasafariSDK\Collections\StringCollection $agents;
+    public \TypedArray\StringArray $agents;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'agents' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->agents = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'agents' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->agents = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

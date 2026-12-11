@@ -12,6 +12,6 @@ final class LocationsV1 extends \SDKGenerator\Runtime\DTO
     /**
      * List of location objects.
      */
-    public \CasafariSDK\Collections\Api\LocationsV1\LocationsCollection $locations;
+    public \CasafariSDK\Collections\Api\LocationsV1\LocationsArray $locations;
 
 }

@@ -21,7 +21,7 @@ final class LocationBoundaryDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Closed polygon of geo-points to search within. First and last points must match. 
      */
-    public \CasafariSDK\Collections\Api\SearchComparablesRequestV2\LocationBoundary\PolygonCollection $polygon {
+    public \CasafariSDK\Collections\Api\SearchComparablesRequestV2\LocationBoundary\PolygonArray $polygon {
         set {
             $this->assigning('polygon', $value);
             $this->polygon = $value;

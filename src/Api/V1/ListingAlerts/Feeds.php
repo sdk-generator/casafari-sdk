@@ -11,7 +11,7 @@ final class Feeds extends \CasafariSDK\CasafariAPISDK
      *
      * Returns all alerts feeds for currently authenticated user.
      */
-    public static function get(?\CasafariSDK\Params\Query\Api\V1\ListingAlerts\Feeds\Get $query = null): \CasafariSDK\Collections\Api\V1\ListingAlerts\Feeds\Get\ListingAlertsFeedsCollection
+    public static function get(?\CasafariSDK\Params\Query\Api\V1\ListingAlerts\Feeds\Get $query = null): \CasafariSDK\Collections\Api\AlertsFeedV1Array
     {
         return self::client()->resource(\CasafariSDK\Resources\Api\V1\ListingAlerts\Feeds::class)->get($query);
     }
@@ -48,7 +48,7 @@ final class Feeds extends \CasafariSDK\CasafariAPISDK
      *
      * Returns paginated list of alerts (by feed ID) for currently authenticated user.
      */
-    public static function getById(string $id, ?\CasafariSDK\Params\Query\Api\V1\ListingAlerts\Feeds\ById\Get $query = null): \CasafariSDK\Collections\Api\V1\ListingAlerts\Feeds\ById\Get\FeedsByIdCollection
+    public static function getById(string $id, ?\CasafariSDK\Params\Query\Api\V1\ListingAlerts\Feeds\ById\Get $query = null): \CasafariSDK\Collections\Responses\Api\V1\ListingAlerts\Feeds\ById\Get\FeedsByIdResponseArray
     {
         return self::client()->resource(\CasafariSDK\Resources\Api\V1\ListingAlerts\Feeds::class)->getById($id, $query);
     }

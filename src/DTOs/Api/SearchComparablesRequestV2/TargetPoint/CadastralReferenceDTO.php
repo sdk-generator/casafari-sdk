@@ -27,7 +27,7 @@ final class CadastralReferenceDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Country code following the ISO 3166-1 alpha-2 rules.
      */
-    public \CasafariSDK\Enums\Api\SearchComparablesRequestV2\TargetPoint\CadastralReference\CountryCodeEnum $country_code;
+    public \CasafariSDK\Enums\CountryCode\CadastralReferenceEnum $country_code;
     /**
      * Name of the estate's municipality.
      */
@@ -41,7 +41,7 @@ final class CadastralReferenceDTO extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'cadastral_reference' => is_string($value) ? $this->cadastral_reference = $value : parent::assignMember($name, $value),
-            'country_code' => is_string($value) ? $this->country_code = \CasafariSDK\Enums\Api\SearchComparablesRequestV2\TargetPoint\CadastralReference\CountryCodeEnum::from($value) : parent::assignMember($name, $value),
+            'country_code' => is_string($value) ? $this->country_code = \CasafariSDK\Enums\CountryCode\CadastralReferenceEnum::from($value) : parent::assignMember($name, $value),
             'municipality' => is_string($value) ? $this->municipality = $value : parent::assignMember($name, $value),
             'province' => is_string($value) ? $this->province = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

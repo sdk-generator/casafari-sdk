@@ -27,8 +27,8 @@ final class Request extends \SDKGenerator\Runtime\DTO
      */
     public bool $exclude_outliers;
     public int $location_id;
-    public \CasafariSDK\Enums\MarketAnalyticsApi\BusinessTypeEnum $operation;
-    public \CasafariSDK\Collections\MarketAnalyticsApi\MarketMedian\Request\TypeIdsCollection $type_ids {
+    public \CasafariSDK\Enums\Operation\AlertsApiEnum $operation;
+    public \CasafariSDK\Collections\InternalEstateTypeEnumArray $type_ids {
         set {
             $this->assigning('type_ids', $value);
             $this->type_ids = $value;
@@ -41,7 +41,7 @@ final class Request extends \SDKGenerator\Runtime\DTO
             'country_id' => is_int($value) ? $this->country_id = $value : parent::assignMember($name, $value),
             'exclude_outliers' => is_bool($value) ? $this->exclude_outliers = $value : parent::assignMember($name, $value),
             'location_id' => is_int($value) ? $this->location_id = $value : parent::assignMember($name, $value),
-            'operation' => is_string($value) ? $this->operation = \CasafariSDK\Enums\MarketAnalyticsApi\BusinessTypeEnum::from($value) : parent::assignMember($name, $value),
+            'operation' => is_string($value) ? $this->operation = \CasafariSDK\Enums\Operation\AlertsApiEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

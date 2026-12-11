@@ -26,7 +26,7 @@ final class TypeaheadDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Location breadcrumbs sorted from top to bottom.
      */
-    public \CasafariSDK\Collections\Api\TypeAheadV1\TypeaheadItem\BreadcrumbsCollection $breadcrumbs;
+    public \CasafariSDK\Collections\Api\TypeAheadV1\TypeaheadItem\BreadcrumbsArray $breadcrumbs;
     /**
      * The location id.
      */

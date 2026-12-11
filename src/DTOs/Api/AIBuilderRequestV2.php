@@ -17,7 +17,7 @@ final class AIBuilderRequestV2 extends \SDKGenerator\Runtime\DTO
     /**
      * Language of the Builder session.
      */
-    public \CasafariSDK\Enums\Api\AIBuilderRequestV2\LanguageEnum $language;
+    public \CasafariSDK\Enums\Language\RequestV2Enum $language;
     /**
      * ID of the saved CMA to build the session from.
      */
@@ -27,7 +27,7 @@ final class AIBuilderRequestV2 extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'external_ref' => $value === null || is_string($value) ? $this->external_ref = $value : parent::assignMember($name, $value),
-            'language' => is_string($value) ? $this->language = \CasafariSDK\Enums\Api\AIBuilderRequestV2\LanguageEnum::from($value) : parent::assignMember($name, $value),
+            'language' => is_string($value) ? $this->language = \CasafariSDK\Enums\Language\RequestV2Enum::from($value) : parent::assignMember($name, $value),
             'valuation_id' => is_int($value) ? $this->valuation_id = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -54,7 +54,7 @@ final class DvfResultsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Information about all the parent locations (including DVF property location) up to the country.
      */
-    public \CasafariSDK\Collections\Api\SearchComparablesResponseV2\DvfResultsItem\LocationsStructureCollection $locations_structure;
+    public \CasafariSDK\Collections\Api\SearchComparablesResponseV2\DvfResultsItem\LocationsStructureArray $locations_structure;
     /**
      * Plot area.
      */
@@ -82,7 +82,7 @@ final class DvfResultsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Sale status.
      */
-    public \CasafariSDK\Enums\Api\SearchComparablesResponseV2\DvfResultsItem\SaleStatusEnum $sale_status;
+    public \CasafariSDK\Enums\SaleStatusEnum $sale_status;
     /**
      * Date when the property was sold.
      */
@@ -90,7 +90,7 @@ final class DvfResultsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * List of the thumbnail image URLs.
      */
-    public \CasafariSDK\Collections\StringCollection $thumbnails;
+    public \TypedArray\StringArray $thumbnails;
     /**
      * Total area.
      */
@@ -98,11 +98,11 @@ final class DvfResultsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Property type, as returned by the [GET /api/v1/references/types](/#operation/api__get__v1__references__types) endpoint.
      */
-    public \CasafariSDK\Enums\Api\SearchComparablesResponseV2\DvfResultsItem\TypeEnum $type;
+    public \CasafariSDK\Enums\TypeEnum $type;
     /**
      * Property type group, as returned by the [GET /api/v1/references/types](/#operation/api__get__v1__references__types) endpoint.
      */
-    public \CasafariSDK\Enums\Api\SearchComparablesResponseV2\DvfResultsItem\TypeGroupEnum $type_group;
+    public \CasafariSDK\Enums\TypeGroupEnum $type_group;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -117,12 +117,12 @@ final class DvfResultsDTO extends \SDKGenerator\Runtime\DTO
             'sale_price_base' => is_int($value) ? $this->sale_price_base = $value : parent::assignMember($name, $value),
             'sale_price_psqm' => is_float($value) ? $this->sale_price_psqm = $value : parent::assignMember($name, $value),
             'sale_price_psqm_base' => is_float($value) ? $this->sale_price_psqm_base = $value : parent::assignMember($name, $value),
-            'sale_status' => is_string($value) ? $this->sale_status = \CasafariSDK\Enums\Api\SearchComparablesResponseV2\DvfResultsItem\SaleStatusEnum::from($value) : parent::assignMember($name, $value),
+            'sale_status' => is_string($value) ? $this->sale_status = \CasafariSDK\Enums\SaleStatusEnum::from($value) : parent::assignMember($name, $value),
             'sold_at' => $value === null || is_string($value) ? $this->sold_at = $value : parent::assignMember($name, $value),
-            'thumbnails' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->thumbnails = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'thumbnails' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->thumbnails = $list : parent::assignMember($name, $value),
             'total_area' => is_int($value) ? $this->total_area = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \CasafariSDK\Enums\Api\SearchComparablesResponseV2\DvfResultsItem\TypeEnum::from($value) : parent::assignMember($name, $value),
-            'type_group' => is_string($value) ? $this->type_group = \CasafariSDK\Enums\Api\SearchComparablesResponseV2\DvfResultsItem\TypeGroupEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \CasafariSDK\Enums\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type_group' => is_string($value) ? $this->type_group = \CasafariSDK\Enums\TypeGroupEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

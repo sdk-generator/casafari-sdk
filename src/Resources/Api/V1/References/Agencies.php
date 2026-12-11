@@ -16,10 +16,6 @@ final class Agencies extends \CasafariSDK\Client
                 'OAuth2ClientCredentials' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
-            403 => '\\CasafariSDK\\Responses\\Errors\\Status403Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
@@ -30,7 +26,7 @@ final class Agencies extends \CasafariSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\CasafariSDK\\Collections\\Api\\V1\\References\\Agencies\\Get\\ReferencesAgenciesCollection',
+        'responseType' => '\\CasafariSDK\\Collections\\Api\\AgenciesV1Array',
     ];
 
     /**
@@ -38,10 +34,10 @@ final class Agencies extends \CasafariSDK\Client
      *
      * Returns a list of all possible agencies with user restrictions.
      */
-    public function get(?\CasafariSDK\Params\Query\Api\V1\References\Agencies\Get $query = null): \CasafariSDK\Collections\Api\V1\References\Agencies\Get\ReferencesAgenciesCollection
+    public function get(?\CasafariSDK\Params\Query\Api\V1\References\Agencies\Get $query = null): \CasafariSDK\Collections\Api\AgenciesV1Array
     {
         if ($query === null) { throw new \InvalidArgumentException('Required query parameters are absent.'); }
-        /** @var \CasafariSDK\Collections\Api\V1\References\Agencies\Get\ReferencesAgenciesCollection $result */
+        /** @var \CasafariSDK\Collections\Api\AgenciesV1Array $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }

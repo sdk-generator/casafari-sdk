@@ -20,14 +20,16 @@ $contract = (new SpecificationNormalizer(validateFormats: true))->fromJson(
 $generated = [];
 foreach ((new PhpExecutableEmitter('CasafariSDK', 'sdk-generator/casafari-sdk'))->emit($contract) as $path => $content) {
     if (str_starts_with($path, 'src/')) {
-        $generated[$path] = $content;
+        $generated[$path] = str_replace("\r\n", "\n", $content);
     }
 }
 
 $existing = [];
 $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/src', FilesystemIterator::SKIP_DOTS));
 foreach ($iterator as $file) {
-    $existing['src/' . substr($file->getPathname(), strlen($root . '/src/'))] = (string) file_get_contents($file->getPathname());
+    $relative = substr($file->getPathname(), strlen($root . '/src/'));
+    $path = 'src/' . str_replace(DIRECTORY_SEPARATOR, '/', $relative);
+    $existing[$path] = str_replace("\r\n", "\n", (string) file_get_contents($file->getPathname()));
 }
 
 if ($check) {

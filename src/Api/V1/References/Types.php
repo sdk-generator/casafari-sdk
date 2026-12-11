@@ -11,7 +11,7 @@ final class Types extends \CasafariSDK\CasafariAPISDK
      *
      * Returns a list of all possible estate types.
      */
-    public static function get(): \CasafariSDK\Collections\Api\V1\References\Types\Get\ReferencesTypesCollection
+    public static function get(): \CasafariSDK\Collections\Api\TypesV1Array
     {
         return self::client()->resource(\CasafariSDK\Resources\Api\V1\References\Types::class)->get();
     }

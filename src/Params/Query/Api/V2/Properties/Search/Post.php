@@ -5,15 +5,7 @@ namespace CasafariSDK\Params\Query\Api\V2\Properties\Search;
 
 final class Post extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-    'query' => [
-        'cursor' => 'cursor',
-        'limit' => 'limit',
-        'order' => 'order',
-        'order_by' => 'order_by',
-        'pagination_state_id' => 'pagination_state_id',
-    ],
-];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array VALIDATION = [
     'limit' => [
@@ -31,8 +23,8 @@ final class Post extends \SDKGenerator\Runtime\QueryParams
             $this->limit = $value;
         }
     }
-    public ?\CasafariSDK\Enums\Api\V2\Properties\Search\Post\Query\QueryOrderEnum $order;
-    public ?\CasafariSDK\Enums\Api\V2\Properties\Search\Post\Query\OrderByEnum $order_by;
+    public ?\CasafariSDK\Enums\OrderEnum $order;
+    public ?\CasafariSDK\Enums\OrderBy\PropertiesSearchEnum $order_by;
     public ?string $pagination_state_id {
         set {
             $this->assigning('pagination_state_id', $value);
@@ -40,7 +32,7 @@ final class Post extends \SDKGenerator\Runtime\QueryParams
         }
     }
 
-    public function __construct(string|null|\SDKGenerator\Runtime\Omitted $cursor = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, \CasafariSDK\Enums\Api\V2\Properties\Search\Post\Query\QueryOrderEnum|null|\SDKGenerator\Runtime\Omitted $order = \SDKGenerator\Runtime\Omitted::Value, \CasafariSDK\Enums\Api\V2\Properties\Search\Post\Query\OrderByEnum|null|\SDKGenerator\Runtime\Omitted $order_by = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $pagination_state_id = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string|null|\SDKGenerator\Runtime\Omitted $cursor = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, \CasafariSDK\Enums\OrderEnum|null|\SDKGenerator\Runtime\Omitted $order = \SDKGenerator\Runtime\Omitted::Value, \CasafariSDK\Enums\OrderBy\PropertiesSearchEnum|null|\SDKGenerator\Runtime\Omitted $order_by = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $pagination_state_id = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($cursor !== \SDKGenerator\Runtime\Omitted::Value) { $this->cursor = $cursor; }
         if ($limit !== \SDKGenerator\Runtime\Omitted::Value) { $this->limit = $limit; }

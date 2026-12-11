@@ -16,10 +16,6 @@ final class Types extends \CasafariSDK\Client
                 'OAuth2ClientCredentials' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
-            403 => '\\CasafariSDK\\Responses\\Errors\\Status403Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
@@ -30,7 +26,7 @@ final class Types extends \CasafariSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\CasafariSDK\\Collections\\Api\\V1\\References\\Types\\Get\\ReferencesTypesCollection',
+        'responseType' => '\\CasafariSDK\\Collections\\Api\\TypesV1Array',
     ];
 
     /**
@@ -38,9 +34,9 @@ final class Types extends \CasafariSDK\Client
      *
      * Returns a list of all possible estate types.
      */
-    public function get(): \CasafariSDK\Collections\Api\V1\References\Types\Get\ReferencesTypesCollection
+    public function get(): \CasafariSDK\Collections\Api\TypesV1Array
     {
-        /** @var \CasafariSDK\Collections\Api\V1\References\Types\Get\ReferencesTypesCollection $result */
+        /** @var \CasafariSDK\Collections\Api\TypesV1Array $result */
         $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }

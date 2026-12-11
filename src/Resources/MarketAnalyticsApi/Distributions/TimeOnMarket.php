@@ -20,10 +20,6 @@ final class TimeOnMarket extends \CasafariSDK\Client
             200,
             204,
         ],
-        'errors' => [
-            400 => '\\CasafariSDK\\DTOs\\MarketAnalyticsApi\\Error\\Response',
-            422 => '\\CasafariSDK\\DTOs\\MarketAnalyticsApi\\HTTPValidationError',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\CasafariSDK\\DTOs\\MarketAnalyticsApi\\Error\\Response',
@@ -36,7 +32,7 @@ final class TimeOnMarket extends \CasafariSDK\Client
         ],
         'responseTypes' => [
             200 => [
-                'type' => '\\CasafariSDK\\Collections\\MarketAnalyticsApi\\Distributions\\TimeOnMarket\\Post\\DistributionsTimeOnMarketCollection',
+                'type' => '\\CasafariSDK\\Collections\\MarketAnalyticsApi\\TimeOnMarketDistributionUnit\\ResponseSchemaArray',
                 'schemaNullable' => false,
             ],
             204 => [
@@ -57,9 +53,9 @@ final class TimeOnMarket extends \CasafariSDK\Client
      *
      * Returns time on market (days and months) distribution by price ranges.<br>Each distribution unit is defined by price boundaries and includes the time on market for properties within those boundaries.
      */
-    public function post(\CasafariSDK\DTOs\MarketAnalyticsApi\TimeOnMarketDistribution\RequestSchema $body): ?\CasafariSDK\Collections\MarketAnalyticsApi\Distributions\TimeOnMarket\Post\DistributionsTimeOnMarketCollection
+    public function post(\CasafariSDK\DTOs\MarketAnalyticsApi\TimeOnMarketDistribution\RequestSchema $body): ?\CasafariSDK\Collections\MarketAnalyticsApi\TimeOnMarketDistributionUnit\ResponseSchemaArray
     {
-        /** @var ?\CasafariSDK\Collections\MarketAnalyticsApi\Distributions\TimeOnMarket\Post\DistributionsTimeOnMarketCollection $result */
+        /** @var ?\CasafariSDK\Collections\MarketAnalyticsApi\TimeOnMarketDistributionUnit\ResponseSchemaArray $result */
         $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }

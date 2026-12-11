@@ -1,7 +1,5 @@
 # Pendientes — casafari-sdk
 
-> **Estado (2026-12-04):** publicada la **0.9.0**: runtime `^2.0.0`, cuyo namespace es ahora `SDKGenerator\Runtime` (antes `Dmorenof\SdkRuntime`); el del SDK (`CasafariSDK\`) no cambia. Antes la **0.8.0** (regenerado con el generador 1.19.0: uniones resueltas por marcas, sin el pin `~1.14.0`) y la **0.7.1** (paquete `sdk-generator/casafari-sdk` tras el traslado a la organización). SDK generado desde la especificación OpenAPI 3.1 que Casafari publica en https://docs.api.casafari.com/openapi.json (API REST, 46 operaciones; OAuth2 client credentials y bearer). El CRM API v1 solo existe en la 0.5.x.
->
 > **Qué es este fichero:** lo que **falta**. Lo hecho está en [CHANGELOG.md](CHANGELOG.md).
 
 ## Regla de publicación

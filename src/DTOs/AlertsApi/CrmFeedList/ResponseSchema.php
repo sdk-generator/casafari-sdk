@@ -12,13 +12,13 @@ final class ResponseSchema extends \SDKGenerator\Runtime\DTO
     'feeds',
 ];
 
-    public \CasafariSDK\Collections\AlertsApi\CrmFeedList\ResponseSchema\FeedsCollection $feeds;
+    public \CasafariSDK\Collections\AlertsApi\CrmFeedSchemaArray $feeds;
     public ?string $next_url;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'feeds' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->feeds = new \CasafariSDK\Collections\AlertsApi\CrmFeedList\ResponseSchema\FeedsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CasafariSDK\DTOs\AlertsApi\CrmFeedSchema::class)) : parent::assignMember($name, $value),
+            'feeds' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->feeds = new \CasafariSDK\Collections\AlertsApi\CrmFeedSchemaArray(\SDKGenerator\Runtime\Hydrator::models($value, \CasafariSDK\DTOs\AlertsApi\CrmFeedSchema::class)) : parent::assignMember($name, $value),
             'next_url' => $value === null || is_string($value) ? $this->next_url = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

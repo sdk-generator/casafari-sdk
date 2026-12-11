@@ -25,7 +25,7 @@ final class LocationBoundarySchema extends \SDKGenerator\Runtime\DTO
     /**
      * List of location IDs.
      */
-    public \CasafariSDK\Collections\Api\AlertsFeedV1\Filter\LocationIdsCollection $location_ids {
+    public \CasafariSDK\Collections\IntegerMaximum2147483647Minimum1Array $location_ids {
         set {
             $this->assigning('location_ids', $value);
             $this->location_ids = $value;
@@ -34,7 +34,7 @@ final class LocationBoundarySchema extends \SDKGenerator\Runtime\DTO
     /**
      * List of geo-points to search within. Polygon must contain at least 4 points. First and last points must match.
      */
-    public \CasafariSDK\Collections\MarketAnalyticsApi\LocationBoundarySchema\PolygonCollection $polygon {
+    public \CasafariSDK\Collections\MarketAnalyticsApi\GeoPointArray $polygon {
         set {
             $this->assigning('polygon', $value);
             $this->polygon = $value;
@@ -45,8 +45,8 @@ final class LocationBoundarySchema extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'circle' => $value instanceof \stdClass ? $this->circle = new \CasafariSDK\DTOs\MarketAnalyticsApi\CircleBoundarySchema($value) : parent::assignMember($name, $value),
-            'location_ids' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item)) ? $this->location_ids = new \CasafariSDK\Collections\Api\AlertsFeedV1\Filter\LocationIdsCollection($value) : parent::assignMember($name, $value),
-            'polygon' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->polygon = new \CasafariSDK\Collections\MarketAnalyticsApi\LocationBoundarySchema\PolygonCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CasafariSDK\DTOs\MarketAnalyticsApi\GeoPoint::class)) : parent::assignMember($name, $value),
+            'location_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \CasafariSDK\Collections\IntegerMaximum2147483647Minimum1Array::class, 'int')) !== null ? $this->location_ids = $list : parent::assignMember($name, $value),
+            'polygon' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->polygon = new \CasafariSDK\Collections\MarketAnalyticsApi\GeoPointArray(\SDKGenerator\Runtime\Hydrator::models($value, \CasafariSDK\DTOs\MarketAnalyticsApi\GeoPoint::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -136,11 +136,11 @@ final class AlertDocumentsV1 extends \SDKGenerator\Runtime\DTO
     /**
      * The subtype of the alert.
      */
-    public ?\CasafariSDK\Enums\Api\AlertDocumentsV1\AlertSubtypeEnum $alert_subtype;
+    public ?\CasafariSDK\Enums\AlertSubtypeEnum $alert_subtype;
     /**
      * The type of the alert.
      */
-    public \CasafariSDK\Enums\Api\AlertDocumentsV1\AlertTypeEnum $alert_type;
+    public \CasafariSDK\Enums\AlertTypeEnum $alert_type;
     /**
      * The date the listing property becomes available for occupancy. The start of the availability window.
      * Format: date
@@ -176,7 +176,7 @@ final class AlertDocumentsV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Property condition, as returned by the [GET /api/v1/references/conditions](/#operation/api__get__v1__references__conditions) endpoint.
      */
-    public \CasafariSDK\Enums\Api\AlertDocumentsV1\ConditionEnum $condition;
+    public \CasafariSDK\Enums\ConditionEnum $condition;
     /**
      * Construction year.
      */
@@ -273,7 +273,7 @@ final class AlertDocumentsV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Information about all the parent locations (including property location) up to the country.
      */
-    public \CasafariSDK\Collections\Api\AlertDocumentsV1\LocationsStructureCollection $locations_structure;
+    public \CasafariSDK\Collections\Api\AlertDocumentsV1\LocationsStructureArray $locations_structure;
     /**
      * Value after change.
      */
@@ -285,11 +285,11 @@ final class AlertDocumentsV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Operation types for which listing property is available.
      */
-    public \CasafariSDK\Collections\Api\AlertDocumentsV1\OperationsCollection $operations;
+    public \CasafariSDK\Collections\Operation\AlertsApiEnumArray $operations;
     /**
      * List of the original picture image URLs.
      */
-    public \CasafariSDK\Collections\StringCollection $pictures;
+    public \TypedArray\StringArray $pictures;
     /**
      * Plot area.
      */
@@ -313,7 +313,7 @@ final class AlertDocumentsV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Rent period.
      */
-    public \CasafariSDK\Enums\Api\AlertDocumentsV1\RentPeriodEnum $rent_period;
+    public \CasafariSDK\Enums\RentPeriodEnum $rent_period;
     /**
      * Current rent price, in the currency of the listing (specified by the `rent_currency` field).
      */
@@ -333,7 +333,7 @@ final class AlertDocumentsV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Current rent status of the listing.
      */
-    public \CasafariSDK\Enums\Api\AlertDocumentsV1\RentStatusEnum $rent_status;
+    public \CasafariSDK\Enums\RentStatusEnum $rent_status;
     /**
      * Number of rooms.
      */
@@ -361,7 +361,7 @@ final class AlertDocumentsV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Current sale status of the listing.
      */
-    public \CasafariSDK\Enums\Api\AlertDocumentsV1\SaleStatusEnum $sale_status;
+    public \CasafariSDK\Enums\SaleStatusEnum $sale_status;
     /**
      * The name of the source.
      */
@@ -373,7 +373,7 @@ final class AlertDocumentsV1 extends \SDKGenerator\Runtime\DTO
     /**
      * List of the thumbnail image URLs.
      */
-    public \CasafariSDK\Collections\StringCollection $thumbnails;
+    public \TypedArray\StringArray $thumbnails;
     /**
      * Listing title.
      */
@@ -385,7 +385,7 @@ final class AlertDocumentsV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Listing property type, as returned by the [GET /api/v1/references/types](/#operation/api__get__v1__references__types) endpoint.
      */
-    public \CasafariSDK\Enums\Api\AlertDocumentsV1\TypeEnum $type;
+    public \CasafariSDK\Enums\TypeEnum $type;
     /**
      * Listing property type group, as returned by the [GET /api/v1/references/types](/#operation/api__get__v1__references__types) endpoint.
      */
@@ -415,14 +415,14 @@ final class AlertDocumentsV1 extends \SDKGenerator\Runtime\DTO
             'alert_date' => is_string($value) ? $this->alert_date = $value : parent::assignMember($name, $value),
             'alert_date_and_time' => $value === null || is_string($value) ? $this->alert_date_and_time = $value : parent::assignMember($name, $value),
             'alert_id' => is_int($value) ? $this->alert_id = $value : parent::assignMember($name, $value),
-            'alert_subtype' => $value === null || is_string($value) ? $this->alert_subtype = $value === null ? null : \CasafariSDK\Enums\Api\AlertDocumentsV1\AlertSubtypeEnum::from($value) : parent::assignMember($name, $value),
-            'alert_type' => is_string($value) ? $this->alert_type = \CasafariSDK\Enums\Api\AlertDocumentsV1\AlertTypeEnum::from($value) : parent::assignMember($name, $value),
+            'alert_subtype' => $value === null || is_string($value) ? $this->alert_subtype = $value === null ? null : \CasafariSDK\Enums\AlertSubtypeEnum::from($value) : parent::assignMember($name, $value),
+            'alert_type' => is_string($value) ? $this->alert_type = \CasafariSDK\Enums\AlertTypeEnum::from($value) : parent::assignMember($name, $value),
             'available_from' => $value === null || is_string($value) ? $this->available_from = $value : parent::assignMember($name, $value),
             'available_to' => $value === null || is_string($value) ? $this->available_to = $value : parent::assignMember($name, $value),
             'bathrooms' => is_int($value) ? $this->bathrooms = $value : parent::assignMember($name, $value),
             'bedrooms' => $value === null || is_int($value) ? $this->bedrooms = $value : parent::assignMember($name, $value),
             'cadastral_reference' => $value === null || is_string($value) ? $this->cadastral_reference = $value : parent::assignMember($name, $value),
-            'condition' => is_string($value) ? $this->condition = \CasafariSDK\Enums\Api\AlertDocumentsV1\ConditionEnum::from($value) : parent::assignMember($name, $value),
+            'condition' => is_string($value) ? $this->condition = \CasafariSDK\Enums\ConditionEnum::from($value) : parent::assignMember($name, $value),
             'construction_year' => is_int($value) ? $this->construction_year = $value : parent::assignMember($name, $value),
             'created_at' => is_string($value) ? $this->created_at = $value : parent::assignMember($name, $value),
             'created_at_with_photos' => $value === null || is_string($value) ? $this->created_at_with_photos = $value : parent::assignMember($name, $value),
@@ -441,31 +441,31 @@ final class AlertDocumentsV1 extends \SDKGenerator\Runtime\DTO
             'living_area' => is_int($value) ? $this->living_area = $value : parent::assignMember($name, $value),
             'new_value' => is_string($value) ? $this->new_value = $value : parent::assignMember($name, $value),
             'old_value' => is_string($value) ? $this->old_value = $value : parent::assignMember($name, $value),
-            'pictures' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->pictures = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'pictures' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->pictures = $list : parent::assignMember($name, $value),
             'plot_area' => is_int($value) ? $this->plot_area = $value : parent::assignMember($name, $value),
             'property_id' => is_int($value) ? $this->property_id = $value : parent::assignMember($name, $value),
             'property_url' => $value === null || is_string($value) ? $this->property_url = $value : parent::assignMember($name, $value),
             'ref' => is_string($value) ? $this->ref = $value : parent::assignMember($name, $value),
             'rent_currency' => is_string($value) ? $this->rent_currency = $value : parent::assignMember($name, $value),
-            'rent_period' => is_string($value) ? $this->rent_period = \CasafariSDK\Enums\Api\AlertDocumentsV1\RentPeriodEnum::from($value) : parent::assignMember($name, $value),
+            'rent_period' => is_string($value) ? $this->rent_period = \CasafariSDK\Enums\RentPeriodEnum::from($value) : parent::assignMember($name, $value),
             'rent_price' => is_int($value) ? $this->rent_price = $value : parent::assignMember($name, $value),
             'rent_price_base' => is_int($value) ? $this->rent_price_base = $value : parent::assignMember($name, $value),
             'rent_price_per_sqm' => is_float($value) ? $this->rent_price_per_sqm = $value : parent::assignMember($name, $value),
             'rent_price_per_sqm_base' => is_float($value) ? $this->rent_price_per_sqm_base = $value : parent::assignMember($name, $value),
-            'rent_status' => is_string($value) ? $this->rent_status = \CasafariSDK\Enums\Api\AlertDocumentsV1\RentStatusEnum::from($value) : parent::assignMember($name, $value),
+            'rent_status' => is_string($value) ? $this->rent_status = \CasafariSDK\Enums\RentStatusEnum::from($value) : parent::assignMember($name, $value),
             'rooms' => is_int($value) ? $this->rooms = $value : parent::assignMember($name, $value),
             'sale_currency' => is_string($value) ? $this->sale_currency = $value : parent::assignMember($name, $value),
             'sale_price' => is_int($value) ? $this->sale_price = $value : parent::assignMember($name, $value),
             'sale_price_base' => is_int($value) ? $this->sale_price_base = $value : parent::assignMember($name, $value),
             'sale_price_per_sqm' => is_float($value) ? $this->sale_price_per_sqm = $value : parent::assignMember($name, $value),
             'sale_price_per_sqm_base' => is_float($value) ? $this->sale_price_per_sqm_base = $value : parent::assignMember($name, $value),
-            'sale_status' => is_string($value) ? $this->sale_status = \CasafariSDK\Enums\Api\AlertDocumentsV1\SaleStatusEnum::from($value) : parent::assignMember($name, $value),
+            'sale_status' => is_string($value) ? $this->sale_status = \CasafariSDK\Enums\SaleStatusEnum::from($value) : parent::assignMember($name, $value),
             'source_name' => is_string($value) ? $this->source_name = $value : parent::assignMember($name, $value),
             'terrace_area' => is_int($value) ? $this->terrace_area = $value : parent::assignMember($name, $value),
-            'thumbnails' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->thumbnails = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'thumbnails' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->thumbnails = $list : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             'total_area' => is_int($value) ? $this->total_area = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \CasafariSDK\Enums\Api\AlertDocumentsV1\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \CasafariSDK\Enums\TypeEnum::from($value) : parent::assignMember($name, $value),
             'type_group' => is_string($value) ? $this->type_group = $value : parent::assignMember($name, $value),
             'updated_at' => is_string($value) ? $this->updated_at = $value : parent::assignMember($name, $value),
             'zip_code' => $value === null || is_string($value) ? $this->zip_code = $value : parent::assignMember($name, $value),

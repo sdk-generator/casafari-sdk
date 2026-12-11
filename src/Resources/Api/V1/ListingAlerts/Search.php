@@ -16,11 +16,6 @@ final class Search extends \CasafariSDK\Client
                 'OAuth2ClientCredentials' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\CasafariSDK\\Responses\\Errors\\Status400Response',
-            401 => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
-            403 => '\\CasafariSDK\\Responses\\Errors\\Status403Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\CasafariSDK\\Responses\\Errors\\Status400Response',
@@ -35,7 +30,7 @@ final class Search extends \CasafariSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\CasafariSDK\\Collections\\Api\\V1\\ListingAlerts\\Search\\Post\\ListingAlertsSearchCollection',
+        'responseType' => '\\CasafariSDK\\Collections\\Responses\\Api\\V1\\ListingAlerts\\Search\\Post\\ListingAlertsSearchResponseArray',
         'requestBody' => [
             'type' => '\\CasafariSDK\\DTOs\\Api\\AlertsSearchFilterV1',
             'nullable' => false,
@@ -49,9 +44,9 @@ final class Search extends \CasafariSDK\Client
      *
      * Returns paginated list of alerts (by requested parameters) for currently authenticated user.
      */
-    public function post(\CasafariSDK\DTOs\Api\AlertsSearchFilterV1|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\CasafariSDK\Params\Query\Api\V1\ListingAlerts\Search\Post $query = null): \CasafariSDK\Collections\Api\V1\ListingAlerts\Search\Post\ListingAlertsSearchCollection
+    public function post(\CasafariSDK\DTOs\Api\AlertsSearchFilterV1|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\CasafariSDK\Params\Query\Api\V1\ListingAlerts\Search\Post $query = null): \CasafariSDK\Collections\Responses\Api\V1\ListingAlerts\Search\Post\ListingAlertsSearchResponseArray
     {
-        /** @var \CasafariSDK\Collections\Api\V1\ListingAlerts\Search\Post\ListingAlertsSearchCollection $result */
+        /** @var \CasafariSDK\Collections\Responses\Api\V1\ListingAlerts\Search\Post\ListingAlertsSearchResponseArray $result */
         $result = $this->executeInputs(self::operation(self::POST), body: $body, query: $query);
         return $result;
     }

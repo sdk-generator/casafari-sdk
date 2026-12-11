@@ -15,14 +15,14 @@ final class Response extends \SDKGenerator\Runtime\DTO
 ];
 
     public ?string $details;
-    public ?\CasafariSDK\Collections\StringCollection $errors;
+    public ?\TypedArray\StringArray $errors;
     public string $message;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'details' => $value === null || is_string($value) ? $this->details = $value : parent::assignMember($name, $value),
-            'errors' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item))) ? $this->errors = $value === null ? null : new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'errors' => $value === null ? $this->errors = null : (($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->errors = $list : parent::assignMember($name, $value)),
             'message' => is_string($value) ? $this->message = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

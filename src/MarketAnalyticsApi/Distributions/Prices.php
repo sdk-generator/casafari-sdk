@@ -11,7 +11,7 @@ final class Prices extends \CasafariSDK\CasafariAPISDK
      *
      * Returns the number of properties distributed across price ranges.<br>Each range is defined by price boundaries and shows the number of properties with prices falling within those boundaries.
      */
-    public static function post(\CasafariSDK\DTOs\MarketAnalyticsApi\PriceDistribution\RequestSchema $body): ?\CasafariSDK\Collections\MarketAnalyticsApi\Distributions\Prices\Post\DistributionsPricesCollection
+    public static function post(\CasafariSDK\DTOs\MarketAnalyticsApi\PriceDistribution\RequestSchema $body): ?\CasafariSDK\Collections\MarketAnalyticsApi\PriceDistributionUnit\ResponseSchemaArray
     {
         return self::client()->resource(\CasafariSDK\Resources\MarketAnalyticsApi\Distributions\Prices::class)->post($body);
     }

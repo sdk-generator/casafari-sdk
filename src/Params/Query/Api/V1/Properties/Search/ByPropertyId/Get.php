@@ -5,12 +5,7 @@ namespace CasafariSDK\Params\Query\Api\V1\Properties\Search\ByPropertyId;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-    'query' => [
-        'limit' => 'limit',
-        'offset' => 'offset',
-    ],
-];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?int $limit;
     public ?int $offset;

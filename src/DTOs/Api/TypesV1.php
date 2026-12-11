@@ -13,10 +13,10 @@ final class TypesV1 extends \SDKGenerator\Runtime\DTO
     /**
      * List of grouped property types.
      */
-    public \CasafariSDK\Collections\Api\TypesV1\TypesCollection $types;
+    public \CasafariSDK\Collections\Api\TypesV1\TypesArray $types;
     /**
      * List of type names with countries where each type is available.
      */
-    public \CasafariSDK\Collections\Api\TypesV1\WithCountriesCollection $types_with_countries;
+    public \CasafariSDK\Collections\Api\TypesV1\WithCountriesArray $types_with_countries;
 
 }

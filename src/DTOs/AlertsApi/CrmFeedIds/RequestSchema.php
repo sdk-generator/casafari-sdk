@@ -19,7 +19,7 @@ final class RequestSchema extends \SDKGenerator\Runtime\DTO
     ],
 ];
 
-    public \CasafariSDK\Collections\StringCollection $feed_ids {
+    public \TypedArray\StringArray $feed_ids {
         set {
             $this->assigning('feed_ids', $value);
             $this->feed_ids = $value;
@@ -29,7 +29,7 @@ final class RequestSchema extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'feed_ids' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->feed_ids = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'feed_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->feed_ids = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

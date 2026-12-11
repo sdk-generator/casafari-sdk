@@ -11,7 +11,7 @@ final class Conditions extends \CasafariSDK\CasafariAPISDK
      *
      * Returns a list of all possible estate conditions.
      */
-    public static function get(): \CasafariSDK\Collections\Api\V1\References\Conditions\Get\ReferencesConditionsCollection
+    public static function get(): \CasafariSDK\Collections\Api\ConditionsV1Array
     {
         return self::client()->resource(\CasafariSDK\Resources\Api\V1\References\Conditions::class)->get();
     }

@@ -16,10 +16,6 @@ final class Webhooks extends \CasafariSDK\Client
                 'OAuth2ClientCredentials' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\CasafariSDK\\DTOs\\AlertsApi\\ErrorDetailSchema',
-            422 => '\\CasafariSDK\\DTOs\\AlertsApi\\HTTPValidationError',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\CasafariSDK\\DTOs\\AlertsApi\\ErrorDetailSchema',

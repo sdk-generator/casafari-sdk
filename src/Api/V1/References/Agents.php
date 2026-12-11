@@ -11,7 +11,7 @@ final class Agents extends \CasafariSDK\CasafariAPISDK
      *
      * Returns a list of all possible agents with user restrictions.
      */
-    public static function get(?\CasafariSDK\Params\Query\Api\V1\References\Agents\Get $query = null): \CasafariSDK\Collections\Api\V1\References\Agents\Get\ReferencesAgentsCollection
+    public static function get(?\CasafariSDK\Params\Query\Api\V1\References\Agents\Get $query = null): \CasafariSDK\Collections\Api\AgentsV1Array
     {
         return self::client()->resource(\CasafariSDK\Resources\Api\V1\References\Agents::class)->get($query);
     }

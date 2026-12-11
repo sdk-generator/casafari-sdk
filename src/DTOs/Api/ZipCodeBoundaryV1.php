@@ -13,7 +13,7 @@ final class ZipCodeBoundaryV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Zipcode boundary.
      */
-    public \CasafariSDK\Collections\Api\ZipCodeBoundaryV1\BoundaryArray\BoundaryCollection $boundary;
+    public \CasafariSDK\Collections\Api\ZipCodeBoundaryV1\BoundaryArrayArray $boundary;
     /**
      * Zipcode.
      */

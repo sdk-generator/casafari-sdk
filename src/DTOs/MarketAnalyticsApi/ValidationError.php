@@ -14,9 +14,9 @@ final class ValidationError extends \SDKGenerator\Runtime\DTO
     'type',
 ];
 
-    public \CasafariSDK\DTOs\MarketAnalyticsApi\ValidationError\CtxDTO $ctx;
+    public \stdClass $ctx;
     public mixed $input;
-    public \CasafariSDK\Collections\MarketAnalyticsApi\ValidationError\LocCollection $loc;
+    public \CasafariSDK\Collections\MarketAnalyticsApi\ValidationError\LocArray $loc;
     public string $msg;
     public string $type;
 

@@ -33,7 +33,7 @@ final class SearchNewDevelopmentComparablesResponseV2 extends \SDKGenerator\Runt
     /**
      * Array of found DVF data (Request for geolocated property values).
      */
-    public \CasafariSDK\Collections\Api\SearchNewDevelopmentComparablesResponseV2\DvfResultsCollection $dvf_results;
+    public \CasafariSDK\Collections\Api\SearchNewDevelopmentComparablesResponseV2\DvfResultsArray $dvf_results;
     /**
      * Estimated prices calculated based on the found comparables (for `operation` defined in the request).
      */
@@ -45,12 +45,12 @@ final class SearchNewDevelopmentComparablesResponseV2 extends \SDKGenerator\Runt
     /**
      * Array of found new development unit comparables, the units of the target unit project first.
      */
-    public \CasafariSDK\Collections\Api\SearchNewDevelopmentComparablesResponseV2\ResultsCollection $results;
+    public \CasafariSDK\Collections\Api\SearchNewDevelopmentComparablesResponseV2\ResultsArray $results;
     /**
      * Statistics information for the found comparables (for `operation` defined in the request).
      */
     public ?\CasafariSDK\DTOs\Api\SearchNewDevelopmentComparablesResponseV2\StatisticsDTO $statistics;
-    public ?\CasafariSDK\Collections\Api\SearchNewDevelopmentComparablesResponseV2\TransactionalDataCollection $transactional_data;
+    public ?\CasafariSDK\Collections\Api\SearchNewDevelopmentComparablesResponseV2\TransactionalDataArray $transactional_data;
     /**
      * Not supported for new developments, always `null`.
      */

@@ -8,11 +8,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
     'locationId',
 ];
-    public const array OPERATION_FIELDS = [
-    'query' => [
-        'locationId' => 'locationId',
-    ],
-];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public int $locationId;
 

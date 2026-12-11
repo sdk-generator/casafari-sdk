@@ -17,13 +17,14 @@ Thank you for helping maintain this **unofficial** Casafari API client.
 
 ## Local verification
 
-Use PHP 8.3+ and Composer 2:
+Use PHP 8.4 or later and Composer 2.
 
 ```sh
 composer validate --strict --no-check-lock
 composer install --no-interaction --prefer-dist
 find src Tests -name '*.php' -print0 | xargs -0 -n1 php -l
-vendor/bin/phpunit -c phpunit.xml
+composer regenerate:check
+composer test
 composer audit --no-interaction
 ```
 

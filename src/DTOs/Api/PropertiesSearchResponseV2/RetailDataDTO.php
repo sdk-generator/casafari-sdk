@@ -36,7 +36,7 @@ final class RetailDataDTO extends \SDKGenerator\Runtime\DTO
     /**
      * What kind of business can/did run in this commercial property (e.g. cafe, restaurant, grocery store, dental clinic).
      */
-    public ?\CasafariSDK\Collections\StringCollection $possible_business_types;
+    public ?\TypedArray\StringArray $possible_business_types;
     /**
      * Price range if the property is available for transfer.
      */
@@ -48,7 +48,7 @@ final class RetailDataDTO extends \SDKGenerator\Runtime\DTO
             'is_street_level' => $value === null || is_bool($value) ? $this->is_street_level = $value : parent::assignMember($name, $value),
             'number_of_floors' => $value === null || is_int($value) ? $this->number_of_floors = $value : parent::assignMember($name, $value),
             'number_of_premises' => $value === null || is_int($value) ? $this->number_of_premises = $value : parent::assignMember($name, $value),
-            'possible_business_types' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item))) ? $this->possible_business_types = $value === null ? null : new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'possible_business_types' => $value === null ? $this->possible_business_types = null : (($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->possible_business_types = $list : parent::assignMember($name, $value)),
             default => parent::assignMember($name, $value),
         };
     }

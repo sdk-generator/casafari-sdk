@@ -53,7 +53,7 @@ final class TransactionalDataDTO extends \SDKGenerator\Runtime\DTO
     public ?string $cadastral_reference;
     public ?int $construction_year;
     public \CasafariSDK\DTOs\Api\SearchNewDevelopmentComparablesResponseV2\TransactionalDataItem\CoordinatesDTO $coordinates;
-    public \CasafariSDK\Enums\Api\SearchNewDevelopmentComparablesResponseV2\TransactionalDataItem\CountryCodeEnum $country_code;
+    public \CasafariSDK\Enums\CountryCode\TransactionalDataEnum $country_code;
     /**
      * Price currency code.
      */
@@ -74,7 +74,7 @@ final class TransactionalDataDTO extends \SDKGenerator\Runtime\DTO
     }
     public \CasafariSDK\DTOs\Api\SearchNewDevelopmentComparablesResponseV2\TransactionalDataItem\LocationDTO $location;
     public ?int $location_id;
-    public \CasafariSDK\Collections\Api\SearchNewDevelopmentComparablesResponseV2\TransactionalDataItem\LocationsStructureCollection $locations_structure;
+    public \CasafariSDK\Collections\Api\SearchNewDevelopmentComparablesResponseV2\TransactionalDataItem\LocationsStructureArray $locations_structure;
     public ?float $plot_area;
     public ?float $price;
     public ?float $price_per_sqm;
@@ -95,7 +95,7 @@ final class TransactionalDataDTO extends \SDKGenerator\Runtime\DTO
     public ?string $source_annexes;
     public ?string $source_typology;
     public ?float $total_area;
-    public \CasafariSDK\Enums\Api\SearchNewDevelopmentComparablesResponseV2\TransactionalDataItem\TypeEnum $type;
+    public \CasafariSDK\Enums\TypeEnum $type;
     public ?string $type_group;
     /**
      * Flag indicating whether the transaction was financed with a mortgage.
@@ -110,7 +110,7 @@ final class TransactionalDataDTO extends \SDKGenerator\Runtime\DTO
             'bedrooms' => $value === null || is_int($value) ? $this->bedrooms = $value : parent::assignMember($name, $value),
             'cadastral_reference' => $value === null || is_string($value) ? $this->cadastral_reference = $value : parent::assignMember($name, $value),
             'construction_year' => $value === null || is_int($value) ? $this->construction_year = $value : parent::assignMember($name, $value),
-            'country_code' => is_string($value) ? $this->country_code = \CasafariSDK\Enums\Api\SearchNewDevelopmentComparablesResponseV2\TransactionalDataItem\CountryCodeEnum::from($value) : parent::assignMember($name, $value),
+            'country_code' => is_string($value) ? $this->country_code = \CasafariSDK\Enums\CountryCode\TransactionalDataEnum::from($value) : parent::assignMember($name, $value),
             'currency' => $value === null || is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'distance' => $value === null || is_float($value) ? $this->distance = $value : parent::assignMember($name, $value),
             'id' => is_int($value) ? $this->id = $value : parent::assignMember($name, $value),
@@ -125,7 +125,7 @@ final class TransactionalDataDTO extends \SDKGenerator\Runtime\DTO
             'source_annexes' => $value === null || is_string($value) ? $this->source_annexes = $value : parent::assignMember($name, $value),
             'source_typology' => $value === null || is_string($value) ? $this->source_typology = $value : parent::assignMember($name, $value),
             'total_area' => $value === null || is_float($value) ? $this->total_area = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \CasafariSDK\Enums\Api\SearchNewDevelopmentComparablesResponseV2\TransactionalDataItem\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \CasafariSDK\Enums\TypeEnum::from($value) : parent::assignMember($name, $value),
             'type_group' => $value === null || is_string($value) ? $this->type_group = $value : parent::assignMember($name, $value),
             'with_mortgage' => $value === null || is_bool($value) ? $this->with_mortgage = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

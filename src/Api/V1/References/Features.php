@@ -11,7 +11,7 @@ final class Features extends \CasafariSDK\CasafariAPISDK
      *
      * Returns a list of all possible property features.
      */
-    public static function get(): \CasafariSDK\Collections\Api\V1\References\Features\Get\ReferencesFeaturesCollection
+    public static function get(): \CasafariSDK\Collections\Api\FeaturesV1Array
     {
         return self::client()->resource(\CasafariSDK\Resources\Api\V1\References\Features::class)->get();
     }

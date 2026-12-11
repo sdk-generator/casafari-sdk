@@ -57,6 +57,14 @@ final class ResultsDTO extends \SDKGenerator\Runtime\DTO
 ];
 
     protected const array VALIDATION = [
+    'listing_urls' => [
+        'items' => [
+            'type' => 'string',
+            'rules' => [
+                'format' => 'uri',
+            ],
+        ],
+    ],
     'rented_at' => [
         'format' => 'date',
     ],
@@ -92,7 +100,7 @@ final class ResultsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Property condition, as returned by the [GET /api/v1/references/conditions](/#operation/api__get__v1__references__conditions) endpoint.
      */
-    public \CasafariSDK\Enums\Api\SearchComparablesResponseV2\ResultsItem\ConditionEnum $condition;
+    public \CasafariSDK\Enums\ConditionEnum $condition;
     /**
      * Construction year.
      */
@@ -148,7 +156,12 @@ final class ResultsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Listing urls of the comparable.
      */
-    public \CasafariSDK\Collections\Api\SearchComparablesResponseV1\ResultsItem\ListingUrlsCollection $listing_urls;
+    public \TypedArray\StringArray $listing_urls {
+        set {
+            $this->assigning('listing_urls', $value);
+            $this->listing_urls = $value;
+        }
+    }
     /**
      * Living area.
      */
@@ -160,15 +173,15 @@ final class ResultsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Information about all the parent locations (including property location) up to the country.
      */
-    public \CasafariSDK\Collections\Api\SearchComparablesResponseV2\ResultsItem\LocationsStructureCollection $locations_structure;
+    public \CasafariSDK\Collections\Api\SearchComparablesResponseV2\ResultsItem\LocationsStructureArray $locations_structure;
     /**
      * Operation types for which property is available.
      */
-    public \CasafariSDK\Collections\Api\SearchComparablesResponseV2\ResultsItem\OperationsCollection $operations;
+    public \CasafariSDK\Collections\Operation\AlertsApiEnumArray $operations;
     /**
      * List of the original picture image URLs.
      */
-    public \CasafariSDK\Collections\StringCollection $pictures;
+    public \TypedArray\StringArray $pictures;
     /**
      * Plot area.
      */
@@ -188,7 +201,7 @@ final class ResultsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * List of reference numbers from listings.
      */
-    public \CasafariSDK\Collections\StringCollection $ref_numbers;
+    public \TypedArray\StringArray $ref_numbers;
     /**
      * Number of active listings for this property on the rental market.
      */
@@ -200,7 +213,7 @@ final class ResultsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Rent period.
      */
-    public \CasafariSDK\Enums\Api\SearchComparablesResponseV2\ResultsItem\RentPeriodEnum $rent_period;
+    public \CasafariSDK\Enums\RentPeriodEnum $rent_period;
     /**
      * Rent price, in the currency of the listings (specified by the `rent_currency` field).
      */
@@ -224,11 +237,11 @@ final class ResultsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Rent status.
      */
-    public \CasafariSDK\Enums\Api\SearchComparablesResponseV2\ResultsItem\RentStatusEnum $rent_status;
+    public \CasafariSDK\Enums\RentStatusEnum $rent_status;
     /**
      * Information about the property last activity on the rental market.
      */
-    public ?\CasafariSDK\DTOs\Api\SearchComparablesResponseV2\ResultsItem\OnMarketDTO $rent_time_on_market;
+    public ?\stdClass $rent_time_on_market;
     /**
      * Date when the property was rented.
      * Format: date
@@ -274,11 +287,11 @@ final class ResultsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Sale status.
      */
-    public \CasafariSDK\Enums\Api\SearchComparablesResponseV2\ResultsItem\SaleStatusEnum $sale_status;
+    public \CasafariSDK\Enums\SaleStatusEnum $sale_status;
     /**
      * Information about the property last activity on the sales market.
      */
-    public ?\CasafariSDK\DTOs\Api\SearchComparablesResponseV2\ResultsItem\SaleTimeOnMarket\OnMarketDTO $sale_time_on_market;
+    public ?\stdClass $sale_time_on_market;
     /**
      * Similarity score of the property. Value between 0 and 1. Indicates how property parameters are close to the requested ones.
      */
@@ -300,7 +313,7 @@ final class ResultsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * List of the thumbnail image URLs.
      */
-    public \CasafariSDK\Collections\StringCollection $thumbnails;
+    public \TypedArray\StringArray $thumbnails;
     /**
      * Property title.
      */
@@ -320,11 +333,11 @@ final class ResultsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Property type, as returned by the [GET /api/v1/references/types](/#operation/api__get__v1__references__types) endpoint.
      */
-    public \CasafariSDK\Enums\Api\SearchComparablesResponseV2\ResultsItem\TypeEnum $type;
+    public \CasafariSDK\Enums\TypeEnum $type;
     /**
      * Property type group, as returned by the [GET /api/v1/references/types](/#operation/api__get__v1__references__types) endpoint.
      */
-    public \CasafariSDK\Enums\Api\SearchComparablesResponseV2\ResultsItem\TypeGroupEnum $type_group;
+    public \CasafariSDK\Enums\TypeGroupEnum $type_group;
     /**
      * The location zip code.
      */
@@ -336,7 +349,7 @@ final class ResultsDTO extends \SDKGenerator\Runtime\DTO
             'address' => is_string($value) ? $this->address = $value : parent::assignMember($name, $value),
             'bathrooms' => is_int($value) ? $this->bathrooms = $value : parent::assignMember($name, $value),
             'bedrooms' => $value === null || is_int($value) ? $this->bedrooms = $value : parent::assignMember($name, $value),
-            'condition' => is_string($value) ? $this->condition = \CasafariSDK\Enums\Api\SearchComparablesResponseV2\ResultsItem\ConditionEnum::from($value) : parent::assignMember($name, $value),
+            'condition' => is_string($value) ? $this->condition = \CasafariSDK\Enums\ConditionEnum::from($value) : parent::assignMember($name, $value),
             'construction_year' => is_int($value) ? $this->construction_year = $value : parent::assignMember($name, $value),
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'distance' => $value === null || is_float($value) ? $this->distance = $value : parent::assignMember($name, $value),
@@ -348,22 +361,22 @@ final class ResultsDTO extends \SDKGenerator\Runtime\DTO
             'is_private_property' => is_bool($value) ? $this->is_private_property = $value : parent::assignMember($name, $value),
             'last_rent_price_reduction' => is_float($value) ? $this->last_rent_price_reduction = $value : parent::assignMember($name, $value),
             'last_sale_price_reduction' => is_float($value) ? $this->last_sale_price_reduction = $value : parent::assignMember($name, $value),
-            'listing_urls' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->listing_urls = new \CasafariSDK\Collections\Api\SearchComparablesResponseV1\ResultsItem\ListingUrlsCollection($value) : parent::assignMember($name, $value),
+            'listing_urls' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->listing_urls = $list : parent::assignMember($name, $value),
             'living_area' => is_int($value) ? $this->living_area = $value : parent::assignMember($name, $value),
-            'pictures' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->pictures = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'pictures' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->pictures = $list : parent::assignMember($name, $value),
             'plot_area' => is_int($value) ? $this->plot_area = $value : parent::assignMember($name, $value),
             'primary_listing_id' => is_int($value) ? $this->primary_listing_id = $value : parent::assignMember($name, $value),
             'property_id' => is_int($value) ? $this->property_id = $value : parent::assignMember($name, $value),
             'property_url' => $value === null || is_string($value) ? $this->property_url = $value : parent::assignMember($name, $value),
-            'ref_numbers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->ref_numbers = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'ref_numbers' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->ref_numbers = $list : parent::assignMember($name, $value),
             'rent_active_listings_count' => is_int($value) ? $this->rent_active_listings_count = $value : parent::assignMember($name, $value),
             'rent_currency' => is_string($value) ? $this->rent_currency = $value : parent::assignMember($name, $value),
-            'rent_period' => is_string($value) ? $this->rent_period = \CasafariSDK\Enums\Api\SearchComparablesResponseV2\ResultsItem\RentPeriodEnum::from($value) : parent::assignMember($name, $value),
+            'rent_period' => is_string($value) ? $this->rent_period = \CasafariSDK\Enums\RentPeriodEnum::from($value) : parent::assignMember($name, $value),
             'rent_price' => is_int($value) ? $this->rent_price = $value : parent::assignMember($name, $value),
             'rent_price_base' => is_int($value) ? $this->rent_price_base = $value : parent::assignMember($name, $value),
             'rent_price_per_sqm' => is_float($value) ? $this->rent_price_per_sqm = $value : parent::assignMember($name, $value),
             'rent_price_per_sqm_base' => is_float($value) ? $this->rent_price_per_sqm_base = $value : parent::assignMember($name, $value),
-            'rent_status' => is_string($value) ? $this->rent_status = \CasafariSDK\Enums\Api\SearchComparablesResponseV2\ResultsItem\RentStatusEnum::from($value) : parent::assignMember($name, $value),
+            'rent_status' => is_string($value) ? $this->rent_status = \CasafariSDK\Enums\RentStatusEnum::from($value) : parent::assignMember($name, $value),
             'rented_at' => $value === null || is_string($value) ? $this->rented_at = $value : parent::assignMember($name, $value),
             'rooms' => is_int($value) ? $this->rooms = $value : parent::assignMember($name, $value),
             'sale_active_listings_count' => is_int($value) ? $this->sale_active_listings_count = $value : parent::assignMember($name, $value),
@@ -372,17 +385,17 @@ final class ResultsDTO extends \SDKGenerator\Runtime\DTO
             'sale_price_base' => is_int($value) ? $this->sale_price_base = $value : parent::assignMember($name, $value),
             'sale_price_per_sqm' => is_float($value) ? $this->sale_price_per_sqm = $value : parent::assignMember($name, $value),
             'sale_price_per_sqm_base' => is_float($value) ? $this->sale_price_per_sqm_base = $value : parent::assignMember($name, $value),
-            'sale_status' => is_string($value) ? $this->sale_status = \CasafariSDK\Enums\Api\SearchComparablesResponseV2\ResultsItem\SaleStatusEnum::from($value) : parent::assignMember($name, $value),
+            'sale_status' => is_string($value) ? $this->sale_status = \CasafariSDK\Enums\SaleStatusEnum::from($value) : parent::assignMember($name, $value),
             'similarity_score' => is_float($value) ? $this->similarity_score = $value : parent::assignMember($name, $value),
             'sold_at' => $value === null || is_string($value) ? $this->sold_at = $value : parent::assignMember($name, $value),
             'terrace_area' => is_int($value) ? $this->terrace_area = $value : parent::assignMember($name, $value),
-            'thumbnails' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->thumbnails = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'thumbnails' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->thumbnails = $list : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             'total_area' => is_int($value) ? $this->total_area = $value : parent::assignMember($name, $value),
             'total_rent_price_change' => is_float($value) ? $this->total_rent_price_change = $value : parent::assignMember($name, $value),
             'total_sale_price_change' => is_float($value) ? $this->total_sale_price_change = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \CasafariSDK\Enums\Api\SearchComparablesResponseV2\ResultsItem\TypeEnum::from($value) : parent::assignMember($name, $value),
-            'type_group' => is_string($value) ? $this->type_group = \CasafariSDK\Enums\Api\SearchComparablesResponseV2\ResultsItem\TypeGroupEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \CasafariSDK\Enums\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type_group' => is_string($value) ? $this->type_group = \CasafariSDK\Enums\TypeGroupEnum::from($value) : parent::assignMember($name, $value),
             'zip_code' => $value === null || is_string($value) ? $this->zip_code = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

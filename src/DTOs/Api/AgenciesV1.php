@@ -22,14 +22,14 @@ final class AgenciesV1 extends \SDKGenerator\Runtime\DTO
     /**
      * List of source IDs that belongs to the agency.
      */
-    public \CasafariSDK\Collections\IntegerCollection $source_ids;
+    public \TypedArray\IntegerArray $source_ids;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'agency_type' => is_string($value) ? $this->agency_type = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'source_ids' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item)) ? $this->source_ids = new \CasafariSDK\Collections\IntegerCollection($value) : parent::assignMember($name, $value),
+            'source_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\IntegerArray::class, 'int')) !== null ? $this->source_ids = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

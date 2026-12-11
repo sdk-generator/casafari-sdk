@@ -47,7 +47,7 @@ final class Request extends \SDKGenerator\Runtime\DTO
             $this->bedrooms = $value;
         }
     }
-    public \CasafariSDK\Enums\MarketAnalyticsApi\InternalConditionEnum $condition_type;
+    public \CasafariSDK\Enums\InternalConditionEnum $condition_type;
     public int $construction_year;
     public \CasafariSDK\DTOs\MarketAnalyticsApi\GeoPoint $coordinates;
     public int $country_id;
@@ -76,14 +76,14 @@ final class Request extends \SDKGenerator\Runtime\DTO
             $this->total_area = $value;
         }
     }
-    public \CasafariSDK\Enums\MarketAnalyticsApi\EstateTypeGroupEnum $type_group;
-    public \CasafariSDK\Enums\MarketAnalyticsApi\InternalEstateTypeEnum $type_id;
+    public \CasafariSDK\Enums\EstateTypeGroupEnum $type_group;
+    public \CasafariSDK\Enums\InternalEstateTypeEnum $type_id;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'bedrooms' => is_int($value) ? $this->bedrooms = $value : parent::assignMember($name, $value),
-            'condition_type' => is_string($value) ? $this->condition_type = \CasafariSDK\Enums\MarketAnalyticsApi\InternalConditionEnum::from($value) : parent::assignMember($name, $value),
+            'condition_type' => is_string($value) ? $this->condition_type = \CasafariSDK\Enums\InternalConditionEnum::from($value) : parent::assignMember($name, $value),
             'construction_year' => is_int($value) ? $this->construction_year = $value : parent::assignMember($name, $value),
             'coordinates' => $value instanceof \stdClass ? $this->coordinates = new \CasafariSDK\DTOs\MarketAnalyticsApi\GeoPoint($value) : parent::assignMember($name, $value),
             'country_id' => is_int($value) ? $this->country_id = $value : parent::assignMember($name, $value),
@@ -92,8 +92,8 @@ final class Request extends \SDKGenerator\Runtime\DTO
             'rooms' => is_int($value) ? $this->rooms = $value : parent::assignMember($name, $value),
             'sale_price' => is_int($value) ? $this->sale_price = $value : parent::assignMember($name, $value),
             'total_area' => is_int($value) ? $this->total_area = $value : parent::assignMember($name, $value),
-            'type_group' => is_string($value) ? $this->type_group = \CasafariSDK\Enums\MarketAnalyticsApi\EstateTypeGroupEnum::from($value) : parent::assignMember($name, $value),
-            'type_id' => is_int($value) ? $this->type_id = \CasafariSDK\Enums\MarketAnalyticsApi\InternalEstateTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type_group' => is_string($value) ? $this->type_group = \CasafariSDK\Enums\EstateTypeGroupEnum::from($value) : parent::assignMember($name, $value),
+            'type_id' => is_int($value) ? $this->type_id = \CasafariSDK\Enums\InternalEstateTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

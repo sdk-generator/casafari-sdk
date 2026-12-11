@@ -18,7 +18,7 @@ final class PropertiesSearchByListingIDsRequestV1 extends \SDKGenerator\Runtime\
     /**
      * List of listing IDs.
      */
-    public \CasafariSDK\Collections\Api\AlertsFeedV1\Filter\ListingIdsCollection $listing_ids {
+    public \CasafariSDK\Collections\IntegerMinimum1Array $listing_ids {
         set {
             $this->assigning('listing_ids', $value);
             $this->listing_ids = $value;
@@ -28,7 +28,7 @@ final class PropertiesSearchByListingIDsRequestV1 extends \SDKGenerator\Runtime\
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'listing_ids' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item)) ? $this->listing_ids = new \CasafariSDK\Collections\Api\AlertsFeedV1\Filter\ListingIdsCollection($value) : parent::assignMember($name, $value),
+            'listing_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \CasafariSDK\Collections\IntegerMinimum1Array::class, 'int')) !== null ? $this->listing_ids = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

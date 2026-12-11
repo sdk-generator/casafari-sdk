@@ -26,7 +26,7 @@ final class LocationDTO extends \SDKGenerator\Runtime\DTO
     /**
      * The location zip codes.
      */
-    public \CasafariSDK\Collections\StringCollection $zip_codes;
+    public \TypedArray\StringArray $zip_codes;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -34,7 +34,7 @@ final class LocationDTO extends \SDKGenerator\Runtime\DTO
             'administrative_level' => is_string($value) ? $this->administrative_level = $value : parent::assignMember($name, $value),
             'location_id' => is_int($value) ? $this->location_id = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'zip_codes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->zip_codes = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'zip_codes' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->zip_codes = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }
