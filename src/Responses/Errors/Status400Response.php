@@ -8,6 +8,6 @@ final class Status400Response extends \SDKGenerator\Runtime\DTO
     /**
      * Description of the errors encountered.
      */
-    public \CasafariSDK\Responses\Errors\Status400\ErrorsResponse $errors;
+    public \stdClass $errors;
 
 }

@@ -20,10 +20,6 @@ final class Bedrooms extends \CasafariSDK\Client
             200,
             204,
         ],
-        'errors' => [
-            400 => '\\CasafariSDK\\DTOs\\MarketAnalyticsApi\\Error\\Response',
-            422 => '\\CasafariSDK\\DTOs\\MarketAnalyticsApi\\HTTPValidationError',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\CasafariSDK\\DTOs\\MarketAnalyticsApi\\Error\\Response',
@@ -36,7 +32,7 @@ final class Bedrooms extends \CasafariSDK\Client
         ],
         'responseTypes' => [
             200 => [
-                'type' => '\\CasafariSDK\\Collections\\MarketAnalyticsApi\\Distributions\\Bedrooms\\Post\\DistributionsBedroomsCollection',
+                'type' => '\\CasafariSDK\\Collections\\MarketAnalyticsApi\\BedroomsDistributionUnit\\ResponseSchemaArray',
                 'schemaNullable' => false,
             ],
             204 => [
@@ -57,9 +53,9 @@ final class Bedrooms extends \CasafariSDK\Client
      *
      * Returns property distribution based on the number of bedrooms.<br>Each distribution unit includes the bedroom count, number of matching properties, and related analysis.
      */
-    public function post(\CasafariSDK\DTOs\MarketAnalyticsApi\BedroomsDistribution\RequestSchema $body): ?\CasafariSDK\Collections\MarketAnalyticsApi\Distributions\Bedrooms\Post\DistributionsBedroomsCollection
+    public function post(\CasafariSDK\DTOs\MarketAnalyticsApi\BedroomsDistribution\RequestSchema $body): ?\CasafariSDK\Collections\MarketAnalyticsApi\BedroomsDistributionUnit\ResponseSchemaArray
     {
-        /** @var ?\CasafariSDK\Collections\MarketAnalyticsApi\Distributions\Bedrooms\Post\DistributionsBedroomsCollection $result */
+        /** @var ?\CasafariSDK\Collections\MarketAnalyticsApi\BedroomsDistributionUnit\ResponseSchemaArray $result */
         $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }

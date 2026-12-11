@@ -9,15 +9,15 @@ Unofficial PHP SDK for the **Casafari REST API** (properties, comparables, listi
 market analytics, alert webhooks and feeds).
 The code in `src/` is **generated** from the API's OpenAPI contract (`contract/openapi.json`, published by Casafari at
 <https://docs.api.casafari.com/openapi.json>) by [sdk-generator](https://github.com/sdk-generator/sdk-generator) and runs on
-[sdk-runtime](https://github.com/sdk-generator/sdk-runtime): typed models, typed collections, validation where a value
-enters a model (when you set a property or when an answer is read), one exception type per kind of failure. Nothing in
-`src/` is edited by hand.
+[sdk-runtime](https://github.com/sdk-generator/sdk-runtime). It provides typed input models and typed response
+collections. Constructing or assigning an input applies its declared rules. Reading a response checks whether the
+payload can be decoded into its declared PHP types. Regenerate `src/` from the saved contract.
 
 > **0.6.0 replaced the CRM API v1 with this API.** The two share no operations. For the CRM API v1 use 0.5.x.
 
 ## Installation
 
-PHP 8.4 or later.
+PHP 8.4 or later. The package uses sdk-runtime 3.x.
 
 ```bash
 composer require sdk-generator/casafari-sdk
@@ -28,13 +28,20 @@ composer require sdk-generator/casafari-sdk
 The production server (`https://api.casafari.com`) is the default. The API declares two security schemes; give the
 SDK whichever you have, keyed by the scheme's name.
 
-**OAuth2 client credentials (recommended).** Create a client in Casafari's Settings, API Clients. The runtime fetches
-the token, keeps it for its 30 minutes and renews it:
+**OAuth2 client credentials.** Create a client in Casafari's Settings under API Clients. Set
+`CASAFARI_CLIENT_ID` and `CASAFARI_CLIENT_SECRET` in the environment. The runtime obtains a token and caches it
+until it nears the expiry reported by the token endpoint.
 
 ```php
 use CasafariSDK\Client;
 use CasafariSDK\Configuration;
 use SDKGenerator\Runtime\Security\{OAuth2Client, OAuth2ClientCredentials, OAuth2Endpoints, OAuth2Options, SecurityCredentials};
+
+$clientId = getenv('CASAFARI_CLIENT_ID');
+$clientSecret = getenv('CASAFARI_CLIENT_SECRET');
+if ($clientId === false || $clientSecret === false) {
+    throw new RuntimeException('Set CASAFARI_CLIENT_ID and CASAFARI_CLIENT_SECRET.');
+}
 
 $configuration = new Configuration();
 $configuration->securityCredentials = new SecurityCredentials([
@@ -60,8 +67,9 @@ $configuration->securityCredentials = new SecurityCredentials(['HTTPBearer' => $
 
 ## Calling operations
 
-Each route is one class under `CasafariSDK\Resources\` (instance) and `CasafariSDK\Api\` (static facade) named after
-its path; the request body and the query parameters are typed models.
+Each route is one class under `CasafariSDK\Resources\` (instance). Static facades mirror the paths under `CasafariSDK\`.
+For routes beginning with `/api`, the static classes are under `CasafariSDK\Api\`. Request bodies and
+query parameters use separate inputs.
 
 ```php
 use CasafariSDK\Params\Query\Api\V1\References\Locations\ByCoordinates\Get as ByCoordinates;
@@ -70,7 +78,9 @@ use CasafariSDK\Resources\Api\V1\References\Locations\ByCoordinates as LocationB
 $params = new ByCoordinates(latitude: 41.3874, longitude: 2.1686);
 
 $location = $client->resource(LocationByCoordinates::class)->get($params);   // ReferenceLocationV1
-echo $location->name;
+if (isset($location->name)) {
+    echo $location->name, PHP_EOL;
+}
 ```
 
 Or with the facade, configured once:
@@ -88,17 +98,22 @@ throws; test with `isset()`.
 | Exception | When |
 | --- | --- |
 | `SDKGenerator\Runtime\ApiException` | The API answered with a failing status. `$e->getCode()` is the status, `$e->response->body` the raw body. |
-| `SDKGenerator\Runtime\InvalidResponseException` | A success answer that does not fit the contract. `$e->response` keeps the raw answer. |
-| `UnexpectedValueException` / `TypeError` | What you build does not fit the contract (a value outside a range or an enum, a wrong type); nothing is sent. |
+| `SDKGenerator\Runtime\InvalidResponseException` | A success body cannot be decoded into the declared PHP types. For example, the body contains invalid JSON or an unknown enum case. `$e->response` keeps the raw answer. |
+| `UnexpectedValueException` / `TypeError` | A value fails a rule or its PHP type check while you construct or assign an input. |
 
-A value is checked where it enters a model: a body or an answer is checked when you set a property or when it is read
-(`$login->password = ''` raises at once), and the parameters of a call are checked once when the call is made, before
-anything is sent. `$model->validate()` checks everything on demand.
+An input's properties are checked when assigned, so `$login->password = ''` fails immediately. An operation serializes
+the resulting input. To explicitly recheck a parameter object, call `$params->validate()`. To check a request DTO's
+required fields and nested values before sending, call `$body->validateForRequest()`.
+
+Decoding can leave a missing response field uninitialized. Use `isset()` before reading data the server may omit.
+To check required fields and schema rules on a returned DTO, call `$answer->validateForResponse()`. For a typed
+collection, `$list->validateContents()` checks the stored types and its collection rules. Validate individual DTOs when
+you need their field rules checked. [Runtime validation](https://github.com/sdk-generator/sdk-runtime/blob/main/docs/validation.md)
 
 ## Middleware
 
 `CasafariSDK\Middlewares\LogMiddleware` (error log) and `EchoMiddleware` (standard output) show requests and responses.
-They implement the runtime's `HttpMiddlewareInterface`, so you can write your own:
+They implement the runtime's `HttpMiddlewareInterface`. They log URLs and bodies, including data returned by login.
 
 ```php
 $configuration->middleware = [new \CasafariSDK\Middlewares\LogMiddleware()];
@@ -106,14 +121,18 @@ $configuration->middleware = [new \CasafariSDK\Middlewares\LogMiddleware()];
 
 ## Regenerating
 
-`src/` is a build output. To follow a new version of the contract, download it again and run:
+Regenerate from the saved `contract/openapi.json` with the generator installed as a Composer development dependency.
 
 ```bash
-curl -o contract/openapi.json https://docs.api.casafari.com/openapi.json
 composer install
-composer regenerate          # rewrites src/
-composer regenerate:check    # fails if src/ differs from the contract (also run by the tests)
+composer regenerate
+composer regenerate:check
+composer test
 ```
+
+`composer regenerate` replaces `src/`. The check compares it against the saved contract. Both commands run locally
+without Casafari credentials. When updating the contract, review changes to the specification and SDK before committing.
+[Vendor specification](https://docs.api.casafari.com/openapi.json)
 
 ## Releasing
 

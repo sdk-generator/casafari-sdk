@@ -16,9 +16,6 @@ final class AlertFeeds extends \CasafariSDK\Client
                 'OAuth2ClientCredentials' => [],
             ],
         ],
-        'errors' => [
-            422 => '\\CasafariSDK\\DTOs\\AlertsApi\\HTTPValidationError',
-        ],
         'errorResponses' => [
             422 => [
                 'type' => '\\CasafariSDK\\DTOs\\AlertsApi\\HTTPValidationError',

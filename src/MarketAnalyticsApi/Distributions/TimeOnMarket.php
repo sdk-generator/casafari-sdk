@@ -11,7 +11,7 @@ final class TimeOnMarket extends \CasafariSDK\CasafariAPISDK
      *
      * Returns time on market (days and months) distribution by price ranges.<br>Each distribution unit is defined by price boundaries and includes the time on market for properties within those boundaries.
      */
-    public static function post(\CasafariSDK\DTOs\MarketAnalyticsApi\TimeOnMarketDistribution\RequestSchema $body): ?\CasafariSDK\Collections\MarketAnalyticsApi\Distributions\TimeOnMarket\Post\DistributionsTimeOnMarketCollection
+    public static function post(\CasafariSDK\DTOs\MarketAnalyticsApi\TimeOnMarketDistribution\RequestSchema $body): ?\CasafariSDK\Collections\MarketAnalyticsApi\TimeOnMarketDistributionUnit\ResponseSchemaArray
     {
         return self::client()->resource(\CasafariSDK\Resources\MarketAnalyticsApi\Distributions\TimeOnMarket::class)->post($body);
     }

@@ -11,7 +11,7 @@ final class Search extends \CasafariSDK\CasafariAPISDK
      *
      * Search properties.
      */
-    public static function post(\CasafariSDK\DTOs\Api\PropertiesSearchRequestV1|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\CasafariSDK\Params\Query\Api\V1\Properties\Search\Post $query = null): \CasafariSDK\Collections\Api\V1\Properties\Search\Post\PropertiesSearchCollection
+    public static function post(\CasafariSDK\DTOs\Api\PropertiesSearchRequestV1|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\CasafariSDK\Params\Query\Api\V1\Properties\Search\Post $query = null): \CasafariSDK\Collections\Responses\Api\V1\Properties\Search\Post\PropertiesSearchResponseArray
     {
         return self::client()->resource(\CasafariSDK\Resources\Api\V1\Properties\Search::class)->post($body, $query);
     }
@@ -22,7 +22,7 @@ final class Search extends \CasafariSDK\CasafariAPISDK
      *
      * Returns a property object.
      */
-    public static function getByPropertyId(string $property_id, ?\CasafariSDK\Params\Query\Api\V1\Properties\Search\ByPropertyId\Get $query = null): \CasafariSDK\Collections\Api\V1\Properties\Search\ByPropertyId\Get\SearchByPropertyIdCollection
+    public static function getByPropertyId(string $property_id, ?\CasafariSDK\Params\Query\Api\V1\Properties\Search\ByPropertyId\Get $query = null): \CasafariSDK\Collections\Responses\Api\V1\Properties\Search\ByPropertyId\Get\SearchByPropertyIdResponseArray
     {
         return self::client()->resource(\CasafariSDK\Resources\Api\V1\Properties\Search::class)->getByPropertyId($property_id, $query);
     }

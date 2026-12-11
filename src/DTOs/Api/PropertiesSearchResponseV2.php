@@ -106,7 +106,7 @@ final class PropertiesSearchResponseV2 extends \SDKGenerator\Runtime\DTO
     /**
      * Property condition, as returned by the [GET /api/v1/references/conditions](/#operation/api__get__v1__references__conditions) endpoint.
      */
-    public \CasafariSDK\Enums\Api\PropertiesSearchResponseV2\ConditionEnum $condition;
+    public \CasafariSDK\Enums\ConditionEnum $condition;
     /**
      * Construction year.
      */
@@ -146,7 +146,7 @@ final class PropertiesSearchResponseV2 extends \SDKGenerator\Runtime\DTO
     /**
      * ('List of sale and rent price history data. <br/><strong>This field is deprecated and will be removed in the next major update.</strong><br/><strong>Please, use `sale_price_history and rent_price_history` field instead.</strong>',)
      */
-    public \CasafariSDK\Collections\Api\PropertiesSearchResponseV2\HistoryCollection $history;
+    public \CasafariSDK\Collections\Api\PropertiesSearchResponseV2\HistoryArray $history;
     /**
      * Whether the property is an auction property.
      */
@@ -162,7 +162,7 @@ final class PropertiesSearchResponseV2 extends \SDKGenerator\Runtime\DTO
     /**
      * The list of listings related to the property.
      */
-    public \CasafariSDK\Collections\Api\PropertiesSearchResponseV2\ListingsCollection $listings;
+    public \CasafariSDK\Collections\Api\PropertiesSearchResponseV2\ListingsArray $listings;
     /**
      * Living area.
      */
@@ -174,7 +174,7 @@ final class PropertiesSearchResponseV2 extends \SDKGenerator\Runtime\DTO
     /**
      * Information about all the parent locations (including property location) up to the country.
      */
-    public \CasafariSDK\Collections\Api\PropertiesSearchResponseV2\LocationsStructureCollection $locations_structure;
+    public \CasafariSDK\Collections\Api\PropertiesSearchResponseV2\LocationsStructureArray $locations_structure;
     /**
      * Minimum rental area in square meters (mainly applicable to commercial properties).<br><span style="color:red">Available only for Germany.</span>
      */
@@ -186,11 +186,11 @@ final class PropertiesSearchResponseV2 extends \SDKGenerator\Runtime\DTO
     /**
      * Operation types for which property is available.
      */
-    public \CasafariSDK\Collections\Api\PropertiesSearchResponseV2\OperationsCollection $operations;
+    public \CasafariSDK\Collections\Operation\AlertsApiEnumArray $operations;
     /**
      * List of the original picture image URLs.
      */
-    public \CasafariSDK\Collections\StringCollection $pictures;
+    public \TypedArray\StringArray $pictures;
     /**
      * Plot area.
      */
@@ -210,7 +210,7 @@ final class PropertiesSearchResponseV2 extends \SDKGenerator\Runtime\DTO
     /**
      * List of reference numbers from listings.
      */
-    public \CasafariSDK\Collections\StringCollection $ref_numbers;
+    public \TypedArray\StringArray $ref_numbers;
     /**
      * Rent price currency code.
      */
@@ -218,7 +218,7 @@ final class PropertiesSearchResponseV2 extends \SDKGenerator\Runtime\DTO
     /**
      * Rent period.
      */
-    public \CasafariSDK\Enums\Api\PropertiesSearchResponseV2\RentPeriodEnum $rent_period;
+    public \CasafariSDK\Enums\RentPeriodEnum $rent_period;
     /**
      * Current rent price, in the currency of the listings (specified by the `rent_currency` field).
      */
@@ -230,7 +230,7 @@ final class PropertiesSearchResponseV2 extends \SDKGenerator\Runtime\DTO
     /**
      * List of rent price history data.
      */
-    public \CasafariSDK\Collections\Api\PropertiesSearchResponseV2\PriceHistoryCollection $rent_price_history;
+    public \CasafariSDK\Collections\Api\PropertiesSearchResponseV2\PriceHistoryArray $rent_price_history;
     /**
      * Information about the last change of rent price.
      */
@@ -246,11 +246,11 @@ final class PropertiesSearchResponseV2 extends \SDKGenerator\Runtime\DTO
     /**
      * Current rent status of the property.
      */
-    public \CasafariSDK\Enums\Api\PropertiesSearchResponseV2\RentStatusEnum $rent_status;
+    public \CasafariSDK\Enums\RentStatusEnum $rent_status;
     /**
      * List of rent status history data.
      */
-    public \CasafariSDK\Collections\Api\PropertiesSearchResponseV2\StatusHistoryCollection $rent_status_history;
+    public \CasafariSDK\Collections\Api\PropertiesSearchResponseV2\StatusHistoryArray $rent_status_history;
     /**
      * Information about the property last activity on the rental market.
      */
@@ -278,7 +278,7 @@ final class PropertiesSearchResponseV2 extends \SDKGenerator\Runtime\DTO
     /**
      * List of sale price history data.
      */
-    public \CasafariSDK\Collections\Api\PropertiesSearchResponseV2\SalePriceHistoryArray\PriceHistoryCollection $sale_price_history;
+    public \CasafariSDK\Collections\Api\PropertiesSearchResponseV2\SalePriceHistoryItem\PriceHistoryArray $sale_price_history;
     /**
      * Information about the last change of sale price.
      */
@@ -294,11 +294,11 @@ final class PropertiesSearchResponseV2 extends \SDKGenerator\Runtime\DTO
     /**
      * Current sale status of the property.
      */
-    public \CasafariSDK\Enums\Api\PropertiesSearchResponseV2\SaleStatusEnum $sale_status;
+    public \CasafariSDK\Enums\SaleStatusEnum $sale_status;
     /**
      * List of sale status history data.
      */
-    public \CasafariSDK\Collections\Api\PropertiesSearchResponseV2\SaleStatusHistoryArray\StatusHistoryCollection $sale_status_history;
+    public \CasafariSDK\Collections\Api\PropertiesSearchResponseV2\SaleStatusHistoryItem\StatusHistoryArray $sale_status_history;
     /**
      * Information about the property last activity on the sales market.
      */
@@ -306,7 +306,7 @@ final class PropertiesSearchResponseV2 extends \SDKGenerator\Runtime\DTO
     /**
      * List of property floor numbers based on listings data. Negative values indicate underground floors (e.g. basements).
      */
-    public \CasafariSDK\Collections\IntegerCollection $source_floor_numbers;
+    public \TypedArray\IntegerArray $source_floor_numbers;
     /**
      * Terrace area.
      */
@@ -314,7 +314,7 @@ final class PropertiesSearchResponseV2 extends \SDKGenerator\Runtime\DTO
     /**
      * List of the thumbnail image URLs.
      */
-    public \CasafariSDK\Collections\StringCollection $thumbnails;
+    public \TypedArray\StringArray $thumbnails;
     /**
      * Property title.
      */
@@ -326,7 +326,7 @@ final class PropertiesSearchResponseV2 extends \SDKGenerator\Runtime\DTO
     /**
      * Property type, as returned by the [GET /api/v1/references/types](/#operation/api__get__v1__references__types) endpoint.
      */
-    public \CasafariSDK\Enums\Api\PropertiesSearchResponseV2\TypeEnum $type;
+    public \CasafariSDK\Enums\TypeEnum $type;
     /**
      * Property type group, as returned by the [GET /api/v1/references/types](/#operation/api__get__v1__references__types) endpoint.
      */
@@ -345,7 +345,7 @@ final class PropertiesSearchResponseV2 extends \SDKGenerator\Runtime\DTO
             'casafari_connect' => $value === null || is_bool($value) ? $this->casafari_connect = $value : parent::assignMember($name, $value),
             'ceiling_label' => $value === null || is_string($value) ? $this->ceiling_label = $value : parent::assignMember($name, $value),
             'changed_at' => is_string($value) ? $this->changed_at = $value : parent::assignMember($name, $value),
-            'condition' => is_string($value) ? $this->condition = \CasafariSDK\Enums\Api\PropertiesSearchResponseV2\ConditionEnum::from($value) : parent::assignMember($name, $value),
+            'condition' => is_string($value) ? $this->condition = \CasafariSDK\Enums\ConditionEnum::from($value) : parent::assignMember($name, $value),
             'construction_year' => is_int($value) ? $this->construction_year = $value : parent::assignMember($name, $value),
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'distance' => $value === null || is_float($value) ? $this->distance = $value : parent::assignMember($name, $value),
@@ -359,32 +359,32 @@ final class PropertiesSearchResponseV2 extends \SDKGenerator\Runtime\DTO
             'living_area' => is_int($value) ? $this->living_area = $value : parent::assignMember($name, $value),
             'min_rent_area' => $value === null || is_int($value) ? $this->min_rent_area = $value : parent::assignMember($name, $value),
             'number_of_parkings' => $value === null || is_int($value) ? $this->number_of_parkings = $value : parent::assignMember($name, $value),
-            'pictures' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->pictures = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'pictures' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->pictures = $list : parent::assignMember($name, $value),
             'plot_area' => is_int($value) ? $this->plot_area = $value : parent::assignMember($name, $value),
             'primary_listing_id' => is_int($value) ? $this->primary_listing_id = $value : parent::assignMember($name, $value),
             'property_id' => is_int($value) ? $this->property_id = $value : parent::assignMember($name, $value),
             'property_url' => $value === null || is_string($value) ? $this->property_url = $value : parent::assignMember($name, $value),
-            'ref_numbers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->ref_numbers = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'ref_numbers' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->ref_numbers = $list : parent::assignMember($name, $value),
             'rent_currency' => is_string($value) ? $this->rent_currency = $value : parent::assignMember($name, $value),
-            'rent_period' => is_string($value) ? $this->rent_period = \CasafariSDK\Enums\Api\PropertiesSearchResponseV2\RentPeriodEnum::from($value) : parent::assignMember($name, $value),
+            'rent_period' => is_string($value) ? $this->rent_period = \CasafariSDK\Enums\RentPeriodEnum::from($value) : parent::assignMember($name, $value),
             'rent_price' => is_int($value) ? $this->rent_price = $value : parent::assignMember($name, $value),
             'rent_price_base' => is_int($value) ? $this->rent_price_base = $value : parent::assignMember($name, $value),
             'rent_price_per_sqm' => is_float($value) ? $this->rent_price_per_sqm = $value : parent::assignMember($name, $value),
             'rent_price_per_sqm_base' => is_float($value) ? $this->rent_price_per_sqm_base = $value : parent::assignMember($name, $value),
-            'rent_status' => is_string($value) ? $this->rent_status = \CasafariSDK\Enums\Api\PropertiesSearchResponseV2\RentStatusEnum::from($value) : parent::assignMember($name, $value),
+            'rent_status' => is_string($value) ? $this->rent_status = \CasafariSDK\Enums\RentStatusEnum::from($value) : parent::assignMember($name, $value),
             'rooms' => is_int($value) ? $this->rooms = $value : parent::assignMember($name, $value),
             'sale_currency' => is_string($value) ? $this->sale_currency = $value : parent::assignMember($name, $value),
             'sale_price' => is_int($value) ? $this->sale_price = $value : parent::assignMember($name, $value),
             'sale_price_base' => is_int($value) ? $this->sale_price_base = $value : parent::assignMember($name, $value),
             'sale_price_per_sqm' => is_float($value) ? $this->sale_price_per_sqm = $value : parent::assignMember($name, $value),
             'sale_price_per_sqm_base' => is_float($value) ? $this->sale_price_per_sqm_base = $value : parent::assignMember($name, $value),
-            'sale_status' => is_string($value) ? $this->sale_status = \CasafariSDK\Enums\Api\PropertiesSearchResponseV2\SaleStatusEnum::from($value) : parent::assignMember($name, $value),
-            'source_floor_numbers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item)) ? $this->source_floor_numbers = new \CasafariSDK\Collections\IntegerCollection($value) : parent::assignMember($name, $value),
+            'sale_status' => is_string($value) ? $this->sale_status = \CasafariSDK\Enums\SaleStatusEnum::from($value) : parent::assignMember($name, $value),
+            'source_floor_numbers' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\IntegerArray::class, 'int')) !== null ? $this->source_floor_numbers = $list : parent::assignMember($name, $value),
             'terrace_area' => is_int($value) ? $this->terrace_area = $value : parent::assignMember($name, $value),
-            'thumbnails' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->thumbnails = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'thumbnails' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->thumbnails = $list : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             'total_area' => is_int($value) ? $this->total_area = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \CasafariSDK\Enums\Api\PropertiesSearchResponseV2\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \CasafariSDK\Enums\TypeEnum::from($value) : parent::assignMember($name, $value),
             'type_group' => is_string($value) ? $this->type_group = $value : parent::assignMember($name, $value),
             'zip_code' => $value === null || is_string($value) ? $this->zip_code = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

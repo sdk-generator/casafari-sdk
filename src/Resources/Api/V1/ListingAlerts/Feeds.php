@@ -16,10 +16,6 @@ final class Feeds extends \CasafariSDK\Client
                 'OAuth2ClientCredentials' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
-            403 => '\\CasafariSDK\\Responses\\Errors\\Status403Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
@@ -30,7 +26,7 @@ final class Feeds extends \CasafariSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\CasafariSDK\\Collections\\Api\\V1\\ListingAlerts\\Feeds\\Get\\ListingAlertsFeedsCollection',
+        'responseType' => '\\CasafariSDK\\Collections\\Api\\AlertsFeedV1Array',
     ];
 
     /**
@@ -38,9 +34,9 @@ final class Feeds extends \CasafariSDK\Client
      *
      * Returns all alerts feeds for currently authenticated user.
      */
-    public function get(?\CasafariSDK\Params\Query\Api\V1\ListingAlerts\Feeds\Get $query = null): \CasafariSDK\Collections\Api\V1\ListingAlerts\Feeds\Get\ListingAlertsFeedsCollection
+    public function get(?\CasafariSDK\Params\Query\Api\V1\ListingAlerts\Feeds\Get $query = null): \CasafariSDK\Collections\Api\AlertsFeedV1Array
     {
-        /** @var \CasafariSDK\Collections\Api\V1\ListingAlerts\Feeds\Get\ListingAlertsFeedsCollection $result */
+        /** @var \CasafariSDK\Collections\Api\AlertsFeedV1Array $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
@@ -58,11 +54,6 @@ final class Feeds extends \CasafariSDK\Client
         ],
         'success' => [
             201,
-        ],
-        'errors' => [
-            400 => '\\CasafariSDK\\Responses\\Errors\\Status400Response',
-            401 => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
-            403 => '\\CasafariSDK\\Responses\\Errors\\Status403Response',
         ],
         'errorResponses' => [
             400 => [
@@ -114,11 +105,6 @@ final class Feeds extends \CasafariSDK\Client
                 'OAuth2ClientCredentials' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
-            403 => '\\CasafariSDK\\Responses\\Errors\\Status403Response',
-            404 => '\\CasafariSDK\\Responses\\Errors\\Status404Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
@@ -159,12 +145,6 @@ final class Feeds extends \CasafariSDK\Client
                 'OAuth2ClientCredentials' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\CasafariSDK\\Responses\\Errors\\Status400Response',
-            401 => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
-            403 => '\\CasafariSDK\\Responses\\Errors\\Status403Response',
-            404 => '\\CasafariSDK\\Responses\\Errors\\Status404Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\CasafariSDK\\Responses\\Errors\\Status400Response',
@@ -183,7 +163,7 @@ final class Feeds extends \CasafariSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\CasafariSDK\\Collections\\Api\\V1\\ListingAlerts\\Feeds\\ById\\Get\\FeedsByIdCollection',
+        'responseType' => '\\CasafariSDK\\Collections\\Responses\\Api\\V1\\ListingAlerts\\Feeds\\ById\\Get\\FeedsByIdResponseArray',
     ];
 
     /**
@@ -191,9 +171,9 @@ final class Feeds extends \CasafariSDK\Client
      *
      * Returns paginated list of alerts (by feed ID) for currently authenticated user.
      */
-    public function getById(string $id, ?\CasafariSDK\Params\Query\Api\V1\ListingAlerts\Feeds\ById\Get $query = null): \CasafariSDK\Collections\Api\V1\ListingAlerts\Feeds\ById\Get\FeedsByIdCollection
+    public function getById(string $id, ?\CasafariSDK\Params\Query\Api\V1\ListingAlerts\Feeds\ById\Get $query = null): \CasafariSDK\Collections\Responses\Api\V1\ListingAlerts\Feeds\ById\Get\FeedsByIdResponseArray
     {
-        /** @var \CasafariSDK\Collections\Api\V1\ListingAlerts\Feeds\ById\Get\FeedsByIdCollection $result */
+        /** @var \CasafariSDK\Collections\Responses\Api\V1\ListingAlerts\Feeds\ById\Get\FeedsByIdResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], query: $query);
         return $result;
     }

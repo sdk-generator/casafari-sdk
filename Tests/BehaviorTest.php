@@ -14,6 +14,7 @@ use CasafariSDK\Middlewares\LogMiddleware;
 use CasafariSDK\Resources\Api\V1\References\Locations\ByCoordinates as ByCoordinatesResource;
 use CasafariSDK\Resources\Api\V1\References\Types;
 use SDKGenerator\Runtime\ApiException;
+use SDKGenerator\Runtime\InvalidResponseException;
 use SDKGenerator\Runtime\Security\OAuth2Client;
 use SDKGenerator\Runtime\Security\OAuth2ClientCredentials;
 use SDKGenerator\Runtime\Security\OAuth2Endpoints;
@@ -139,7 +140,7 @@ final class BehaviorTest extends TestCase
         self::assertSame('r', $token->refresh_token);
     }
 
-    public function testQueryParametersGoInTheQueryAndTheirRangesAreCheckedBeforeSending(): void
+    public function testQueryParametersAreSerializedAndTheirRangesAreCheckedOnAssignment(): void
     {
         $history = [];
         $client = Client::connect(self::configuration([self::json('{"administrative_level":"city","location_id":7,"locations_structure":[],"name":"Barcelona","parent_id":3}')], $history));
@@ -181,6 +182,36 @@ final class BehaviorTest extends TestCase
         $history = [];
         $client = Client::connect(self::configuration([self::json('[{"types":[],"types_with_countries":[],"added_by_the_server":1}]')], $history));
         self::assertCount(1, $client->resource(Types::class)->get());
+    }
+
+    public function testAMissingResponseFieldIsCheckedOnlyOnDemand(): void
+    {
+        $history = [];
+        $client = Client::connect(self::configuration([self::json('[{"types":[]}]')], $history));
+
+        $types = $client->resource(Types::class)->get();
+
+        self::assertCount(1, $types);
+        self::assertFalse(isset($types[0]->types_with_countries));
+        $types->validateContents();
+
+        $this->expectException(\UnexpectedValueException::class);
+        $this->expectExceptionMessage('types_with_countries');
+        $types[0]->validateForResponse();
+    }
+
+    public function testAnUndecodableSuccessResponseKeepsTheRawResponse(): void
+    {
+        $history = [];
+        $body = '{"types":[]}';
+        $client = Client::connect(self::configuration([self::json($body)], $history));
+
+        try {
+            $client->resource(Types::class)->get();
+            self::fail('A JSON object cannot be decoded into a typed list.');
+        } catch (InvalidResponseException $error) {
+            self::assertSame($body, $error->response->body);
+        }
     }
 
     public function testMiddlewaresSeeRequestsAndResponses(): void

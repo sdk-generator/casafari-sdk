@@ -17,13 +17,13 @@ final class TypesDTO extends \SDKGenerator\Runtime\DTO
     /**
      * List of type names that belong to a specific group.
      */
-    public \CasafariSDK\Collections\StringCollection $names;
+    public \TypedArray\StringArray $names;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'group' => is_string($value) ? $this->group = $value : parent::assignMember($name, $value),
-            'names' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->names = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'names' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->names = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -16,11 +16,6 @@ final class Search extends \CasafariSDK\Client
                 'OAuth2ClientCredentials' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\CasafariSDK\\Responses\\Errors\\Status400Response',
-            401 => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
-            403 => '\\CasafariSDK\\Responses\\Errors\\Status403Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\CasafariSDK\\Responses\\Errors\\Status400Response',
@@ -35,7 +30,7 @@ final class Search extends \CasafariSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\CasafariSDK\\Collections\\Api\\V1\\Properties\\Search\\Post\\PropertiesSearchCollection',
+        'responseType' => '\\CasafariSDK\\Collections\\Responses\\Api\\V1\\Properties\\Search\\Post\\PropertiesSearchResponseArray',
         'requestBody' => [
             'type' => '\\CasafariSDK\\DTOs\\Api\\PropertiesSearchRequestV1',
             'nullable' => false,
@@ -49,9 +44,9 @@ final class Search extends \CasafariSDK\Client
      *
      * Search properties.
      */
-    public function post(\CasafariSDK\DTOs\Api\PropertiesSearchRequestV1|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\CasafariSDK\Params\Query\Api\V1\Properties\Search\Post $query = null): \CasafariSDK\Collections\Api\V1\Properties\Search\Post\PropertiesSearchCollection
+    public function post(\CasafariSDK\DTOs\Api\PropertiesSearchRequestV1|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\CasafariSDK\Params\Query\Api\V1\Properties\Search\Post $query = null): \CasafariSDK\Collections\Responses\Api\V1\Properties\Search\Post\PropertiesSearchResponseArray
     {
-        /** @var \CasafariSDK\Collections\Api\V1\Properties\Search\Post\PropertiesSearchCollection $result */
+        /** @var \CasafariSDK\Collections\Responses\Api\V1\Properties\Search\Post\PropertiesSearchResponseArray $result */
         $result = $this->executeInputs(self::operation(self::POST), body: $body, query: $query);
         return $result;
     }
@@ -67,11 +62,6 @@ final class Search extends \CasafariSDK\Client
                 'OAuth2ClientCredentials' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
-            403 => '\\CasafariSDK\\Responses\\Errors\\Status403Response',
-            404 => '\\CasafariSDK\\Responses\\Errors\\Status404Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
@@ -86,7 +76,7 @@ final class Search extends \CasafariSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\CasafariSDK\\Collections\\Api\\V1\\Properties\\Search\\ByPropertyId\\Get\\SearchByPropertyIdCollection',
+        'responseType' => '\\CasafariSDK\\Collections\\Responses\\Api\\V1\\Properties\\Search\\ByPropertyId\\Get\\SearchByPropertyIdResponseArray',
     ];
 
     /**
@@ -94,9 +84,9 @@ final class Search extends \CasafariSDK\Client
      *
      * Returns a property object.
      */
-    public function getByPropertyId(string $property_id, ?\CasafariSDK\Params\Query\Api\V1\Properties\Search\ByPropertyId\Get $query = null): \CasafariSDK\Collections\Api\V1\Properties\Search\ByPropertyId\Get\SearchByPropertyIdCollection
+    public function getByPropertyId(string $property_id, ?\CasafariSDK\Params\Query\Api\V1\Properties\Search\ByPropertyId\Get $query = null): \CasafariSDK\Collections\Responses\Api\V1\Properties\Search\ByPropertyId\Get\SearchByPropertyIdResponseArray
     {
-        /** @var \CasafariSDK\Collections\Api\V1\Properties\Search\ByPropertyId\Get\SearchByPropertyIdCollection $result */
+        /** @var \CasafariSDK\Collections\Responses\Api\V1\Properties\Search\ByPropertyId\Get\SearchByPropertyIdResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET_BY_PROPERTY_ID), path: ['property_id' => $property_id], query: $query);
         return $result;
     }

@@ -5,12 +5,7 @@ namespace CasafariSDK\Params\Query\AlertsApi\Crm\AlertFeeds;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-    'query' => [
-        'cursor' => 'cursor',
-        'limit' => 'limit',
-    ],
-];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array VALIDATION = [
     'limit' => [

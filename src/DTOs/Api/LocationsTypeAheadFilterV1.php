@@ -24,11 +24,11 @@ final class LocationsTypeAheadFilterV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Country codes to scope the search. Supported: ES, PT.
      */
-    public \CasafariSDK\Collections\Api\LocationsTypeAheadFilterV1\CountryCodesCollection $country_codes;
+    public \CasafariSDK\Collections\CountryCodesEnumArray $country_codes;
     /**
      * Language to use for the location name in the response. One of: en, pt, es, de.
      */
-    public \CasafariSDK\Enums\Api\LocationsTypeAheadFilterV1\LangEnum $lang;
+    public \CasafariSDK\Enums\LangEnum $lang;
     /**
      * The location name to search for.
      */
@@ -51,7 +51,7 @@ final class LocationsTypeAheadFilterV1 extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'lang' => is_string($value) ? $this->lang = \CasafariSDK\Enums\Api\LocationsTypeAheadFilterV1\LangEnum::from($value) : parent::assignMember($name, $value),
+            'lang' => is_string($value) ? $this->lang = \CasafariSDK\Enums\LangEnum::from($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'size' => is_int($value) ? $this->size = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

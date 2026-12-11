@@ -16,10 +16,6 @@ final class Typeahead extends \CasafariSDK\Client
                 'OAuth2ClientCredentials' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
-            403 => '\\CasafariSDK\\Responses\\Errors\\Status403Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\CasafariSDK\\Responses\\Errors\\Status401Response',

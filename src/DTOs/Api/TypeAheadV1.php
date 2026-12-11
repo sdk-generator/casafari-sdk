@@ -12,6 +12,6 @@ final class TypeAheadV1 extends \SDKGenerator\Runtime\DTO
     /**
      * The typeahead suggestions.
      */
-    public \CasafariSDK\Collections\Api\TypeAheadV1\TypeaheadCollection $typeahead;
+    public \CasafariSDK\Collections\Api\TypeAheadV1\TypeaheadArray $typeahead;
 
 }

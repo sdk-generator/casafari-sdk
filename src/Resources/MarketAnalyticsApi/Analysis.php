@@ -16,11 +16,6 @@ final class Analysis extends \CasafariSDK\Client
                 'OAuth2ClientCredentials' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\CasafariSDK\\DTOs\\MarketAnalyticsApi\\Error\\Response',
-            404 => '\\CasafariSDK\\DTOs\\MarketAnalyticsApi\\Error\\Response',
-            422 => '\\CasafariSDK\\DTOs\\MarketAnalyticsApi\\HTTPValidationError',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\CasafariSDK\\DTOs\\MarketAnalyticsApi\\Error\\Response',

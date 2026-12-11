@@ -36,7 +36,7 @@ final class SearchComparablesResponseV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Array of found comparable properties.
      */
-    public \CasafariSDK\Collections\Api\SearchComparablesResponseV1\ResultsCollection $results;
+    public \CasafariSDK\Collections\Api\SearchComparablesResponseV1\ResultsArray $results;
     /**
      * Statistics information for the found comparables (for `operation` defined in the request).
      */

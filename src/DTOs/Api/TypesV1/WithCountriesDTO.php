@@ -13,7 +13,7 @@ final class WithCountriesDTO extends \SDKGenerator\Runtime\DTO
     /**
      * List of countries where the type is available.
      */
-    public \CasafariSDK\Collections\StringCollection $countries;
+    public \TypedArray\StringArray $countries;
     /**
      * Type name.
      */
@@ -22,7 +22,7 @@ final class WithCountriesDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'countries' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->countries = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'countries' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->countries = $list : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

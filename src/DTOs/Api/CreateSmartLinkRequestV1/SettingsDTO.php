@@ -27,7 +27,7 @@ final class SettingsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * List of components to include in the smart link.
      */
-    public \CasafariSDK\Collections\Api\CreateSmartLinkRequestV1\Settings\ToIncludeCollection $components_to_include;
+    public \CasafariSDK\Collections\ComponentsToIncludeEnumArray $components_to_include;
     /**
      * Removes the "Sourced by Casafari" label from the Smartlink page.
      */
@@ -39,7 +39,7 @@ final class SettingsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Language of the share page.
      */
-    public \CasafariSDK\Enums\Api\CreateSmartLinkRequestV1\Settings\LanguageEnum $language;
+    public \CasafariSDK\Enums\Language\V1SettingsEnum $language;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -47,7 +47,7 @@ final class SettingsDTO extends \SDKGenerator\Runtime\DTO
             'brand_color' => is_string($value) ? $this->brand_color = $value : parent::assignMember($name, $value),
             'is_hide_source' => is_bool($value) ? $this->is_hide_source = $value : parent::assignMember($name, $value),
             'is_indexing_by_search_engine' => is_bool($value) ? $this->is_indexing_by_search_engine = $value : parent::assignMember($name, $value),
-            'language' => is_string($value) ? $this->language = \CasafariSDK\Enums\Api\CreateSmartLinkRequestV1\Settings\LanguageEnum::from($value) : parent::assignMember($name, $value),
+            'language' => is_string($value) ? $this->language = \CasafariSDK\Enums\Language\V1SettingsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -96,7 +96,7 @@ final class SearchNewDevelopmentComparablesRequestV2 extends \SDKGenerator\Runti
     /**
      * <br>Country availability per type is available at the [GET /api/v1/references/types](/#operation/api__get__v1__references__types) endpoint.<br><br>Property types by type groups:<br/><strong>apartment:</strong> etagenwohnung, erdgeschosswohnung, apartment, penthouse, dachgeschosswohnung, duplex, studio<br/><strong>house:</strong> reihenhaus, reihenmittelhaus, chalet, palace, villa, einfamilienhaus, landwirtschaftliche_betriebe, zweifamilienhaus, bungalow, house, reihenendhaus, family_house (<span style="color:red">DEPRECATED</span>), townhouse, country_house, country_estate<br/><br/><i><span style="color:red">Note that you can select multiple types only from one property type group.</span></i>
      */
-    public \CasafariSDK\Collections\Api\SearchNewDevelopmentComparablesRequestV2\ComparablesTypesCollection $comparables_types;
+    public \CasafariSDK\Collections\TypeEnumArray $comparables_types;
     /**
      * Desired construction year.
      */
@@ -127,11 +127,11 @@ final class SearchNewDevelopmentComparablesRequestV2 extends \SDKGenerator\Runti
     /**
      * List of cardinal directions the property faces.
      */
-    public \CasafariSDK\Collections\Api\SearchNewDevelopmentComparablesRequestV2\DirectionsCollection $directions;
+    public \CasafariSDK\Collections\DirectionEnumArray $directions;
     /**
      * List of energy ratings.
      */
-    public \CasafariSDK\Collections\Api\SearchNewDevelopmentComparablesRequestV2\EnergyRatingsCollection $energy_ratings;
+    public \CasafariSDK\Collections\ExternalEnergyRatingEnumArray $energy_ratings;
     /**
      * Exclude properties that are significantly underpriced or overpriced compared to similar properties.
      */
@@ -139,11 +139,11 @@ final class SearchNewDevelopmentComparablesRequestV2 extends \SDKGenerator\Runti
     /**
      * Desired list of floor numbers. Negative values indicate underground floors (e.g. basements).<br>Minimum value is -250.<br>Maximum value is 250.
      */
-    public \CasafariSDK\Collections\Api\ComparablesPricesRequestV1\FloorNumberCollection $floor_number;
+    public \CasafariSDK\Collections\IntegerMaximum250MinimumMinus250Array $floor_number;
     /**
      * List of floor types.
      */
-    public \CasafariSDK\Collections\Api\SearchNewDevelopmentComparablesRequestV2\FloorsCollection $floors;
+    public \CasafariSDK\Collections\FloorCategoryEnumArray $floors;
     /**
      * If `true`, the response includes a `gap` object comparing the average asking price per m² of the new development comparables with resale properties found using the same search filters (location, radius, area, rooms, etc.) and the matching type (apartment developments vs resale apartments, house developments vs resale houses). The gap is informational only and does not affect `estimated_prices`. Default: `false`. When `false`, no resale lookup is made.
      */
@@ -173,11 +173,11 @@ final class SearchNewDevelopmentComparablesRequestV2 extends \SDKGenerator\Runti
     /**
      * Operation type. Only `sale` is supported.
      */
-    public \CasafariSDK\Enums\Api\SearchNewDevelopmentComparablesRequestV2\OperationEnum $operation;
+    public \CasafariSDK\Enums\Operation\RequestV2Enum $operation;
     /**
      * Property view orientation.
      */
-    public \CasafariSDK\Enums\Api\SearchNewDevelopmentComparablesRequestV2\OrientationEnum $orientation;
+    public \CasafariSDK\Enums\OrientationEnum $orientation;
     /**
      * Desired plot area, square meters. This field is required for `rural_plot` and `urban_plot` property types if `target_point.cadastral_reference` is not provided.
      */
@@ -218,15 +218,15 @@ final class SearchNewDevelopmentComparablesRequestV2 extends \SDKGenerator\Runti
     /**
      * List of views from the property.
      */
-    public \CasafariSDK\Collections\Api\SearchNewDevelopmentComparablesRequestV2\ViewsCollection $views;
+    public \CasafariSDK\Collections\ViewEnumArray $views;
     /**
      * Return properties from specified agencies, companies or sources. To find allowed agency names use the [GET /api/v1/references/agencies](/#operation/api__get__v1__references__agencies) endpoint.
      */
-    public \CasafariSDK\Collections\StringCollection $with_agencies;
+    public \TypedArray\StringArray $with_agencies;
     /**
      * Exclude properties from specified agencies, companies or sources. To find allowed agency names use the [GET /api/v1/references/agencies](/#operation/api__get__v1__references__agencies) endpoint.
      */
-    public \CasafariSDK\Collections\StringCollection $without_agencies;
+    public \TypedArray\StringArray $without_agencies;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -238,18 +238,18 @@ final class SearchNewDevelopmentComparablesRequestV2 extends \SDKGenerator\Runti
             'days_on_market_from' => is_int($value) ? $this->days_on_market_from = $value : parent::assignMember($name, $value),
             'days_on_market_to' => is_int($value) ? $this->days_on_market_to = $value : parent::assignMember($name, $value),
             'exclude_outliers' => is_bool($value) ? $this->exclude_outliers = $value : parent::assignMember($name, $value),
-            'floor_number' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item)) ? $this->floor_number = new \CasafariSDK\Collections\Api\ComparablesPricesRequestV1\FloorNumberCollection($value) : parent::assignMember($name, $value),
+            'floor_number' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \CasafariSDK\Collections\IntegerMaximum250MinimumMinus250Array::class, 'int')) !== null ? $this->floor_number = $list : parent::assignMember($name, $value),
             'include_gap' => is_bool($value) ? $this->include_gap = $value : parent::assignMember($name, $value),
             'max_price' => is_int($value) ? $this->max_price = $value : parent::assignMember($name, $value),
             'min_price' => is_int($value) ? $this->min_price = $value : parent::assignMember($name, $value),
-            'operation' => is_string($value) ? $this->operation = \CasafariSDK\Enums\Api\SearchNewDevelopmentComparablesRequestV2\OperationEnum::from($value) : parent::assignMember($name, $value),
-            'orientation' => is_string($value) ? $this->orientation = \CasafariSDK\Enums\Api\SearchNewDevelopmentComparablesRequestV2\OrientationEnum::from($value) : parent::assignMember($name, $value),
+            'operation' => is_string($value) ? $this->operation = \CasafariSDK\Enums\Operation\RequestV2Enum::from($value) : parent::assignMember($name, $value),
+            'orientation' => is_string($value) ? $this->orientation = \CasafariSDK\Enums\OrientationEnum::from($value) : parent::assignMember($name, $value),
             'plot_area' => is_int($value) ? $this->plot_area = $value : parent::assignMember($name, $value),
             'rooms' => is_int($value) ? $this->rooms = $value : parent::assignMember($name, $value),
             'sold_or_rented_after' => $value === null || is_string($value) ? $this->sold_or_rented_after = $value : parent::assignMember($name, $value),
             'total_area' => is_int($value) ? $this->total_area = $value : parent::assignMember($name, $value),
-            'with_agencies' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->with_agencies = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'without_agencies' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->without_agencies = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'with_agencies' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->with_agencies = $list : parent::assignMember($name, $value),
+            'without_agencies' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->without_agencies = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

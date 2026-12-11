@@ -1,6 +1,6 @@
 # Releasing Casafari SDK
 
-The root `VERSION` file records the release version. Use `composer regenerate` to rebuild from the saved OpenAPI contract with the generator in Composer's development dependencies.
+The root `VERSION` file records the release version. SDK regeneration uses `sdk-generator/sdk-generator ^4.0.0`. The SDK requires `sdk-generator/sdk-runtime ^3.0.0` and `sdk-generator/typed-array ^1.5.0`. Confirm these versions are available from Packagist before publishing the SDK. [Regeneration commands](README.md#regenerating)
 
 - Package: https://packagist.org/packages/sdk-generator/casafari-sdk
 - Default branch: `master` (protected)
@@ -14,8 +14,8 @@ The root `VERSION` file records the release version. Use `composer regenerate` t
 
 A release is requested only when the owner confirms it, and only when its work is finished and proven; versions are not published piecemeal.
 
-The workflow `.github/workflows/release.yml` automates publication **only
-after** a pull request changing the root `VERSION` file merges to `master`.
+The workflow `.github/workflows/release.yml` runs automatically when a change to the root `VERSION` file
+reaches `master`. It can also be run manually from `master`.
 
 1. Create a release PR against `master`, updating `VERSION` to the next
    numeric semantic version (e.g. `0.1.1`; **no** leading `v`).

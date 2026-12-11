@@ -19,11 +19,6 @@ final class Activate extends \CasafariSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            404 => '\\CasafariSDK\\DTOs\\AlertsApi\\CrmFeedsNotFoundSchema',
-            409 => '\\CasafariSDK\\DTOs\\AlertsApi\\ErrorDetailSchema',
-            422 => '\\CasafariSDK\\DTOs\\AlertsApi\\HTTPValidationError',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\CasafariSDK\\DTOs\\AlertsApi\\CrmFeedsNotFoundSchema',

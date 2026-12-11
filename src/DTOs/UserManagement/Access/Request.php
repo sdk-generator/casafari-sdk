@@ -31,10 +31,10 @@ final class Request extends \SDKGenerator\Runtime\DTO
      * Request header type.
      */
     public \CasafariSDK\DTOs\UserManagement\Access\Request\HeadersMap $headers;
-    public \CasafariSDK\Enums\UserManagement\HTTPMethod $method;
+    public \CasafariSDK\Enums\HTTPMethodEnum $method;
     public ?\CasafariSDK\DTOs\UserManagement\Access\Request\ParamsMap $params;
-    public ?\CasafariSDK\DTOs\UserManagement\Access\Request\QueryMap $query;
-    public \CasafariSDK\Enums\UserManagement\ServiceEnum $service_name;
+    public ?\stdClass $query;
+    public \CasafariSDK\Enums\ServiceEnum $service_name;
     /**
      * Format: uri
      */
@@ -49,8 +49,10 @@ final class Request extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'endpoint_name' => is_string($value) ? $this->endpoint_name = $value : parent::assignMember($name, $value),
-            'method' => is_string($value) ? $this->method = \CasafariSDK\Enums\UserManagement\HTTPMethod::from($value) : parent::assignMember($name, $value),
-            'service_name' => is_string($value) ? $this->service_name = \CasafariSDK\Enums\UserManagement\ServiceEnum::from($value) : parent::assignMember($name, $value),
+            'headers' => $value instanceof \stdClass ? $this->headers = new \CasafariSDK\DTOs\UserManagement\Access\Request\HeadersMap($value) : parent::assignMember($name, $value),
+            'method' => is_string($value) ? $this->method = \CasafariSDK\Enums\HTTPMethodEnum::from($value) : parent::assignMember($name, $value),
+            'params' => $value === null || $value instanceof \stdClass ? $this->params = $value === null ? null : new \CasafariSDK\DTOs\UserManagement\Access\Request\ParamsMap($value) : parent::assignMember($name, $value),
+            'service_name' => is_string($value) ? $this->service_name = \CasafariSDK\Enums\ServiceEnum::from($value) : parent::assignMember($name, $value),
             'url' => is_string($value) ? $this->url = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

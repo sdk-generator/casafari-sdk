@@ -20,10 +20,6 @@ final class Prices extends \CasafariSDK\Client
             200,
             204,
         ],
-        'errors' => [
-            400 => '\\CasafariSDK\\DTOs\\MarketAnalyticsApi\\Error\\Response',
-            422 => '\\CasafariSDK\\DTOs\\MarketAnalyticsApi\\HTTPValidationError',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\CasafariSDK\\DTOs\\MarketAnalyticsApi\\Error\\Response',
@@ -36,7 +32,7 @@ final class Prices extends \CasafariSDK\Client
         ],
         'responseTypes' => [
             200 => [
-                'type' => '\\CasafariSDK\\Collections\\MarketAnalyticsApi\\Distributions\\Prices\\Post\\DistributionsPricesCollection',
+                'type' => '\\CasafariSDK\\Collections\\MarketAnalyticsApi\\PriceDistributionUnit\\ResponseSchemaArray',
                 'schemaNullable' => false,
             ],
             204 => [
@@ -57,9 +53,9 @@ final class Prices extends \CasafariSDK\Client
      *
      * Returns the number of properties distributed across price ranges.<br>Each range is defined by price boundaries and shows the number of properties with prices falling within those boundaries.
      */
-    public function post(\CasafariSDK\DTOs\MarketAnalyticsApi\PriceDistribution\RequestSchema $body): ?\CasafariSDK\Collections\MarketAnalyticsApi\Distributions\Prices\Post\DistributionsPricesCollection
+    public function post(\CasafariSDK\DTOs\MarketAnalyticsApi\PriceDistribution\RequestSchema $body): ?\CasafariSDK\Collections\MarketAnalyticsApi\PriceDistributionUnit\ResponseSchemaArray
     {
-        /** @var ?\CasafariSDK\Collections\MarketAnalyticsApi\Distributions\Prices\Post\DistributionsPricesCollection $result */
+        /** @var ?\CasafariSDK\Collections\MarketAnalyticsApi\PriceDistributionUnit\ResponseSchemaArray $result */
         $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }

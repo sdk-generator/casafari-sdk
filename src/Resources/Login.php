@@ -8,9 +8,6 @@ final class Login extends \CasafariSDK\Client
     private const array POST = [
         'method' => 'POST',
         'path' => '/login',
-        'errors' => [
-            422 => '\\CasafariSDK\\DTOs\\UserManagement\\HTTPValidationError',
-        ],
         'errorResponses' => [
             422 => [
                 'type' => '\\CasafariSDK\\DTOs\\UserManagement\\HTTPValidationError',

@@ -1,0 +1,10 @@
+<?php
+declare(strict_types=1);
+
+namespace CasafariSDK\Collections\Api\SearchComparablesResponseV2\DvfResultsItem;
+
+/** @extends \TypedArray\TypedArray<\CasafariSDK\DTOs\Api\SearchComparablesResponseV2\DvfResultsItem\LocationsStructureDTO> */
+final class LocationsStructureArray extends \TypedArray\TypedArray
+{
+    protected string $expected_type = \CasafariSDK\DTOs\Api\SearchComparablesResponseV2\DvfResultsItem\LocationsStructureDTO::class;
+}

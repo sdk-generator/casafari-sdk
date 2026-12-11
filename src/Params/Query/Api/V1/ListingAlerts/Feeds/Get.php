@@ -5,12 +5,7 @@ namespace CasafariSDK\Params\Query\Api\V1\ListingAlerts\Feeds;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-    'query' => [
-        'filter' => 'filter',
-        'only_self' => 'only_self',
-    ],
-];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?bool $filter;
     public ?bool $only_self;

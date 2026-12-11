@@ -20,10 +20,6 @@ final class TimeSeries extends \CasafariSDK\Client
             200,
             204,
         ],
-        'errors' => [
-            400 => '\\CasafariSDK\\DTOs\\MarketAnalyticsApi\\Error\\Response',
-            422 => '\\CasafariSDK\\DTOs\\MarketAnalyticsApi\\HTTPValidationError',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\CasafariSDK\\DTOs\\MarketAnalyticsApi\\Error\\Response',
@@ -36,7 +32,7 @@ final class TimeSeries extends \CasafariSDK\Client
         ],
         'responseTypes' => [
             200 => [
-                'type' => '\\CasafariSDK\\Collections\\MarketAnalyticsApi\\TimeSeries\\Post\\MarketAnalyticsApiTimeSeriesCollection',
+                'type' => '\\CasafariSDK\\Collections\\MarketAnalyticsApi\\TimeSeriesUnit\\ResponseSchemaArray',
                 'schemaNullable' => false,
             ],
             204 => [
@@ -57,9 +53,9 @@ final class TimeSeries extends \CasafariSDK\Client
      *
      * Returns time series data for the real estate market.<br>Each time series unit includes the interval start date based on the provided `date_interval` and a value corresponding to the selected `data_point`.
      */
-    public function post(\CasafariSDK\DTOs\MarketAnalyticsApi\TimeSeries\RequestSchema $body): ?\CasafariSDK\Collections\MarketAnalyticsApi\TimeSeries\Post\MarketAnalyticsApiTimeSeriesCollection
+    public function post(\CasafariSDK\DTOs\MarketAnalyticsApi\TimeSeries\RequestSchema $body): ?\CasafariSDK\Collections\MarketAnalyticsApi\TimeSeriesUnit\ResponseSchemaArray
     {
-        /** @var ?\CasafariSDK\Collections\MarketAnalyticsApi\TimeSeries\Post\MarketAnalyticsApiTimeSeriesCollection $result */
+        /** @var ?\CasafariSDK\Collections\MarketAnalyticsApi\TimeSeriesUnit\ResponseSchemaArray $result */
         $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }

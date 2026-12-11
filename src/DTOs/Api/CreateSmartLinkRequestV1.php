@@ -22,7 +22,7 @@ final class CreateSmartLinkRequestV1 extends \SDKGenerator\Runtime\DTO
     /**
      * List of primary listing ids to include in the smart link.
      */
-    public \CasafariSDK\Collections\IntegerCollection $primary_listing_ids {
+    public \TypedArray\IntegerArray $primary_listing_ids {
         set {
             $this->assigning('primary_listing_ids', $value);
             $this->primary_listing_ids = $value;
@@ -34,7 +34,7 @@ final class CreateSmartLinkRequestV1 extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'primary_listing_ids' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item)) ? $this->primary_listing_ids = new \CasafariSDK\Collections\IntegerCollection($value) : parent::assignMember($name, $value),
+            'primary_listing_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\IntegerArray::class, 'int')) !== null ? $this->primary_listing_ids = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -16,11 +16,6 @@ final class Update extends \CasafariSDK\Client
                 'OAuth2ClientCredentials' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
-            403 => '\\CasafariSDK\\Responses\\Errors\\Status403Response',
-            404 => '\\CasafariSDK\\Responses\\Errors\\Api\\V1\\ListingAlerts\\Feeds\\ById\\Update\\PutStatus404Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\CasafariSDK\\Responses\\Errors\\Status401Response',

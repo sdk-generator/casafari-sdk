@@ -8,11 +8,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
     'name',
 ];
-    public const array OPERATION_FIELDS = [
-    'query' => [
-        'name' => 'name',
-    ],
-];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public string $name;
 

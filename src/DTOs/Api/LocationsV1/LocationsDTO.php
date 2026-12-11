@@ -24,7 +24,7 @@ final class LocationsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Information about all the parent locations, starting from the top-most level - country.
      */
-    public \CasafariSDK\Collections\Api\LocationsV1\LocationsItem\LocationsStructureCollection $locations_structure;
+    public \CasafariSDK\Collections\Api\LocationsV1\LocationsItem\LocationsStructureArray $locations_structure;
     /**
      * Name of the location.
      */

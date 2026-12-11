@@ -16,10 +16,6 @@ final class Features extends \CasafariSDK\Client
                 'OAuth2ClientCredentials' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
-            403 => '\\CasafariSDK\\Responses\\Errors\\Status403Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
@@ -30,7 +26,7 @@ final class Features extends \CasafariSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\CasafariSDK\\Collections\\Api\\V1\\References\\Features\\Get\\ReferencesFeaturesCollection',
+        'responseType' => '\\CasafariSDK\\Collections\\Api\\FeaturesV1Array',
     ];
 
     /**
@@ -38,9 +34,9 @@ final class Features extends \CasafariSDK\Client
      *
      * Returns a list of all possible property features.
      */
-    public function get(): \CasafariSDK\Collections\Api\V1\References\Features\Get\ReferencesFeaturesCollection
+    public function get(): \CasafariSDK\Collections\Api\FeaturesV1Array
     {
-        /** @var \CasafariSDK\Collections\Api\V1\References\Features\Get\ReferencesFeaturesCollection $result */
+        /** @var \CasafariSDK\Collections\Api\FeaturesV1Array $result */
         $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }

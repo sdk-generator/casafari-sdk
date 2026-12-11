@@ -17,7 +17,7 @@ final class GetLocationsV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Limit search to locations within a closed polygon. First and last points must match.
      */
-    public \CasafariSDK\Collections\Api\GetLocationsV1\CoordinatesCollection $coordinates {
+    public \CasafariSDK\Collections\Api\GetLocationsV1\CoordinatesArray $coordinates {
         set {
             $this->assigning('coordinates', $value);
             $this->coordinates = $value;
@@ -34,7 +34,7 @@ final class GetLocationsV1 extends \SDKGenerator\Runtime\DTO
     /**
      * List of zip codes to filter by.
      */
-    public \CasafariSDK\Collections\StringCollection $zip_codes {
+    public \TypedArray\StringArray $zip_codes {
         set {
             $this->assigning('zip_codes', $value);
             $this->zip_codes = $value;
@@ -46,7 +46,7 @@ final class GetLocationsV1 extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'lang' => is_string($value) ? $this->lang = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'zip_codes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->zip_codes = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'zip_codes' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->zip_codes = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

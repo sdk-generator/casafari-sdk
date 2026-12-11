@@ -25,9 +25,9 @@ final class Response extends \SDKGenerator\Runtime\DTO
     public ?string $client_name;
     public ?string $client_secret;
     public ?int $client_secret_expires_at;
-    public \CasafariSDK\Collections\StringCollection $grant_types;
-    public \CasafariSDK\Collections\StringCollection $redirect_uris;
-    public \CasafariSDK\Collections\StringCollection $response_types;
+    public \TypedArray\StringArray $grant_types;
+    public \TypedArray\StringArray $redirect_uris;
+    public \TypedArray\StringArray $response_types;
     public string $token_endpoint_auth_method;
 
     protected function assignMember(string $name, mixed $value): void
@@ -38,9 +38,9 @@ final class Response extends \SDKGenerator\Runtime\DTO
             'client_name' => $value === null || is_string($value) ? $this->client_name = $value : parent::assignMember($name, $value),
             'client_secret' => $value === null || is_string($value) ? $this->client_secret = $value : parent::assignMember($name, $value),
             'client_secret_expires_at' => $value === null || is_int($value) ? $this->client_secret_expires_at = $value : parent::assignMember($name, $value),
-            'grant_types' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->grant_types = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'redirect_uris' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->redirect_uris = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'response_types' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->response_types = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'grant_types' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->grant_types = $list : parent::assignMember($name, $value),
+            'redirect_uris' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->redirect_uris = $list : parent::assignMember($name, $value),
+            'response_types' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->response_types = $list : parent::assignMember($name, $value),
             'token_endpoint_auth_method' => is_string($value) ? $this->token_endpoint_auth_method = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

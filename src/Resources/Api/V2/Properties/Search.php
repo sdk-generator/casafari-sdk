@@ -16,11 +16,6 @@ final class Search extends \CasafariSDK\Client
                 'OAuth2ClientCredentials' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\CasafariSDK\\Responses\\Errors\\Status400Response',
-            401 => '\\CasafariSDK\\Responses\\Errors\\Status401Response',
-            403 => '\\CasafariSDK\\Responses\\Errors\\Status403Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\CasafariSDK\\Responses\\Errors\\Status400Response',
@@ -35,7 +30,7 @@ final class Search extends \CasafariSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\CasafariSDK\\Collections\\Api\\V2\\Properties\\Search\\Post\\PropertiesSearchCollection',
+        'responseType' => '\\CasafariSDK\\Collections\\Api\\PropertiesSearchResponseV2Array',
         'requestBody' => [
             'type' => '\\CasafariSDK\\DTOs\\Api\\PropertiesSearchRequestV2',
             'nullable' => false,
@@ -49,9 +44,9 @@ final class Search extends \CasafariSDK\Client
      *
      * Search properties.
      */
-    public function post(\CasafariSDK\DTOs\Api\PropertiesSearchRequestV2|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\CasafariSDK\Params\Query\Api\V2\Properties\Search\Post $query = null): \CasafariSDK\Collections\Api\V2\Properties\Search\Post\PropertiesSearchCollection
+    public function post(\CasafariSDK\DTOs\Api\PropertiesSearchRequestV2|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\CasafariSDK\Params\Query\Api\V2\Properties\Search\Post $query = null): \CasafariSDK\Collections\Api\PropertiesSearchResponseV2Array
     {
-        /** @var \CasafariSDK\Collections\Api\V2\Properties\Search\Post\PropertiesSearchCollection $result */
+        /** @var \CasafariSDK\Collections\Api\PropertiesSearchResponseV2Array $result */
         $result = $this->executeInputs(self::operation(self::POST), body: $body, query: $query);
         return $result;
     }

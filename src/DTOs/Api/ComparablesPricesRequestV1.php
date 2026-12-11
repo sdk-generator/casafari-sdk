@@ -100,15 +100,15 @@ final class ComparablesPricesRequestV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Comparables property type, as returned by the [GET /api/v1/references/types](/#operation/api__get__v1__references__types) endpoint.<br/><strong>This field is deprecated and will be removed in the next major update.</strong><br/><strong>Please, use `comparables_types` field instead.</strong>
      */
-    public \CasafariSDK\Enums\Api\ComparablesPricesRequestV1\ComparablesTypeEnum $comparables_type;
+    public \CasafariSDK\Enums\TypeEnum $comparables_type;
     /**
      * <br>Country availability per type is available at the [GET /api/v1/references/types](/#operation/api__get__v1__references__types) endpoint.<br><br>Property types by type groups:<br/><strong>apartment:</strong> dachgeschosswohnung, etagenwohnung, erdgeschosswohnung, penthouse, studio, apartment, duplex<br/><strong>house:</strong> zweifamilienhaus, palace, chalet, reihenendhaus, reihenmittelhaus, townhouse, einfamilienhaus, bungalow, family_house (<span style="color:red">DEPRECATED</span>), country_house, house, landwirtschaftliche_betriebe, reihenhaus, country_estate, villa<br/><strong>room:</strong> room<br/><strong>building:</strong> apartment_building, office_building, mix_use_building<br/><strong>investment:</strong> werkstatt, retail, hotel, industrial, office, other_commercial, warehouse, restaurant<br/><strong>plot:</strong> plot (<span style="color:red">DEPRECATED</span>), urban_plot, rural_plot<br/><strong>other:</strong> parking, garage, other<br/><br/><i><span style="color:red">Note that you can select multiple types only from one property type group.</span></i>
      */
-    public \CasafariSDK\Collections\Api\ComparablesPricesRequestV1\ComparablesTypesCollection $comparables_types;
+    public \CasafariSDK\Collections\TypeEnumArray $comparables_types;
     /**
      * Property condition, as returned by the [GET /api/v1/references/conditions](/#operation/api__get__v1__references__conditions) endpoint.
      */
-    public \CasafariSDK\Enums\Api\ComparablesPricesRequestV1\ConditionEnum $condition;
+    public \CasafariSDK\Enums\ConditionEnum $condition;
     /**
      * Desired construction year.
      */
@@ -139,7 +139,7 @@ final class ComparablesPricesRequestV1 extends \SDKGenerator\Runtime\DTO
     /**
      * List of cardinal directions the property faces.
      */
-    public \CasafariSDK\Collections\Api\ComparablesPricesRequestV1\DirectionsCollection $directions;
+    public \CasafariSDK\Collections\DirectionEnumArray $directions;
     /**
      * Maximum distance in kilometers from the requested `target_point` to comparable properties.<br/><strong>This field is deprecated and will be removed in the next major update.</strong><br/><strong>Please, use `location_boundary.circle` field instead.</strong>
      */
@@ -152,15 +152,15 @@ final class ComparablesPricesRequestV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Energy certificate. <br/><strong>This field is deprecated and will be removed in the next major update.</strong><br/><strong>Please, use `energy_ratings` field instead.</strong>
      */
-    public \CasafariSDK\Enums\Api\ComparablesPricesRequestV1\EnergyCertificateEnum $energy_certificate;
+    public \CasafariSDK\Enums\ExternalEnergyRatingEnum $energy_certificate;
     /**
      * List of energy certificates. <br/><strong>This field is deprecated and will be removed in the next major update.</strong><br/><strong>Please, use `energy_ratings` field instead.</strong>
      */
-    public \CasafariSDK\Collections\Api\ComparablesPricesRequestV1\EnergyCertificatesCollection $energy_certificates;
+    public \CasafariSDK\Collections\ExternalEnergyRatingEnumArray $energy_certificates;
     /**
      * List of energy ratings.
      */
-    public \CasafariSDK\Collections\Api\ComparablesPricesRequestV1\EnergyRatingsCollection $energy_ratings;
+    public \CasafariSDK\Collections\ExternalEnergyRatingEnumArray $energy_ratings;
     /**
      * Exclude properties that are significantly underpriced or overpriced compared to similar properties.
      */
@@ -168,11 +168,11 @@ final class ComparablesPricesRequestV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Desired list of floor numbers. Negative values indicate underground floors (e.g. basements).<br>Minimum value is -250.<br>Maximum value is 250.
      */
-    public \CasafariSDK\Collections\Api\ComparablesPricesRequestV1\FloorNumberCollection $floor_number;
+    public \CasafariSDK\Collections\IntegerMaximum250MinimumMinus250Array $floor_number;
     /**
      * List of floor types.
      */
-    public \CasafariSDK\Collections\Api\ComparablesPricesRequestV1\FloorsCollection $floors;
+    public \CasafariSDK\Collections\FloorCategoryEnumArray $floors;
     /**
      * Location to search within. Can be defined as a polygon of geo-points or a circle with a given target point and a distance. Only one value should be provided.
      */
@@ -198,11 +198,11 @@ final class ComparablesPricesRequestV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Operation type.
      */
-    public \CasafariSDK\Enums\Api\ComparablesPricesRequestV1\OperationEnum $operation;
+    public \CasafariSDK\Enums\Operation\AlertsApiEnum $operation;
     /**
      * Property view orientation.
      */
-    public \CasafariSDK\Enums\Api\ComparablesPricesRequestV1\OrientationEnum $orientation;
+    public \CasafariSDK\Enums\OrientationEnum $orientation;
     /**
      * Desired plot area, square meters. This field is required for `rural_plot` and `urban_plot` property types if `target_point.cadastral_reference` is not provided.
      */
@@ -247,15 +247,15 @@ final class ComparablesPricesRequestV1 extends \SDKGenerator\Runtime\DTO
     /**
      * List of views from the property.
      */
-    public \CasafariSDK\Collections\Api\ComparablesPricesRequestV1\ViewsCollection $views;
+    public \CasafariSDK\Collections\ViewEnumArray $views;
     /**
      * Return properties from specified agencies, companies or sources. To find allowed agency names use the [GET /api/v1/references/agencies](/#operation/api__get__v1__references__agencies) endpoint.
      */
-    public \CasafariSDK\Collections\StringCollection $with_agencies;
+    public \TypedArray\StringArray $with_agencies;
     /**
      * Exclude properties from specified agencies, companies or sources. To find allowed agency names use the [GET /api/v1/references/agencies](/#operation/api__get__v1__references__agencies) endpoint.
      */
-    public \CasafariSDK\Collections\StringCollection $without_agencies;
+    public \TypedArray\StringArray $without_agencies;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -263,25 +263,25 @@ final class ComparablesPricesRequestV1 extends \SDKGenerator\Runtime\DTO
             'bathrooms' => is_int($value) ? $this->bathrooms = $value : parent::assignMember($name, $value),
             'bedrooms' => is_int($value) ? $this->bedrooms = $value : parent::assignMember($name, $value),
             'comparables_count' => is_int($value) ? $this->comparables_count = $value : parent::assignMember($name, $value),
-            'comparables_type' => is_string($value) ? $this->comparables_type = \CasafariSDK\Enums\Api\ComparablesPricesRequestV1\ComparablesTypeEnum::from($value) : parent::assignMember($name, $value),
-            'condition' => is_string($value) ? $this->condition = \CasafariSDK\Enums\Api\ComparablesPricesRequestV1\ConditionEnum::from($value) : parent::assignMember($name, $value),
+            'comparables_type' => is_string($value) ? $this->comparables_type = \CasafariSDK\Enums\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'condition' => is_string($value) ? $this->condition = \CasafariSDK\Enums\ConditionEnum::from($value) : parent::assignMember($name, $value),
             'construction_year' => is_int($value) ? $this->construction_year = $value : parent::assignMember($name, $value),
             'days_on_market_from' => is_int($value) ? $this->days_on_market_from = $value : parent::assignMember($name, $value),
             'days_on_market_to' => is_int($value) ? $this->days_on_market_to = $value : parent::assignMember($name, $value),
             'distance' => is_float($value) ? $this->distance = $value : parent::assignMember($name, $value),
-            'energy_certificate' => is_string($value) ? $this->energy_certificate = \CasafariSDK\Enums\Api\ComparablesPricesRequestV1\EnergyCertificateEnum::from($value) : parent::assignMember($name, $value),
+            'energy_certificate' => is_string($value) ? $this->energy_certificate = \CasafariSDK\Enums\ExternalEnergyRatingEnum::from($value) : parent::assignMember($name, $value),
             'exclude_outliers' => is_bool($value) ? $this->exclude_outliers = $value : parent::assignMember($name, $value),
-            'floor_number' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item)) ? $this->floor_number = new \CasafariSDK\Collections\Api\ComparablesPricesRequestV1\FloorNumberCollection($value) : parent::assignMember($name, $value),
+            'floor_number' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \CasafariSDK\Collections\IntegerMaximum250MinimumMinus250Array::class, 'int')) !== null ? $this->floor_number = $list : parent::assignMember($name, $value),
             'max_price' => is_int($value) ? $this->max_price = $value : parent::assignMember($name, $value),
             'min_price' => is_int($value) ? $this->min_price = $value : parent::assignMember($name, $value),
-            'operation' => is_string($value) ? $this->operation = \CasafariSDK\Enums\Api\ComparablesPricesRequestV1\OperationEnum::from($value) : parent::assignMember($name, $value),
-            'orientation' => is_string($value) ? $this->orientation = \CasafariSDK\Enums\Api\ComparablesPricesRequestV1\OrientationEnum::from($value) : parent::assignMember($name, $value),
+            'operation' => is_string($value) ? $this->operation = \CasafariSDK\Enums\Operation\AlertsApiEnum::from($value) : parent::assignMember($name, $value),
+            'orientation' => is_string($value) ? $this->orientation = \CasafariSDK\Enums\OrientationEnum::from($value) : parent::assignMember($name, $value),
             'plot_area' => is_int($value) ? $this->plot_area = $value : parent::assignMember($name, $value),
             'rooms' => is_int($value) ? $this->rooms = $value : parent::assignMember($name, $value),
             'sold_or_rented_after' => $value === null || is_string($value) ? $this->sold_or_rented_after = $value : parent::assignMember($name, $value),
             'total_area' => is_int($value) ? $this->total_area = $value : parent::assignMember($name, $value),
-            'with_agencies' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->with_agencies = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'without_agencies' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->without_agencies = new \CasafariSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'with_agencies' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->with_agencies = $list : parent::assignMember($name, $value),
+            'without_agencies' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->without_agencies = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

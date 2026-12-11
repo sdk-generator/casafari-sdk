@@ -24,7 +24,7 @@ final class LocationBoundaryDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Closed polygon of geo-points to search within. First and last points must match. <br/><strong>This field is deprecated and will be removed in the next major update.</strong><br/><strong>Please, use `polygons` field instead.</strong>
      */
-    public \CasafariSDK\Collections\Api\PropertiesSearchRequestV1\CustomLocationBoundary\PolygonCollection $polygon {
+    public \CasafariSDK\Collections\Api\PropertiesSearchRequestV1\CustomLocationBoundary\PolygonArray $polygon {
         set {
             $this->assigning('polygon', $value);
             $this->polygon = $value;
@@ -33,7 +33,7 @@ final class LocationBoundaryDTO extends \SDKGenerator\Runtime\DTO
     /**
      * List of closed polygons of geo-points to search within. Each polygon must contain at least 4 points. First and last points must match in each polygon. Maximum 4 polygons allowed.
      */
-    public \CasafariSDK\Collections\Api\PropertiesSearchRequestV1\CustomLocationBoundary\PolygonsArray\PolygonsCollection $polygons {
+    public \CasafariSDK\Collections\Api\PropertiesSearchRequestV1\CustomLocationBoundary\PolygonsArrayArray $polygons {
         set {
             $this->assigning('polygons', $value);
             $this->polygons = $value;

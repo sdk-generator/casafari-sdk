@@ -32,7 +32,7 @@ final class SearchComparablesResponseV2 extends \SDKGenerator\Runtime\DTO
     /**
      * Array of found DVF data (Request for geolocated property values).
      */
-    public \CasafariSDK\Collections\Api\SearchComparablesResponseV2\DvfResultsCollection $dvf_results;
+    public \CasafariSDK\Collections\Api\SearchComparablesResponseV2\DvfResultsArray $dvf_results;
     /**
      * Estimated prices calculated based on the found comparables (for `operation` defined in the request).
      */
@@ -40,12 +40,12 @@ final class SearchComparablesResponseV2 extends \SDKGenerator\Runtime\DTO
     /**
      * Array of found comparable properties.
      */
-    public \CasafariSDK\Collections\Api\SearchComparablesResponseV2\ResultsCollection $results;
+    public \CasafariSDK\Collections\Api\SearchComparablesResponseV2\ResultsArray $results;
     /**
      * Statistics information for the found comparables (for `operation` defined in the request).
      */
     public ?\CasafariSDK\DTOs\Api\SearchComparablesResponseV2\StatisticsDTO $statistics;
-    public ?\CasafariSDK\Collections\Api\SearchComparablesResponseV2\TransactionalDataCollection $transactional_data;
+    public ?\CasafariSDK\Collections\Api\SearchComparablesResponseV2\TransactionalDataArray $transactional_data;
     /**
      * Persistent valuation ID used to generate Smart Link or a PDF. Expires in a year.
      */

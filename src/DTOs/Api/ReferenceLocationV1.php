@@ -24,7 +24,7 @@ final class ReferenceLocationV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Information about all the parent locations, starting from the top-most level - country.
      */
-    public \CasafariSDK\Collections\Api\ReferenceLocationV1\LocationsStructureCollection $locations_structure;
+    public \CasafariSDK\Collections\Api\ReferenceLocationV1\LocationsStructureArray $locations_structure;
     /**
      * Name of the location.
      */
