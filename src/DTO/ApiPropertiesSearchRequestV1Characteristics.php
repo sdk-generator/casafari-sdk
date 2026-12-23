@@ -1,0 +1,16 @@
+<?php
+declare(strict_types=1);
+
+namespace CasafariSDK\DTO;
+
+use \CasafariSDK\Collections\{
+    ApiPropertiesSearchRequestV1CharacteristicsExclude, ApiPropertiesSearchRequestV1CharacteristicsMustHave
+};
+use \SDKRuntime\Models\DTO;
+
+final class ApiPropertiesSearchRequestV1Characteristics extends DTO
+{
+    public ApiPropertiesSearchRequestV1CharacteristicsExclude $exclude;
+
+    public ApiPropertiesSearchRequestV1CharacteristicsMustHave $must_have;
+}

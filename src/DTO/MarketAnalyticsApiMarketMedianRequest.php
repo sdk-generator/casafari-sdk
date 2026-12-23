@@ -1,0 +1,26 @@
+<?php
+declare(strict_types=1);
+
+namespace CasafariSDK\DTO;
+
+use \CasafariSDK\Collections\MarketAnalyticsApiMarketMedianRequestTypeIds;
+use \CasafariSDK\Enums\AlertsApiOperationEnum;
+use \SDKRuntime\Attributes\{Items, Required};
+use \SDKRuntime\Models\DTO;
+
+final class MarketAnalyticsApiMarketMedianRequest extends DTO
+{
+    #[Required]
+    public int $country_id;
+
+    public bool $exclude_outliers;
+
+    #[Required]
+    public int $location_id;
+
+    #[Required]
+    public AlertsApiOperationEnum $operation;
+
+    #[Required, Items(min: 1)]
+    public MarketAnalyticsApiMarketMedianRequestTypeIds $type_ids;
+}
