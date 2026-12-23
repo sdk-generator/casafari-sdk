@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Migrate the 46 contract operations to Runtime 4 and SDK Client. Use a shared connector or select one per call. See [the migration guide](docs/RUNTIME_4.md).
+- Check authentication, typed responses, errors, request validation and contract coverage using simulated HTTP and the saved OpenAPI document.
+- Register the logger as a request callback and status hook. Exclude query strings, headers and bodies from output.
+
 ## [0.11.0] — 2026-12-11
 
 Regenerated with `sdk-generator` 4.0.0. The package requires `sdk-runtime` 3.x and `typed-array` 1.5 or later. Review the generated enum and collection names, and use named arguments for grouped path parameters. [Runtime migration](https://github.com/sdk-generator/sdk-runtime/blob/v3.0.0/docs/MIGRATING.md) · [Generated collections](https://github.com/sdk-generator/sdk-generator/blob/v4.0.0/docs/COLLECTIONS.md)

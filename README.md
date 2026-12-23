@@ -10,8 +10,23 @@ market analytics, alert webhooks and feeds).
 The code in `src/` is **generated** from the API's OpenAPI contract (`contract/openapi.json`, published by Casafari at
 <https://docs.api.casafari.com/openapi.json>) by [sdk-generator](https://github.com/sdk-generator/sdk-generator) and runs on
 [sdk-runtime](https://github.com/sdk-generator/sdk-runtime). It provides typed input models and typed response
-collections. Constructing or assigning an input applies its declared rules. Reading a response checks whether the
-payload can be decoded into its declared PHP types. Regenerate `src/` from the saved contract.
+collections. Regenerate `src/` from the saved contract.
+
+## Runtime 4 preview
+
+This branch uses [static resource methods](src/Api) and a connector. See [the migration guide](docs/RUNTIME_4.md) for authentication and setup. With a configured connector, fetch the available reference types in one call.
+
+```php
+use \CasafariSDK\Api\ApiV1ReferencesTypesApi;
+
+$types = ApiV1ReferencesTypesApi::get(connector: $connector);
+```
+
+PHP checks native property types on assignment. Schema rules run before the request is sent. The [tests](Tests/BehaviorTest.php) use simulated HTTP responses.
+
+## Published 0.11.0 on Runtime 3
+
+The installation, authentication, operation, error and middleware examples below apply to version 0.11.0.
 
 > **0.6.0 replaced the CRM API v1 with this API.** The two share no operations. For the CRM API v1 use 0.5.x.
 
