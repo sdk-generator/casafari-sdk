@@ -13,7 +13,10 @@ use \CasafariSDK\DTOs\ApiPropertiesSearchResponseV1\{
     Coordinates, Features, Location, RentPriceLastChange, RentTimeOnMarket, RetailData, SalePriceLastChange,
     SaleTimeOnMarket
 };
-use \CasafariSDK\Enums\{Condition, RentPeriod, RentStatus, SaleStatus, Type};
+use \CasafariSDK\Enums\{
+    ApiPropertiesSearchResponseV1Condition, ApiPropertiesSearchResponseV1RentPeriod,
+    ApiPropertiesSearchResponseV1RentStatus, ApiPropertiesSearchResponseV1SaleStatus, ApiPropertiesSearchResponseV1Type
+};
 use \SDKRuntime\Attributes\{Format, NullableField, Required, ResponseOnly};
 use \SDKRuntime\Models\DTO;
 
@@ -38,7 +41,7 @@ final class ApiPropertiesSearchResponseV1 extends DTO
     public string $changed_at;
 
     #[Required]
-    public Condition $condition;
+    public ApiPropertiesSearchResponseV1Condition $condition;
 
     #[Required]
     public int $construction_year;
@@ -120,7 +123,7 @@ final class ApiPropertiesSearchResponseV1 extends DTO
     public string $rent_currency;
 
     #[Required]
-    public RentPeriod $rent_period;
+    public ApiPropertiesSearchResponseV1RentPeriod $rent_period;
 
     #[Required]
     public int $rent_price;
@@ -140,7 +143,7 @@ final class ApiPropertiesSearchResponseV1 extends DTO
     public float $rent_price_per_sqm_base;
 
     #[Required]
-    public RentStatus $rent_status;
+    public ApiPropertiesSearchResponseV1RentStatus $rent_status;
 
     public ApiPropertiesSearchResponseV1RentStatusHistory $rent_status_history;
 
@@ -173,7 +176,7 @@ final class ApiPropertiesSearchResponseV1 extends DTO
     public float $sale_price_per_sqm_base;
 
     #[Required]
-    public SaleStatus $sale_status;
+    public ApiPropertiesSearchResponseV1SaleStatus $sale_status;
 
     public ApiPropertiesSearchResponseV1SaleStatusHistory $sale_status_history;
 
@@ -195,7 +198,7 @@ final class ApiPropertiesSearchResponseV1 extends DTO
     public int $total_area;
 
     #[Required]
-    public Type $type;
+    public ApiPropertiesSearchResponseV1Type $type;
 
     #[Required]
     public string $type_group;

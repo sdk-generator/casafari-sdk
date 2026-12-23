@@ -5,7 +5,10 @@ namespace CasafariSDK\DTOs;
 
 use \CasafariSDK\Collections\{ApiAlertDocumentsV1LocationsStructure, ApiAlertDocumentsV1Operations, Strings};
 use \CasafariSDK\DTOs\ApiAlertDocumentsV1\{ContactsInfo, Coordinates, Features, Location};
-use \CasafariSDK\Enums\{AlertSubtype, AlertType, Condition, RentPeriod, RentStatus, SaleStatus, Type};
+use \CasafariSDK\Enums\{
+    ApiAlertDocumentsV1AlertSubtype, ApiAlertDocumentsV1AlertType, ApiAlertDocumentsV1Condition,
+    ApiAlertDocumentsV1RentPeriod, ApiAlertDocumentsV1RentStatus, ApiAlertDocumentsV1SaleStatus, ApiAlertDocumentsV1Type
+};
 use \SDKRuntime\Attributes\{Format, NullableField, Required, ResponseOnly};
 use \SDKRuntime\Models\DTO;
 
@@ -33,10 +36,10 @@ final class ApiAlertDocumentsV1 extends DTO
     public int $alert_id;
 
     #[Required, NullableField]
-    public ?AlertSubtype $alert_subtype;
+    public ?ApiAlertDocumentsV1AlertSubtype $alert_subtype;
 
     #[Required]
-    public AlertType $alert_type;
+    public ApiAlertDocumentsV1AlertType $alert_type;
 
     #[Required, Format('date'), NullableField]
     public ?string $available_from;
@@ -54,7 +57,7 @@ final class ApiAlertDocumentsV1 extends DTO
     public ?string $cadastral_reference;
 
     #[Required]
-    public Condition $condition;
+    public ApiAlertDocumentsV1Condition $condition;
 
     #[Required]
     public int $construction_year;
@@ -147,7 +150,7 @@ final class ApiAlertDocumentsV1 extends DTO
     public string $rent_currency;
 
     #[Required]
-    public RentPeriod $rent_period;
+    public ApiAlertDocumentsV1RentPeriod $rent_period;
 
     #[Required]
     public int $rent_price;
@@ -162,7 +165,7 @@ final class ApiAlertDocumentsV1 extends DTO
     public float $rent_price_per_sqm_base;
 
     #[Required]
-    public RentStatus $rent_status;
+    public ApiAlertDocumentsV1RentStatus $rent_status;
 
     #[Required]
     public int $rooms;
@@ -183,7 +186,7 @@ final class ApiAlertDocumentsV1 extends DTO
     public float $sale_price_per_sqm_base;
 
     #[Required]
-    public SaleStatus $sale_status;
+    public ApiAlertDocumentsV1SaleStatus $sale_status;
 
     #[Required]
     public string $source_name;
@@ -201,7 +204,7 @@ final class ApiAlertDocumentsV1 extends DTO
     public int $total_area;
 
     #[Required]
-    public Type $type;
+    public ApiAlertDocumentsV1Type $type;
 
     #[Required]
     public string $type_group;

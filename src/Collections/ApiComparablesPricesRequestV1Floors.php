@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\Enums\Floors;
+use \CasafariSDK\Enums\ApiComparablesPricesRequestV1Floors as ApiComparablesPricesRequestV1Floors2;
 use \TypedArray\TypedCollection;
 
 final class ApiComparablesPricesRequestV1Floors extends TypedCollection
 {
-    protected Floors $type;
+    protected ApiComparablesPricesRequestV1Floors2 $type;
 }

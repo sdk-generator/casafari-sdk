@@ -9,7 +9,7 @@ use \CasafariSDK\Collections\{
     ApiSearchNewDevelopmentComparablesRequestV2Views, Integers, Strings
 };
 use \CasafariSDK\DTOs\ApiSearchNewDevelopmentComparablesRequestV2\{Characteristics, LocationBoundary};
-use \CasafariSDK\Enums\Orientation;
+use \CasafariSDK\Enums\ApiSearchNewDevelopmentComparablesRequestV2Orientation;
 use \SDKRuntime\Attributes\{Format, NullableField, Range, Required, Wire};
 use \SDKRuntime\Models\DTO;
 
@@ -62,7 +62,7 @@ final class ApiSearchNewDevelopmentComparablesRequestV2 extends DTO
     #[Wire('operation')]
     public const string OPERATION = 'sale';
 
-    public Orientation $orientation;
+    public ApiSearchNewDevelopmentComparablesRequestV2Orientation $orientation;
 
     #[Range(min: 20.0, max: 10000000.0)]
     public int $plot_area;

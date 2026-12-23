@@ -9,7 +9,10 @@ use \CasafariSDK\Collections\{
     ApiAlertsSearchFilterV1Floors, ApiAlertsSearchFilterV1Statuses, ApiAlertsSearchFilterV1Types,
     ApiAlertsSearchFilterV1Views, Integers, Strings
 };
-use \CasafariSDK\Enums\{Direction, Floor, Operation, Orientation, View};
+use \CasafariSDK\Enums\{
+    ApiAlertsSearchFilterV1Direction, ApiAlertsSearchFilterV1Floor, ApiAlertsSearchFilterV1Operation,
+    ApiAlertsSearchFilterV1Orientation, ApiAlertsSearchFilterV1View
+};
 use \SDKRuntime\Attributes\{Format, Items, Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -67,13 +70,13 @@ final class ApiAlertsSearchFilterV1 extends DTO
     #[Items(max: 4)]
     public ApiAlertsSearchFilterV1CustomLocations $custom_locations;
 
-    public Direction $direction;
+    public ApiAlertsSearchFilterV1Direction $direction;
 
     public ApiAlertsSearchFilterV1Directions $directions;
 
     public bool $exclusive;
 
-    public Floor $floor;
+    public ApiAlertsSearchFilterV1Floor $floor;
 
     public ApiAlertsSearchFilterV1Floors $floors;
 
@@ -94,9 +97,9 @@ final class ApiAlertsSearchFilterV1 extends DTO
     public bool $new_development;
 
     #[Required]
-    public Operation $operation;
+    public ApiAlertsSearchFilterV1Operation $operation;
 
-    public Orientation $orientation;
+    public ApiAlertsSearchFilterV1Orientation $orientation;
 
     #[Range(min: 1.0, max: 10000000.0)]
     public int $plot_area_from;
@@ -133,7 +136,7 @@ final class ApiAlertsSearchFilterV1 extends DTO
 
     public ApiAlertsSearchFilterV1Types $types;
 
-    public View $view;
+    public ApiAlertsSearchFilterV1View $view;
 
     public ApiAlertsSearchFilterV1Views $views;
 

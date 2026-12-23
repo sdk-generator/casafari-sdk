@@ -11,7 +11,9 @@ use \CasafariSDK\Collections\{
 use \CasafariSDK\DTOs\ApiSearchComparablesResponseV1\Results\Item\{
     Coordinates, Features, Location, RentPriceLastChange, SalePriceLastChange
 };
-use \CasafariSDK\Enums\{Condition, RentPeriod, RentStatus, SaleStatus, Type, TypeGroup};
+use \CasafariSDK\Enums\ApiSearchComparablesResponseV1\Results\{
+    ItemCondition, ItemRentPeriod, ItemRentStatus, ItemSaleStatus, ItemType, ItemTypeGroup
+};
 use \SDKRuntime\Attributes\{Format, NullableField, Required, ResponseOnly};
 use \SDKRuntime\Models\DTO;
 
@@ -27,7 +29,7 @@ final class Item extends DTO
     public ?int $bedrooms;
 
     #[Required]
-    public Condition $condition;
+    public ItemCondition $condition;
 
     #[Required]
     public int $construction_year;
@@ -104,7 +106,7 @@ final class Item extends DTO
     public string $rent_currency;
 
     #[Required]
-    public RentPeriod $rent_period;
+    public ItemRentPeriod $rent_period;
 
     #[Required]
     public int $rent_price;
@@ -122,7 +124,7 @@ final class Item extends DTO
     public float $rent_price_per_sqm_base;
 
     #[Required]
-    public RentStatus $rent_status;
+    public ItemRentStatus $rent_status;
 
     #[ResponseOnly]
     public ?stdClass $rent_time_on_market;
@@ -155,7 +157,7 @@ final class Item extends DTO
     public float $sale_price_per_sqm_base;
 
     #[Required]
-    public SaleStatus $sale_status;
+    public ItemSaleStatus $sale_status;
 
     #[ResponseOnly]
     public ?stdClass $sale_time_on_market;
@@ -185,10 +187,10 @@ final class Item extends DTO
     public float $total_sale_price_change;
 
     #[Required]
-    public Type $type;
+    public ItemType $type;
 
     #[Required]
-    public TypeGroup $type_group;
+    public ItemTypeGroup $type_group;
 
     #[Required, NullableField]
     public ?string $zip_code;

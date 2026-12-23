@@ -9,7 +9,11 @@ use \CasafariSDK\Collections\{
     ApiComparablesPricesRequestV1Floors, ApiComparablesPricesRequestV1Views, Integers, Strings
 };
 use \CasafariSDK\DTOs\ApiComparablesPricesRequestV1\{Characteristics, LocationBoundary, TargetPoint};
-use \CasafariSDK\Enums\{ComparablesType, Condition, EnergyCertificate, Operation, Orientation};
+use \CasafariSDK\Enums\{
+    ApiComparablesPricesRequestV1ComparablesType, ApiComparablesPricesRequestV1Condition,
+    ApiComparablesPricesRequestV1EnergyCertificate, ApiComparablesPricesRequestV1Operation,
+    ApiComparablesPricesRequestV1Orientation
+};
 use \SDKRuntime\Attributes\{Format, NullableField, Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -26,12 +30,12 @@ final class ApiComparablesPricesRequestV1 extends DTO
     #[Required, Range(min: 1.0, max: 50.0)]
     public int $comparables_count;
 
-    public ComparablesType $comparables_type;
+    public ApiComparablesPricesRequestV1ComparablesType $comparables_type;
 
     #[Required]
     public ApiComparablesPricesRequestV1ComparablesTypes $comparables_types;
 
-    public Condition $condition;
+    public ApiComparablesPricesRequestV1Condition $condition;
 
     #[Range(min: 1.0, max: 3000.0)]
     public int $construction_year;
@@ -47,7 +51,7 @@ final class ApiComparablesPricesRequestV1 extends DTO
     #[Range(min: 0.05, max: 50.0)]
     public float $distance;
 
-    public EnergyCertificate $energy_certificate;
+    public ApiComparablesPricesRequestV1EnergyCertificate $energy_certificate;
 
     public ApiComparablesPricesRequestV1EnergyCertificates $energy_certificates;
 
@@ -69,9 +73,9 @@ final class ApiComparablesPricesRequestV1 extends DTO
     public int $min_price;
 
     #[Required]
-    public Operation $operation;
+    public ApiComparablesPricesRequestV1Operation $operation;
 
-    public Orientation $orientation;
+    public ApiComparablesPricesRequestV1Orientation $orientation;
 
     #[Range(min: 20.0, max: 10000000.0)]
     public int $plot_area;

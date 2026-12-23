@@ -5,7 +5,7 @@ namespace CasafariSDK\DTOs\ApiSearchComparablesResponseV2\DvfResults;
 
 use \CasafariSDK\Collections\{ApiSearchComparablesResponseV2DvfResultsItemLocationsStructure, Strings};
 use \CasafariSDK\DTOs\ApiSearchComparablesResponseV2\DvfResults\Item\{Coordinates, Location};
-use \CasafariSDK\Enums\{SaleStatus, Type, TypeGroup};
+use \CasafariSDK\Enums\ApiSearchComparablesResponseV2\DvfResults\{ItemSaleStatus, ItemType, ItemTypeGroup};
 use \SDKRuntime\Attributes\{NullableField, Required, ResponseOnly};
 use \SDKRuntime\Models\DTO;
 
@@ -48,7 +48,7 @@ final class Item extends DTO
 
     public float $sale_price_psqm_base;
 
-    public SaleStatus $sale_status;
+    public ItemSaleStatus $sale_status;
 
     #[ResponseOnly]
     public ?string $sold_at;
@@ -60,8 +60,8 @@ final class Item extends DTO
     public int $total_area;
 
     #[Required]
-    public Type $type;
+    public ItemType $type;
 
     #[Required]
-    public TypeGroup $type_group;
+    public ItemTypeGroup $type_group;
 }

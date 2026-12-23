@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\Enums\Exclude;
+use \CasafariSDK\Enums\ApiPropertiesSearchRequestV2\CharacteristicsExclude;
 use \TypedArray\TypedCollection;
 
 final class ApiPropertiesSearchRequestV2CharacteristicsExclude extends TypedCollection
 {
-    protected Exclude $type;
+    protected CharacteristicsExclude $type;
 }

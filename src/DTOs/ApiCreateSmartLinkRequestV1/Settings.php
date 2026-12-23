@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CasafariSDK\DTOs\ApiCreateSmartLinkRequestV1;
 
 use \CasafariSDK\Collections\ApiCreateSmartLinkRequestV1SettingsComponentsToInclude;
-use \CasafariSDK\Enums\Language2;
+use \CasafariSDK\Enums\ApiCreateSmartLinkRequestV1\SettingsLanguage;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -20,5 +20,5 @@ final class Settings extends DTO
     public bool $is_indexing_by_search_engine;
 
     #[Required]
-    public Language2 $language;
+    public SettingsLanguage $language;
 }

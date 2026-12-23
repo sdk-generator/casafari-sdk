@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Name inline enums after their parent and field in the Runtime 4 preview. Check [enum imports](docs/RUNTIME_4.md#enum-example) when upgrading.
 - Update [DTO imports](docs/RUNTIME_4.md#dto-imports) for the Runtime 4 preview. Named types follow the schema and inline types follow the route.
 - Use `View` for `ApiAlertsFeedV1Filter::$view`. The wire values are unchanged.
 - Migrate the 46 contract operations to Runtime 4 and SDK Client. Use a shared connector or select one per call. See [the migration guide](docs/RUNTIME_4.md).

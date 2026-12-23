@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\Enums\NiceToHave;
+use \CasafariSDK\Enums\ApiSearchComparablesRequestV2\CharacteristicsNiceToHave;
 use \TypedArray\TypedCollection;
 
 final class ApiSearchComparablesRequestV2CharacteristicsNiceToHave extends TypedCollection
 {
-    protected NiceToHave $type;
+    protected CharacteristicsNiceToHave $type;
 }

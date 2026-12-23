@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Query;
 
-use \CasafariSDK\Enums\{Order, OrderBy2};
+use \CasafariSDK\Enums\Api\V2\Properties\Search\Post\{QueryOrder, QueryOrderBy};
 use \SDKRuntime\Attributes\{Format, Range};
 use \SDKRuntime\Request\QueryParams;
 
@@ -14,9 +14,9 @@ final class ApiPostV2PropertiesSearchQuery extends QueryParams
     #[Range(max: 100.0)]
     public int $limit;
 
-    public Order $order;
+    public QueryOrder $order;
 
-    public OrderBy2 $order_by;
+    public QueryOrderBy $order_by;
 
     #[Format('uuid')]
     public string $pagination_state_id;

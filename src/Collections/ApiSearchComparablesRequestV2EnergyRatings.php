@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\Enums\EnergyRatings;
+use \CasafariSDK\Enums\ApiSearchComparablesRequestV2EnergyRatings as ApiSearchComparablesRequestV2EnergyRatings2;
 use \TypedArray\TypedCollection;
 
 final class ApiSearchComparablesRequestV2EnergyRatings extends TypedCollection
 {
-    protected EnergyRatings $type;
+    protected ApiSearchComparablesRequestV2EnergyRatings2 $type;
 }

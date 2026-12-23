@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\Enums\Views;
+use \CasafariSDK\Enums\ApiPropertiesSearchRequestV1Views as ApiPropertiesSearchRequestV1Views2;
 use \TypedArray\TypedCollection;
 
 final class ApiPropertiesSearchRequestV1Views extends TypedCollection
 {
-    protected Views $type;
+    protected ApiPropertiesSearchRequestV1Views2 $type;
 }

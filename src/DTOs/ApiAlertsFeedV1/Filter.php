@@ -9,7 +9,7 @@ use \CasafariSDK\Collections\{
     ApiAlertsFeedV1FilterFloors, ApiAlertsFeedV1FilterStatuses, ApiAlertsFeedV1FilterTypes, ApiAlertsFeedV1FilterViews,
     Integers, Strings
 };
-use \CasafariSDK\Enums\{Direction, Floor, Operation, Orientation, View};
+use \CasafariSDK\Enums\ApiAlertsFeedV1\{FilterDirection, FilterFloor, FilterOperation, FilterOrientation, FilterView};
 use \SDKRuntime\Attributes\{Format, Items, Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -67,13 +67,13 @@ final class Filter extends DTO
     #[Items(max: 4)]
     public ApiAlertsFeedV1FilterCustomLocations $custom_locations;
 
-    public Direction $direction;
+    public FilterDirection $direction;
 
     public ApiAlertsFeedV1FilterDirections $directions;
 
     public bool $exclusive;
 
-    public Floor $floor;
+    public FilterFloor $floor;
 
     public ApiAlertsFeedV1FilterFloors $floors;
 
@@ -94,9 +94,9 @@ final class Filter extends DTO
     public bool $new_development;
 
     #[Required]
-    public Operation $operation;
+    public FilterOperation $operation;
 
-    public Orientation $orientation;
+    public FilterOrientation $orientation;
 
     #[Range(min: 1.0, max: 10000000.0)]
     public int $plot_area_from;
@@ -133,7 +133,7 @@ final class Filter extends DTO
 
     public ApiAlertsFeedV1FilterTypes $types;
 
-    public View $view;
+    public FilterView $view;
 
     public ApiAlertsFeedV1FilterViews $views;
 

@@ -10,8 +10,11 @@ use \CasafariSDK\Collections\{
 };
 use \CasafariSDK\DTOs\ApiSearchComparablesRequestV2\{Characteristics, Coordinates, LocationBoundary, TargetPoint};
 use \CasafariSDK\Enums\{
-    BusinessType, ComparablesType, Condition, Direction, EnergyCertificate, Floor, Operation, Orientation, PropertyType,
-    View
+    ApiSearchComparablesRequestV2BusinessType, ApiSearchComparablesRequestV2ComparablesType,
+    ApiSearchComparablesRequestV2Condition, ApiSearchComparablesRequestV2Direction,
+    ApiSearchComparablesRequestV2EnergyCertificate, ApiSearchComparablesRequestV2Floor,
+    ApiSearchComparablesRequestV2Operation, ApiSearchComparablesRequestV2Orientation,
+    ApiSearchComparablesRequestV2PropertyType, ApiSearchComparablesRequestV2View
 };
 use \SDKRuntime\Attributes\{Format, NullableField, Range, Required};
 use \SDKRuntime\Models\DTO;
@@ -24,19 +27,19 @@ final class ApiSearchComparablesRequestV2 extends DTO
     #[Range(min: 0.0, max: 15000.0)]
     public int $bedrooms;
 
-    public BusinessType $business_type;
+    public ApiSearchComparablesRequestV2BusinessType $business_type;
 
     public Characteristics $characteristics;
 
     #[Required, Range(min: 1.0, max: 50.0)]
     public int $comparables_count;
 
-    public ComparablesType $comparables_type;
+    public ApiSearchComparablesRequestV2ComparablesType $comparables_type;
 
     #[Required]
     public ApiSearchComparablesRequestV2ComparablesTypes $comparables_types;
 
-    public Condition $condition;
+    public ApiSearchComparablesRequestV2Condition $condition;
 
     #[Range(min: 1.0, max: 3000.0)]
     public int $construction_year;
@@ -49,14 +52,14 @@ final class ApiSearchComparablesRequestV2 extends DTO
     #[Range(min: 1.0, max: 10000.0)]
     public int $days_on_market_to;
 
-    public Direction $direction;
+    public ApiSearchComparablesRequestV2Direction $direction;
 
     public ApiSearchComparablesRequestV2Directions $directions;
 
     #[Range(min: 0.05, max: 50.0)]
     public float $distance;
 
-    public EnergyCertificate $energy_certificate;
+    public ApiSearchComparablesRequestV2EnergyCertificate $energy_certificate;
 
     public ApiSearchComparablesRequestV2EnergyCertificates $energy_certificates;
 
@@ -64,7 +67,7 @@ final class ApiSearchComparablesRequestV2 extends DTO
 
     public bool $exclude_outliers;
 
-    public Floor $floor;
+    public ApiSearchComparablesRequestV2Floor $floor;
 
     public Integers $floor_number;
 
@@ -80,14 +83,14 @@ final class ApiSearchComparablesRequestV2 extends DTO
     public int $min_price;
 
     #[Required]
-    public Operation $operation;
+    public ApiSearchComparablesRequestV2Operation $operation;
 
-    public Orientation $orientation;
+    public ApiSearchComparablesRequestV2Orientation $orientation;
 
     #[Range(min: 20.0, max: 10000000.0)]
     public int $plot_area;
 
-    public PropertyType $property_type;
+    public ApiSearchComparablesRequestV2PropertyType $property_type;
 
     #[Range(min: 0.0, max: 15000.0)]
     public int $rooms;
@@ -100,7 +103,7 @@ final class ApiSearchComparablesRequestV2 extends DTO
     #[Range(min: 5.0, max: 10000000.0)]
     public int $total_area;
 
-    public View $view;
+    public ApiSearchComparablesRequestV2View $view;
 
     public ApiSearchComparablesRequestV2Views $views;
 

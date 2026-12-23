@@ -12,12 +12,12 @@ This branch is a preview. The [generated API classes](../src/Api) expose the 46 
 
 ## Enum example
 
-For [`Filter`](../src/DTOs/ApiAlertsFeedV1/Filter.php), check that `view` is set before comparing it with [`View`](../src/Enums/View.php). The following Runtime 4 example uses the wire value `city`.
+For [`Filter`](../src/DTOs/ApiAlertsFeedV1/Filter.php), check that `view` is set before comparing it with [`FilterView`](../src/Enums/ApiAlertsFeedV1/FilterView.php). The following Runtime 4 example uses the wire value `city`.
 
 ```php
-use \CasafariSDK\Enums\View;
+use \CasafariSDK\Enums\ApiAlertsFeedV1\FilterView;
 
-$matches = isset($record->view) && $record->view === View::City;
+$matches = isset($record->view) && $record->view === FilterView::City;
 ```
 
 ## Connect once or choose a connector per call

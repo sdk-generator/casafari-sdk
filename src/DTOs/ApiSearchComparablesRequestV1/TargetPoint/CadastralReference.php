@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs\ApiSearchComparablesRequestV1\TargetPoint;
 
-use \CasafariSDK\Enums\CountryCode2;
+use \CasafariSDK\Enums\ApiSearchComparablesRequestV1\TargetPoint\CadastralReferenceCountryCode;
 use \SDKRuntime\Attributes\{RequestOnly, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -13,7 +13,7 @@ final class CadastralReference extends DTO
     public string $cadastral_reference;
 
     #[RequestOnly, Required]
-    public CountryCode2 $country_code;
+    public CadastralReferenceCountryCode $country_code;
 
     #[RequestOnly]
     public string $municipality;

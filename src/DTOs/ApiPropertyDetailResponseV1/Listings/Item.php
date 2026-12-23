@@ -5,7 +5,7 @@ namespace CasafariSDK\DTOs\ApiPropertyDetailResponseV1\Listings;
 
 use \CasafariSDK\Collections\{ApiPropertyDetailResponseV1ListingsItemCompanies, Strings};
 use \CasafariSDK\DTOs\ApiPropertyDetailResponseV1\Listings\Item\ContactsInfo;
-use \CasafariSDK\Enums\{RentStatus, SaleStatus};
+use \CasafariSDK\Enums\ApiPropertyDetailResponseV1\Listings\{ItemRentStatus, ItemSaleStatus};
 use \SDKRuntime\Attributes\{Format, NullableField, Required, ResponseOnly};
 use \SDKRuntime\Models\DTO;
 
@@ -105,7 +105,7 @@ final class Item extends DTO
     public int $rent_price_base;
 
     #[Required]
-    public RentStatus $rent_status;
+    public ItemRentStatus $rent_status;
 
     #[Required]
     public int $rooms;
@@ -120,7 +120,7 @@ final class Item extends DTO
     public int $sale_price_base;
 
     #[Required]
-    public SaleStatus $sale_status;
+    public ItemSaleStatus $sale_status;
 
     #[Required]
     public string $source_name;

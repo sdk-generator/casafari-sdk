@@ -5,7 +5,7 @@ namespace CasafariSDK\DTOs\ApiSearchNewDevelopmentComparablesResponseV2\Transact
 
 use \CasafariSDK\Collections\ApiSearchNewDevelopmentComparablesResponseV2TransactionalDataItemLocationsStructure;
 use \CasafariSDK\DTOs\ApiSearchNewDevelopmentComparablesResponseV2\TransactionalData\Item\{Coordinates, Location};
-use \CasafariSDK\Enums\{CountryCode3, Type};
+use \CasafariSDK\Enums\ApiSearchNewDevelopmentComparablesResponseV2\TransactionalData\{ItemCountryCode, ItemType};
 use \SDKRuntime\Attributes\{Format, NullableField, Pattern, Required, ResponseOnly};
 use \SDKRuntime\Models\DTO;
 
@@ -30,7 +30,7 @@ final class Item extends DTO
     public Coordinates $coordinates;
 
     #[Required]
-    public CountryCode3 $country_code;
+    public ItemCountryCode $country_code;
 
     #[Required, NullableField]
     public ?string $currency;
@@ -81,7 +81,7 @@ final class Item extends DTO
     public ?float $total_area;
 
     #[Required]
-    public Type $type;
+    public ItemType $type;
 
     #[Required, NullableField]
     public ?string $type_group;

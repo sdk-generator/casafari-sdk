@@ -7,7 +7,9 @@ use \CasafariSDK\Collections\{
     ApiPropertyDetailResponseV1FeaturesCharacteristics, ApiPropertyDetailResponseV1FeaturesDirections,
     ApiPropertyDetailResponseV1FeaturesViews
 };
-use \CasafariSDK\Enums\{Direction, Floor, Orientation, View};
+use \CasafariSDK\Enums\ApiPropertyDetailResponseV1\{
+    FeaturesDirection, FeaturesFloor, FeaturesOrientation, FeaturesView
+};
 use \SDKRuntime\Attributes\{NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -17,19 +19,19 @@ final class Features extends DTO
     public ?ApiPropertyDetailResponseV1FeaturesCharacteristics $characteristics;
 
     #[Required, NullableField]
-    public ?Direction $direction;
+    public ?FeaturesDirection $direction;
 
     #[Required, NullableField]
     public ?ApiPropertyDetailResponseV1FeaturesDirections $directions;
 
     #[Required, NullableField]
-    public ?Floor $floor;
+    public ?FeaturesFloor $floor;
 
     #[Required, NullableField]
-    public ?Orientation $orientation;
+    public ?FeaturesOrientation $orientation;
 
     #[Required, NullableField]
-    public ?View $view;
+    public ?FeaturesView $view;
 
     #[Required, NullableField]
     public ?ApiPropertyDetailResponseV1FeaturesViews $views;

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Query;
 
-use \CasafariSDK\Enums\{AlertSubtype, OrderBy};
+use \CasafariSDK\Enums\Api\V1\ListingAlerts\Feeds\ById\Get\{QueryAlertSubtype, QueryOrderBy};
 use \SDKRuntime\Attributes\Format;
 use \SDKRuntime\Request\QueryParams;
 
@@ -15,7 +15,7 @@ final class ApiGetV1ListingAlertsFeedsIdQuery extends QueryParams
     #[Format('date')]
     public string $alert_date_to;
 
-    public AlertSubtype $alert_subtype;
+    public QueryAlertSubtype $alert_subtype;
 
     #[Format('date-time')]
     public string $created_at_from;
@@ -33,5 +33,5 @@ final class ApiGetV1ListingAlertsFeedsIdQuery extends QueryParams
 
     public int $offset;
 
-    public OrderBy $order_by;
+    public QueryOrderBy $order_by;
 }
