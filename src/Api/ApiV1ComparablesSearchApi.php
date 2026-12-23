@@ -5,10 +5,8 @@ namespace CasafariSDK\Api;
 
 use \UnexpectedValueException;
 use \CasafariSDK\CasafariSDK;
-use \CasafariSDK\DTO\{
-    ApiPostV1ComparablesSearchResponse400, ApiPostV1ComparablesSearchResponse401, ApiPostV1ComparablesSearchResponse403,
-    ApiSearchComparablesRequestV1, ApiSearchComparablesResponseV1
-};
+use \CasafariSDK\DTOs\{ApiSearchComparablesRequestV1, ApiSearchComparablesResponseV1};
+use \CasafariSDK\DTOs\Api\V1\Comparables\Search\Post\{Response400, Response401, Response403};
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
@@ -32,7 +30,7 @@ final class ApiV1ComparablesSearchApi extends CasafariSDK
                     'OAuth2ClientCredentials' => [],
                 ],
             ],
-            responses: [200 => ApiSearchComparablesResponseV1::class, 400 => ApiPostV1ComparablesSearchResponse400::class, 401 => ApiPostV1ComparablesSearchResponse401::class, 403 => ApiPostV1ComparablesSearchResponse403::class],
+            responses: [200 => ApiSearchComparablesResponseV1::class, 400 => Response400::class, 401 => Response401::class, 403 => Response403::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

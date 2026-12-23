@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\DTO\ApiPropertiesSearchResponseV2ListingsItemCompaniesItem;
+use \CasafariSDK\DTOs\ApiPropertiesSearchResponseV2\Listings\Item\Companies\Item;
 use \TypedArray\TypedCollection;
 
 final class ApiPropertiesSearchResponseV2ListingsItemCompanies extends TypedCollection
 {
-    protected ApiPropertiesSearchResponseV2ListingsItemCompaniesItem $type;
+    protected Item $type;
 }

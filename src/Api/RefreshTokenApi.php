@@ -5,7 +5,7 @@ namespace CasafariSDK\Api;
 
 use \UnexpectedValueException;
 use \CasafariSDK\CasafariSDK;
-use \CasafariSDK\DTO\UserManagementJWTRefreshTokenResponseSchema;
+use \CasafariSDK\DTOs\UserManagementJWTRefreshTokenResponseSchema;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 

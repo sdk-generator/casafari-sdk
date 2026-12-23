@@ -1,10 +1,18 @@
 # Migrating Casafari to Runtime 4
 
+## DTO imports
+
+In the Runtime 4 preview, named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`ApiTypesV1`](../src/DTOs/ApiTypesV1.php) in this SDK.
+
+```php
+use \CasafariSDK\DTOs\ApiTypesV1;
+```
+
 This branch is a preview. The [generated API classes](../src/Api) expose the 46 contract operations as static methods. Use the [behavior tests](../Tests/BehaviorTest.php) to try the client with simulated responses.
 
 ## Enum example
 
-For [`ApiAlertsFeedV1Filter`](../src/DTO/ApiAlertsFeedV1Filter.php), check that `view` is set before comparing it with [`View`](../src/Enums/View.php). The following Runtime 4 example uses the wire value `city`.
+For [`Filter`](../src/DTOs/ApiAlertsFeedV1/Filter.php), check that `view` is set before comparing it with [`View`](../src/Enums/View.php). The following Runtime 4 example uses the wire value `city`.
 
 ```php
 use \CasafariSDK\Enums\View;

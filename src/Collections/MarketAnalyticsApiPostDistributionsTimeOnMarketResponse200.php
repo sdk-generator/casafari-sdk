@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\DTO\MarketAnalyticsApiTimeOnMarketDistributionUnitResponseSchema;
+use \CasafariSDK\DTOs\MarketAnalyticsApiTimeOnMarketDistributionUnitResponseSchema;
 use \TypedArray\TypedCollection;
 
 final class MarketAnalyticsApiPostDistributionsTimeOnMarketResponse200 extends TypedCollection

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\DTO\ApiPropertiesSearchRequestV1CustomLocationBoundaryPolygonsItemItem;
+use \CasafariSDK\DTOs\ApiPropertiesSearchRequestV1\CustomLocationBoundary\Polygons\Item\Item;
 use \TypedArray\TypedCollection;
 
 final class ApiPropertiesSearchRequestV1CustomLocationBoundaryPolygonsItem extends TypedCollection
 {
-    protected ApiPropertiesSearchRequestV1CustomLocationBoundaryPolygonsItemItem $type;
+    protected Item $type;
 }

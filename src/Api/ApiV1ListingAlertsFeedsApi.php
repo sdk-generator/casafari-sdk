@@ -6,14 +6,16 @@ namespace CasafariSDK\Api;
 use \UnexpectedValueException;
 use \CasafariSDK\CasafariSDK;
 use \CasafariSDK\Collections\{ApiGetV1ListingAlertsFeedsIdResponse200, ApiGetV1ListingAlertsFeedsResponse200};
-use \CasafariSDK\DTO\{
-    ApiAlertsFeedV1, ApiDeleteV1ListingAlertsFeedsIdResponse200, ApiDeleteV1ListingAlertsFeedsIdResponse401,
-    ApiDeleteV1ListingAlertsFeedsIdResponse403, ApiDeleteV1ListingAlertsFeedsIdResponse404,
-    ApiGetV1ListingAlertsFeedsIdResponse400, ApiGetV1ListingAlertsFeedsIdResponse401,
-    ApiGetV1ListingAlertsFeedsIdResponse403, ApiGetV1ListingAlertsFeedsIdResponse404,
-    ApiGetV1ListingAlertsFeedsResponse401, ApiGetV1ListingAlertsFeedsResponse403,
-    ApiPostV1ListingAlertsFeedsResponse400, ApiPostV1ListingAlertsFeedsResponse401,
-    ApiPostV1ListingAlertsFeedsResponse403
+use \CasafariSDK\DTOs\ApiAlertsFeedV1;
+use \CasafariSDK\DTOs\Api\V1\ListingAlerts\Feeds\ById\Delete\{
+    Response200, Response401 as Response4013, Response403 as Response4033, Response404
+};
+use \CasafariSDK\DTOs\Api\V1\ListingAlerts\Feeds\ById\Get\{
+    Response400 as Response4002, Response401 as Response4014, Response403 as Response4034, Response404 as Response4042
+};
+use \CasafariSDK\DTOs\Api\V1\ListingAlerts\Feeds\Get\{Response401, Response403};
+use \CasafariSDK\DTOs\Api\V1\ListingAlerts\Feeds\Post\{
+    Response400, Response401 as Response4012, Response403 as Response4032
 };
 use \CasafariSDK\Query\{ApiGetV1ListingAlertsFeedsIdQuery, ApiGetV1ListingAlertsFeedsQuery};
 use \SDKClient\Methods;
@@ -39,7 +41,7 @@ final class ApiV1ListingAlertsFeedsApi extends CasafariSDK
                     'OAuth2ClientCredentials' => [],
                 ],
             ],
-            responses: [200 => ApiGetV1ListingAlertsFeedsResponse200::class, 401 => ApiGetV1ListingAlertsFeedsResponse401::class, 403 => ApiGetV1ListingAlertsFeedsResponse403::class],
+            responses: [200 => ApiGetV1ListingAlertsFeedsResponse200::class, 401 => Response401::class, 403 => Response403::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -63,7 +65,7 @@ final class ApiV1ListingAlertsFeedsApi extends CasafariSDK
                     'OAuth2ClientCredentials' => [],
                 ],
             ],
-            responses: [201 => ApiAlertsFeedV1::class, 400 => ApiPostV1ListingAlertsFeedsResponse400::class, 401 => ApiPostV1ListingAlertsFeedsResponse401::class, 403 => ApiPostV1ListingAlertsFeedsResponse403::class],
+            responses: [201 => ApiAlertsFeedV1::class, 400 => Response400::class, 401 => Response4012::class, 403 => Response4032::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -72,8 +74,8 @@ final class ApiV1ListingAlertsFeedsApi extends CasafariSDK
     public static function deleteById(
         string $id,
         ?Connector $connector = null,
-    ): ApiDeleteV1ListingAlertsFeedsIdResponse200 {
-        /** @var ApiDeleteV1ListingAlertsFeedsIdResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::DELETE,
             uri: '/api/v1/listing-alerts/feeds/{id}',
@@ -86,7 +88,7 @@ final class ApiV1ListingAlertsFeedsApi extends CasafariSDK
                     'OAuth2ClientCredentials' => [],
                 ],
             ],
-            responses: [200 => ApiDeleteV1ListingAlertsFeedsIdResponse200::class, 401 => ApiDeleteV1ListingAlertsFeedsIdResponse401::class, 403 => ApiDeleteV1ListingAlertsFeedsIdResponse403::class, 404 => ApiDeleteV1ListingAlertsFeedsIdResponse404::class],
+            responses: [200 => Response200::class, 401 => Response4013::class, 403 => Response4033::class, 404 => Response404::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -111,7 +113,7 @@ final class ApiV1ListingAlertsFeedsApi extends CasafariSDK
                     'OAuth2ClientCredentials' => [],
                 ],
             ],
-            responses: [200 => ApiGetV1ListingAlertsFeedsIdResponse200::class, 400 => ApiGetV1ListingAlertsFeedsIdResponse400::class, 401 => ApiGetV1ListingAlertsFeedsIdResponse401::class, 403 => ApiGetV1ListingAlertsFeedsIdResponse403::class, 404 => ApiGetV1ListingAlertsFeedsIdResponse404::class],
+            responses: [200 => ApiGetV1ListingAlertsFeedsIdResponse200::class, 400 => Response4002::class, 401 => Response4014::class, 403 => Response4034::class, 404 => Response4042::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

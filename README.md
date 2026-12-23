@@ -14,7 +14,9 @@ collections. Regenerate `src/` from the saved contract.
 
 ## Runtime 4 preview
 
-Use [`View`](docs/RUNTIME_4.md#enum-example) for `ApiAlertsFeedV1Filter::$view`.
+Import [`ApiTypesV1`](docs/RUNTIME_4.md#dto-imports) from `CasafariSDK\DTOs`.
+
+Use [`View`](docs/RUNTIME_4.md#enum-example) for `ApiAlertsFeedV1\Filter::$view`.
 
 This branch uses [static resource methods](src/Api) and a connector. See [the migration guide](docs/RUNTIME_4.md) for authentication and setup. With a configured connector, fetch the available reference types in one call.
 

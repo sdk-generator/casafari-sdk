@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\DTO\ApiPostV1PropertiesSearchResponse200Item;
+use \CasafariSDK\DTOs\Api\V1\Properties\Search\Post\Response200\Item;
 use \TypedArray\TypedCollection;
 
 final class ApiPostV1PropertiesSearchResponse200 extends TypedCollection
 {
-    protected ApiPostV1PropertiesSearchResponse200Item $type;
+    protected Item $type;
 }

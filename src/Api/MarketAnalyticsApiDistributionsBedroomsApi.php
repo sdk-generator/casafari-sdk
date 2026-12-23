@@ -5,7 +5,7 @@ namespace CasafariSDK\Api;
 
 use \CasafariSDK\CasafariSDK;
 use \CasafariSDK\Collections\MarketAnalyticsApiPostDistributionsBedroomsResponse200;
-use \CasafariSDK\DTO\{
+use \CasafariSDK\DTOs\{
     MarketAnalyticsApiBedroomsDistributionRequestSchema, MarketAnalyticsApiErrorResponse,
     MarketAnalyticsApiHTTPValidationError
 };

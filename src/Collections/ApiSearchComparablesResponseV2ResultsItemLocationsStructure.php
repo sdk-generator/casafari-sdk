@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\DTO\ApiSearchComparablesResponseV2ResultsItemLocationsStructureItem;
+use \CasafariSDK\DTOs\ApiSearchComparablesResponseV2\Results\Item\LocationsStructure\Item;
 use \TypedArray\TypedCollection;
 
 final class ApiSearchComparablesResponseV2ResultsItemLocationsStructure extends TypedCollection
 {
-    protected ApiSearchComparablesResponseV2ResultsItemLocationsStructureItem $type;
+    protected Item $type;
 }

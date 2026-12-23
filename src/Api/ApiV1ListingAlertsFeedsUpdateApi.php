@@ -5,10 +5,8 @@ namespace CasafariSDK\Api;
 
 use \UnexpectedValueException;
 use \CasafariSDK\CasafariSDK;
-use \CasafariSDK\DTO\{
-    ApiAlertsFeedV1, ApiPutV1ListingAlertsFeedsIdUpdateResponse401, ApiPutV1ListingAlertsFeedsIdUpdateResponse403,
-    ApiPutV1ListingAlertsFeedsIdUpdateResponse404
-};
+use \CasafariSDK\DTOs\ApiAlertsFeedV1;
+use \CasafariSDK\DTOs\Api\V1\ListingAlerts\Feeds\ById\Update\Put\{Response401, Response403, Response404};
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -35,7 +33,7 @@ final class ApiV1ListingAlertsFeedsUpdateApi extends CasafariSDK
                     'OAuth2ClientCredentials' => [],
                 ],
             ],
-            responses: [200 => ApiAlertsFeedV1::class, 401 => ApiPutV1ListingAlertsFeedsIdUpdateResponse401::class, 403 => ApiPutV1ListingAlertsFeedsIdUpdateResponse403::class, 404 => ApiPutV1ListingAlertsFeedsIdUpdateResponse404::class],
+            responses: [200 => ApiAlertsFeedV1::class, 401 => Response401::class, 403 => Response403::class, 404 => Response404::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

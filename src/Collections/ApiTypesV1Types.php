@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\DTO\ApiTypesV1TypesItem;
+use \CasafariSDK\DTOs\ApiTypesV1\Types\Item;
 use \TypedArray\TypedCollection;
 
 final class ApiTypesV1Types extends TypedCollection
 {
-    protected ApiTypesV1TypesItem $type;
+    protected Item $type;
 }

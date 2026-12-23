@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\DTO\ApiSearchNewDevelopmentComparablesResponseV2TransactionalDataItemLocationsStructureItem;
+use \CasafariSDK\DTOs\ApiSearchNewDevelopmentComparablesResponseV2\TransactionalData\Item\LocationsStructure\Item;
 use \TypedArray\TypedCollection;
 
 final class ApiSearchNewDevelopmentComparablesResponseV2TransactionalDataItemLocationsStructure extends TypedCollection
 {
-    protected ApiSearchNewDevelopmentComparablesResponseV2TransactionalDataItemLocationsStructureItem $type;
+    protected Item $type;
 }

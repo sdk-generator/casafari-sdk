@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CasafariSDK\Api;
 
 use \CasafariSDK\CasafariSDK;
-use \CasafariSDK\DTO\{AlertsApiCrmFeedIdsRequestSchema, AlertsApiCrmFeedsNotFoundSchema, AlertsApiHTTPValidationError};
+use \CasafariSDK\DTOs\{AlertsApiCrmFeedIdsRequestSchema, AlertsApiCrmFeedsNotFoundSchema, AlertsApiHTTPValidationError};
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 

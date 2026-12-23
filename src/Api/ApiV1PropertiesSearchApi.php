@@ -6,11 +6,11 @@ namespace CasafariSDK\Api;
 use \UnexpectedValueException;
 use \CasafariSDK\CasafariSDK;
 use \CasafariSDK\Collections\{ApiGetV1PropertiesSearchPropertyIdResponse200, ApiPostV1PropertiesSearchResponse200};
-use \CasafariSDK\DTO\{
-    ApiGetV1PropertiesSearchPropertyIdResponse401, ApiGetV1PropertiesSearchPropertyIdResponse403,
-    ApiGetV1PropertiesSearchPropertyIdResponse404, ApiPostV1PropertiesSearchResponse400,
-    ApiPostV1PropertiesSearchResponse401, ApiPostV1PropertiesSearchResponse403, ApiPropertiesSearchRequestV1
+use \CasafariSDK\DTOs\ApiPropertiesSearchRequestV1;
+use \CasafariSDK\DTOs\Api\V1\Properties\Search\ByPropertyId\Get\{
+    Response401 as Response4012, Response403 as Response4032, Response404
 };
+use \CasafariSDK\DTOs\Api\V1\Properties\Search\Post\{Response400, Response401, Response403};
 use \CasafariSDK\Query\{ApiGetV1PropertiesSearchPropertyIdQuery, ApiPostV1PropertiesSearchQuery};
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -38,7 +38,7 @@ final class ApiV1PropertiesSearchApi extends CasafariSDK
                     'OAuth2ClientCredentials' => [],
                 ],
             ],
-            responses: [200 => ApiPostV1PropertiesSearchResponse200::class, 400 => ApiPostV1PropertiesSearchResponse400::class, 401 => ApiPostV1PropertiesSearchResponse401::class, 403 => ApiPostV1PropertiesSearchResponse403::class],
+            responses: [200 => ApiPostV1PropertiesSearchResponse200::class, 400 => Response400::class, 401 => Response401::class, 403 => Response403::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -63,7 +63,7 @@ final class ApiV1PropertiesSearchApi extends CasafariSDK
                     'OAuth2ClientCredentials' => [],
                 ],
             ],
-            responses: [200 => ApiGetV1PropertiesSearchPropertyIdResponse200::class, 401 => ApiGetV1PropertiesSearchPropertyIdResponse401::class, 403 => ApiGetV1PropertiesSearchPropertyIdResponse403::class, 404 => ApiGetV1PropertiesSearchPropertyIdResponse404::class],
+            responses: [200 => ApiGetV1PropertiesSearchPropertyIdResponse200::class, 401 => Response4012::class, 403 => Response4032::class, 404 => Response404::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

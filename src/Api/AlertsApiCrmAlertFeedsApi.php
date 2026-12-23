@@ -5,7 +5,7 @@ namespace CasafariSDK\Api;
 
 use \UnexpectedValueException;
 use \CasafariSDK\CasafariSDK;
-use \CasafariSDK\DTO\{AlertsApiCrmFeedListResponseSchema, AlertsApiHTTPValidationError};
+use \CasafariSDK\DTOs\{AlertsApiCrmFeedListResponseSchema, AlertsApiHTTPValidationError};
 use \CasafariSDK\Query\CursorLimitQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

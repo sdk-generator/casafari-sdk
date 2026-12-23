@@ -5,7 +5,7 @@ namespace CasafariSDK\Api;
 
 use \CasafariSDK\CasafariSDK;
 use \CasafariSDK\Collections\MarketAnalyticsApiPostTimeSeriesResponse200;
-use \CasafariSDK\DTO\{
+use \CasafariSDK\DTOs\{
     MarketAnalyticsApiErrorResponse, MarketAnalyticsApiHTTPValidationError, MarketAnalyticsApiTimeSeriesRequestSchema
 };
 use \SDKClient\Methods;

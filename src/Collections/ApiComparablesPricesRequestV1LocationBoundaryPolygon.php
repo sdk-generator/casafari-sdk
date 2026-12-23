@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\DTO\ApiComparablesPricesRequestV1LocationBoundaryPolygonItem;
+use \CasafariSDK\DTOs\ApiComparablesPricesRequestV1\LocationBoundary\Polygon\Item;
 use \TypedArray\TypedCollection;
 
 final class ApiComparablesPricesRequestV1LocationBoundaryPolygon extends TypedCollection
 {
-    protected ApiComparablesPricesRequestV1LocationBoundaryPolygonItem $type;
+    protected Item $type;
 }

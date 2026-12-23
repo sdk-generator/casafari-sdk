@@ -5,7 +5,7 @@ namespace CasafariSDK\Api;
 
 use \UnexpectedValueException;
 use \CasafariSDK\CasafariSDK;
-use \CasafariSDK\DTO\{
+use \CasafariSDK\DTOs\{
     AlertsApiCreateAlertFeedRequestSchema, AlertsApiErrorDetailSchema, AlertsApiFeedDetailResponseSchema,
     AlertsApiFeedListResponseSchema, AlertsApiHTTPValidationError, AlertsApiSuccessResponseSchema
 };

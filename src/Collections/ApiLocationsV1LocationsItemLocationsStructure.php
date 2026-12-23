@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\DTO\ApiLocationsV1LocationsItemLocationsStructureItem;
+use \CasafariSDK\DTOs\ApiLocationsV1\Locations\Item\LocationsStructure\Item;
 use \TypedArray\TypedCollection;
 
 final class ApiLocationsV1LocationsItemLocationsStructure extends TypedCollection
 {
-    protected ApiLocationsV1LocationsItemLocationsStructureItem $type;
+    protected Item $type;
 }

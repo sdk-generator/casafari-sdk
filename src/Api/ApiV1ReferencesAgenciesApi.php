@@ -6,7 +6,7 @@ namespace CasafariSDK\Api;
 use \UnexpectedValueException;
 use \CasafariSDK\CasafariSDK;
 use \CasafariSDK\Collections\ApiGetV1ReferencesAgenciesResponse200;
-use \CasafariSDK\DTO\{ApiGetV1ReferencesAgenciesResponse401, ApiGetV1ReferencesAgenciesResponse403};
+use \CasafariSDK\DTOs\Api\V1\References\Agencies\Get\{Response401, Response403};
 use \CasafariSDK\Query\ApiGetV1ReferencesAgenciesQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -30,7 +30,7 @@ final class ApiV1ReferencesAgenciesApi extends CasafariSDK
                     'OAuth2ClientCredentials' => [],
                 ],
             ],
-            responses: [200 => ApiGetV1ReferencesAgenciesResponse200::class, 401 => ApiGetV1ReferencesAgenciesResponse401::class, 403 => ApiGetV1ReferencesAgenciesResponse403::class],
+            responses: [200 => ApiGetV1ReferencesAgenciesResponse200::class, 401 => Response401::class, 403 => Response403::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

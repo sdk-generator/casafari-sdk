@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\DTO\ApiAgenciesV1;
+use \CasafariSDK\DTOs\ApiAgenciesV1;
 use \TypedArray\TypedCollection;
 
 final class ApiGetV1ReferencesAgenciesResponse200 extends TypedCollection

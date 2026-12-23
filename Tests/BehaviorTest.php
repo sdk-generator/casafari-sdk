@@ -5,7 +5,7 @@ namespace CasafariSDK\Tests;
 
 use \CasafariSDK\Api\{ApiV1ReferencesLocationsByCoordinatesApi, ApiV1ReferencesTypesApi, LoginApi};
 use \CasafariSDK\CasafariSDK;
-use \CasafariSDK\DTO\{ApiReferenceLocationV1, ApiTypesV1, UserManagementLoginRequestSchema};
+use \CasafariSDK\DTOs\{ApiReferenceLocationV1, ApiTypesV1, UserManagementLoginRequestSchema};
 use \CasafariSDK\Middlewares\{EchoMiddleware, LogMiddleware};
 use \CasafariSDK\Query\ApiGetV1ReferencesLocationsByCoordinatesQuery;
 use \GuzzleHttp\Psr7\Response;

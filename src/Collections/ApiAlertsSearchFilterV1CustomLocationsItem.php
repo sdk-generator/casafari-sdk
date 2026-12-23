@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\DTO\ApiAlertsSearchFilterV1CustomLocationsItemItem;
+use \CasafariSDK\DTOs\ApiAlertsSearchFilterV1\CustomLocations\Item\Item;
 use \TypedArray\TypedCollection;
 
 final class ApiAlertsSearchFilterV1CustomLocationsItem extends TypedCollection
 {
-    protected ApiAlertsSearchFilterV1CustomLocationsItemItem $type;
+    protected Item $type;
 }

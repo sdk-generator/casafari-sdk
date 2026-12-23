@@ -5,10 +5,8 @@ namespace CasafariSDK\Api;
 
 use \UnexpectedValueException;
 use \CasafariSDK\CasafariSDK;
-use \CasafariSDK\DTO\{
-    ApiPostV1ReferencesZipcodeBoundaryResponse401, ApiPostV1ReferencesZipcodeBoundaryResponse403,
-    ApiZipCodeBoundaryFilterV1, ApiZipCodeBoundaryV1
-};
+use \CasafariSDK\DTOs\{ApiZipCodeBoundaryFilterV1, ApiZipCodeBoundaryV1};
+use \CasafariSDK\DTOs\Api\V1\References\ZipcodeBoundary\Post\{Response401, Response403};
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
@@ -32,7 +30,7 @@ final class ApiV1ReferencesZipcodeBoundaryApi extends CasafariSDK
                     'OAuth2ClientCredentials' => [],
                 ],
             ],
-            responses: [200 => ApiZipCodeBoundaryV1::class, 401 => ApiPostV1ReferencesZipcodeBoundaryResponse401::class, 403 => ApiPostV1ReferencesZipcodeBoundaryResponse403::class],
+            responses: [200 => ApiZipCodeBoundaryV1::class, 401 => Response401::class, 403 => Response403::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

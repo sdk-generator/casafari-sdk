@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\DTO\ApiPropertiesSearchResponseV2SaleStatusHistoryItem;
+use \CasafariSDK\DTOs\ApiPropertiesSearchResponseV2\SaleStatusHistory\Item;
 use \TypedArray\TypedCollection;
 
 final class ApiPropertiesSearchResponseV2SaleStatusHistory extends TypedCollection
 {
-    protected ApiPropertiesSearchResponseV2SaleStatusHistoryItem $type;
+    protected Item $type;
 }

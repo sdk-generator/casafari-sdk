@@ -5,10 +5,8 @@ namespace CasafariSDK\Api;
 
 use \UnexpectedValueException;
 use \CasafariSDK\CasafariSDK;
-use \CasafariSDK\DTO\{
-    ApiAIBuilderRequestV2, ApiAIBuilderResponseV2, ApiPostV2ComparablesAiBuilderResponse401,
-    ApiPostV2ComparablesAiBuilderResponse403, ApiPostV2ComparablesAiBuilderResponse404
-};
+use \CasafariSDK\DTOs\{ApiAIBuilderRequestV2, ApiAIBuilderResponseV2};
+use \CasafariSDK\DTOs\Api\V2\Comparables\AiBuilder\Post\{Response401, Response403, Response404};
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
@@ -32,7 +30,7 @@ final class ApiV2ComparablesAiBuilderApi extends CasafariSDK
                     'OAuth2ClientCredentials' => [],
                 ],
             ],
-            responses: [200 => ApiAIBuilderResponseV2::class, 401 => ApiPostV2ComparablesAiBuilderResponse401::class, 403 => ApiPostV2ComparablesAiBuilderResponse403::class, 404 => ApiPostV2ComparablesAiBuilderResponse404::class],
+            responses: [200 => ApiAIBuilderResponseV2::class, 401 => Response401::class, 403 => Response403::class, 404 => Response404::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

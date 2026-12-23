@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\DTO\MarketAnalyticsApiPropertiesDistributionUnit;
+use \CasafariSDK\DTOs\MarketAnalyticsApiPropertiesDistributionUnit;
 use \TypedArray\TypedCollection;
 
 final class MarketAnalyticsApiPropertiesDistributionResponseSchemaProperties extends TypedCollection

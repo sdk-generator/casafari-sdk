@@ -5,10 +5,8 @@ namespace CasafariSDK\Api;
 
 use \UnexpectedValueException;
 use \CasafariSDK\CasafariSDK;
-use \CasafariSDK\DTO\{
-    ApiLocationsTypeAheadFilterV1, ApiPostV1ReferencesLocationsTypeaheadResponse401,
-    ApiPostV1ReferencesLocationsTypeaheadResponse403, ApiTypeAheadV1
-};
+use \CasafariSDK\DTOs\{ApiLocationsTypeAheadFilterV1, ApiTypeAheadV1};
+use \CasafariSDK\DTOs\Api\V1\References\Locations\Typeahead\Post\{Response401, Response403};
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
@@ -32,7 +30,7 @@ final class ApiV1ReferencesLocationsTypeaheadApi extends CasafariSDK
                     'OAuth2ClientCredentials' => [],
                 ],
             ],
-            responses: [200 => ApiTypeAheadV1::class, 401 => ApiPostV1ReferencesLocationsTypeaheadResponse401::class, 403 => ApiPostV1ReferencesLocationsTypeaheadResponse403::class],
+            responses: [200 => ApiTypeAheadV1::class, 401 => Response401::class, 403 => Response403::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
