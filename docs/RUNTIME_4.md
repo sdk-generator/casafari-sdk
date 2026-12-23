@@ -2,6 +2,16 @@
 
 This branch is a preview. The [generated API classes](../src/Api) expose the 46 contract operations as static methods. Use the [behavior tests](../Tests/BehaviorTest.php) to try the client with simulated responses.
 
+## Enum example
+
+For [`ApiAlertsFeedV1Filter`](../src/DTO/ApiAlertsFeedV1Filter.php), check that `view` is set before comparing it with [`View`](../src/Enums/View.php). The following Runtime 4 example uses the wire value `city`.
+
+```php
+use \CasafariSDK\Enums\View;
+
+$matches = isset($record->view) && $record->view === View::City;
+```
+
 ## Connect once or choose a connector per call
 
 Set `CASAFARI_ACCESS_TOKEN` in your environment. The first call uses the SDK's default connector. The second explicitly selects a connector for that call only.

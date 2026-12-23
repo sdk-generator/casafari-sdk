@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\Enums\AlertsApiOrientationEnum;
+use \CasafariSDK\Enums\MarketAnalyticsApiExternalOrientationEnum;
 use \TypedArray\TypedCollection;
 
 final class MarketAnalyticsApiAnalysisRequestOrientations extends TypedCollection
 {
-    protected AlertsApiOrientationEnum $type;
+    protected MarketAnalyticsApiExternalOrientationEnum $type;
 }

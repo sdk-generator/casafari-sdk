@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CasafariSDK\DTO;
 
 use \CasafariSDK\Collections\{ApiPropertiesSearchResponseV1ListingsItemCompanies, Strings};
-use \CasafariSDK\Enums\{AlertsApiRentStatusEnum, AlertsApiSaleStatusEnum};
+use \CasafariSDK\Enums\{RentStatus, SaleStatus};
 use \SDKRuntime\Attributes\{Format, NullableField, Required, ResponseOnly};
 use \SDKRuntime\Models\DTO;
 
@@ -89,7 +89,7 @@ final class ApiPropertiesSearchResponseV1ListingsItem extends DTO
     public int $rent_price_base;
 
     #[Required]
-    public AlertsApiRentStatusEnum $rent_status;
+    public RentStatus $rent_status;
 
     #[Required]
     public int $rooms;
@@ -104,7 +104,7 @@ final class ApiPropertiesSearchResponseV1ListingsItem extends DTO
     public int $sale_price_base;
 
     #[Required]
-    public AlertsApiSaleStatusEnum $sale_status;
+    public SaleStatus $sale_status;
 
     #[Required]
     public string $source_name;

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\Enums\AlertsApiOperationEnum;
+use \CasafariSDK\Enums\Operations;
 use \TypedArray\TypedCollection;
 
 final class ApiSearchComparablesResponseV2ResultsItemOperations extends TypedCollection
 {
-    protected AlertsApiOperationEnum $type;
+    protected Operations $type;
 }

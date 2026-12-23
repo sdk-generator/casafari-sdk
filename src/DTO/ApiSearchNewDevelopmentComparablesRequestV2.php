@@ -8,7 +8,7 @@ use \CasafariSDK\Collections\{
     ApiSearchNewDevelopmentComparablesRequestV2EnergyRatings, ApiSearchNewDevelopmentComparablesRequestV2Floors,
     ApiSearchNewDevelopmentComparablesRequestV2Views, Integers, Strings
 };
-use \CasafariSDK\Enums\AlertsApiOrientationEnum;
+use \CasafariSDK\Enums\Orientation;
 use \SDKRuntime\Attributes\{Format, NullableField, Range, Required, Wire};
 use \SDKRuntime\Models\DTO;
 
@@ -61,7 +61,7 @@ final class ApiSearchNewDevelopmentComparablesRequestV2 extends DTO
     #[Wire('operation')]
     public const string OPERATION = 'sale';
 
-    public AlertsApiOrientationEnum $orientation;
+    public Orientation $orientation;
 
     #[Range(min: 20.0, max: 10000000.0)]
     public int $plot_area;

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\Enums\ApiCreateSmartLinkRequestV1SettingsComponentsToIncludeItem;
+use \CasafariSDK\Enums\ComponentsToInclude;
 use \TypedArray\TypedCollection;
 
 final class ApiCreateSmartLinkRequestV1SettingsComponentsToInclude extends TypedCollection
 {
-    protected ApiCreateSmartLinkRequestV1SettingsComponentsToIncludeItem $type;
+    protected ComponentsToInclude $type;
 }

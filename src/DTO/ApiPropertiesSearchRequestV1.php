@@ -10,10 +10,7 @@ use \CasafariSDK\Collections\{
     ApiPropertiesSearchRequestV1SearchOperations, ApiPropertiesSearchRequestV1Types, ApiPropertiesSearchRequestV1Views,
     Integers, Strings
 };
-use \CasafariSDK\Enums\{
-    AlertsApiDirectionEnum, AlertsApiFloorCategoryEnum, AlertsApiOrientationEnum, AlertsApiViewEnum,
-    MarketAnalyticsApiExternalEnergyRatingEnum
-};
+use \CasafariSDK\Enums\{Direction, EnergyCertificate, Floor, Orientation, View};
 use \SDKRuntime\Attributes\{Format, Items, Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -61,11 +58,11 @@ final class ApiPropertiesSearchRequestV1 extends DTO
     #[Range(min: 1.0, max: 10000.0)]
     public int $days_on_market_to;
 
-    public AlertsApiDirectionEnum $direction;
+    public Direction $direction;
 
     public ApiPropertiesSearchRequestV1Directions $directions;
 
-    public MarketAnalyticsApiExternalEnergyRatingEnum $energy_certificate;
+    public EnergyCertificate $energy_certificate;
 
     public ApiPropertiesSearchRequestV1EnergyCertificates $energy_certificates;
 
@@ -73,7 +70,7 @@ final class ApiPropertiesSearchRequestV1 extends DTO
 
     public bool $exclusive;
 
-    public AlertsApiFloorCategoryEnum $floor;
+    public Floor $floor;
 
     public Integers $floor_numbers;
 
@@ -102,7 +99,7 @@ final class ApiPropertiesSearchRequestV1 extends DTO
     #[Range(min: 1.0, max: 15000.0)]
     public int $number_of_parkings_to;
 
-    public AlertsApiOrientationEnum $orientation;
+    public Orientation $orientation;
 
     #[Range(min: 1.0, max: 10000000.0)]
     public int $plot_area_from;
@@ -157,7 +154,7 @@ final class ApiPropertiesSearchRequestV1 extends DTO
     #[Format('date-time')]
     public string $updated_date_to;
 
-    public AlertsApiViewEnum $view;
+    public View $view;
 
     public ApiPropertiesSearchRequestV1Views $views;
 

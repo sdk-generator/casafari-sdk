@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CasafariSDK\DTO;
 
 use \CasafariSDK\Collections\{ApiSearchComparablesResponseV2DvfResultsItemLocationsStructure, Strings};
-use \CasafariSDK\Enums\{AlertsApiSaleStatusEnum, Type, TypeGroup};
+use \CasafariSDK\Enums\{SaleStatus, Type, TypeGroup};
 use \SDKRuntime\Attributes\{NullableField, Required, ResponseOnly};
 use \SDKRuntime\Models\DTO;
 
@@ -47,7 +47,7 @@ final class ApiSearchComparablesResponseV2DvfResultsItem extends DTO
 
     public float $sale_price_psqm_base;
 
-    public AlertsApiSaleStatusEnum $sale_status;
+    public SaleStatus $sale_status;
 
     #[ResponseOnly]
     public ?string $sold_at;

@@ -6,9 +6,7 @@ namespace CasafariSDK\DTO;
 use \CasafariSDK\Collections\{
     ApiAlertDocumentsV1FeaturesCharacteristics, ApiAlertDocumentsV1FeaturesDirections, ApiAlertDocumentsV1FeaturesViews
 };
-use \CasafariSDK\Enums\{
-    AlertsApiDirectionEnum, AlertsApiFloorCategoryEnum, AlertsApiOrientationEnum, AlertsApiViewEnum
-};
+use \CasafariSDK\Enums\{Direction, Floor, Orientation, View};
 use \SDKRuntime\Attributes\{NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -18,19 +16,19 @@ final class ApiAlertDocumentsV1Features extends DTO
     public ?ApiAlertDocumentsV1FeaturesCharacteristics $characteristics;
 
     #[Required, NullableField]
-    public ?AlertsApiDirectionEnum $direction;
+    public ?Direction $direction;
 
     #[Required, NullableField]
     public ?ApiAlertDocumentsV1FeaturesDirections $directions;
 
     #[Required, NullableField]
-    public ?AlertsApiFloorCategoryEnum $floor;
+    public ?Floor $floor;
 
     #[Required, NullableField]
-    public ?AlertsApiOrientationEnum $orientation;
+    public ?Orientation $orientation;
 
     #[Required, NullableField]
-    public ?AlertsApiViewEnum $view;
+    public ?View $view;
 
     #[Required, NullableField]
     public ?ApiAlertDocumentsV1FeaturesViews $views;

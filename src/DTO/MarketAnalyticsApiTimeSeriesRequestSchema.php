@@ -7,7 +7,7 @@ use \CasafariSDK\Collections\{
     MarketAnalyticsApiTimeSeriesRequestSchemaConditions, MarketAnalyticsApiTimeSeriesRequestSchemaTypes
 };
 use \CasafariSDK\Enums\{
-    AlertsApiOperationEnum, MarketAnalyticsApiDataPointEnum, MarketAnalyticsApiDataPointIntervalEnum
+    MarketAnalyticsApiBusinessTypeEnum, MarketAnalyticsApiDataPointEnum, MarketAnalyticsApiDataPointIntervalEnum
 };
 use \SDKRuntime\Attributes\{Items, Required};
 use \SDKRuntime\Models\DTO;
@@ -23,7 +23,7 @@ final class MarketAnalyticsApiTimeSeriesRequestSchema extends DTO
     public ?MarketAnalyticsApiapiSchemaRangesIntRangeSchema11 $bedrooms_range;
 
     #[Required]
-    public AlertsApiOperationEnum $business_type;
+    public MarketAnalyticsApiBusinessTypeEnum $business_type;
 
     public ?MarketAnalyticsApiCharacteristicsRequestSchema $characteristics;
 

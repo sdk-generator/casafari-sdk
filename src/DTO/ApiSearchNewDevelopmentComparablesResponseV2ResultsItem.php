@@ -8,9 +8,7 @@ use \CasafariSDK\Collections\{
     ApiSearchNewDevelopmentComparablesResponseV2ResultsItemLocationsStructure,
     ApiSearchNewDevelopmentComparablesResponseV2ResultsItemOperations, Strings
 };
-use \CasafariSDK\Enums\{
-    AlertsApiConditionEnum, AlertsApiRentStatusEnum, AlertsApiSaleStatusEnum, Pool, PriceType, RentPeriod
-};
+use \CasafariSDK\Enums\{Condition, Pool, PriceType, RentPeriod, RentStatus, SaleStatus};
 use \SDKRuntime\Attributes\{Format, NullableField, Required, ResponseOnly};
 use \SDKRuntime\Models\DTO;
 
@@ -26,7 +24,7 @@ final class ApiSearchNewDevelopmentComparablesResponseV2ResultsItem extends DTO
     public ?int $bedrooms;
 
     #[Required]
-    public AlertsApiConditionEnum $condition;
+    public Condition $condition;
 
     #[Required]
     public int $construction_year;
@@ -130,7 +128,7 @@ final class ApiSearchNewDevelopmentComparablesResponseV2ResultsItem extends DTO
     public float $rent_price_per_sqm_base;
 
     #[Required]
-    public AlertsApiRentStatusEnum $rent_status;
+    public RentStatus $rent_status;
 
     #[ResponseOnly]
     public ?stdClass $rent_time_on_market;
@@ -163,7 +161,7 @@ final class ApiSearchNewDevelopmentComparablesResponseV2ResultsItem extends DTO
     public float $sale_price_per_sqm_base;
 
     #[Required]
-    public AlertsApiSaleStatusEnum $sale_status;
+    public SaleStatus $sale_status;
 
     #[ResponseOnly]
     public ?stdClass $sale_time_on_market;

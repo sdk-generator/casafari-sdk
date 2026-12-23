@@ -9,7 +9,7 @@ use \CasafariSDK\Collections\{
     MarketAnalyticsApiAnalysisRequestOrientations, MarketAnalyticsApiAnalysisRequestTypes,
     MarketAnalyticsApiAnalysisRequestViews
 };
-use \CasafariSDK\Enums\AlertsApiOperationEnum;
+use \CasafariSDK\Enums\MarketAnalyticsApiBusinessTypeEnum;
 use \SDKRuntime\Attributes\{Items, NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -20,7 +20,7 @@ final class MarketAnalyticsApiAnalysisRequest extends DTO
     public ?MarketAnalyticsApiapiSchemaRangesIntRangeSchema3 $bedrooms_range;
 
     #[Required]
-    public AlertsApiOperationEnum $business_type;
+    public MarketAnalyticsApiBusinessTypeEnum $business_type;
 
     public ?MarketAnalyticsApiCharacteristicsRequestSchema $characteristics;
 

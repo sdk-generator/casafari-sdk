@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\Enums\ApiLocationsTypeAheadFilterV1CountryCodesItem;
+use \CasafariSDK\Enums\CountryCodes;
 use \TypedArray\TypedCollection;
 
 final class ApiLocationsTypeAheadFilterV1CountryCodes extends TypedCollection
 {
-    protected ApiLocationsTypeAheadFilterV1CountryCodesItem $type;
+    protected CountryCodes $type;
 }

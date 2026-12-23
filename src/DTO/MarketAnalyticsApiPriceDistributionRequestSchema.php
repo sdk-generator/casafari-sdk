@@ -6,7 +6,7 @@ namespace CasafariSDK\DTO;
 use \CasafariSDK\Collections\{
     MarketAnalyticsApiPriceDistributionRequestSchemaConditions, MarketAnalyticsApiPriceDistributionRequestSchemaTypes
 };
-use \CasafariSDK\Enums\AlertsApiOperationEnum;
+use \CasafariSDK\Enums\MarketAnalyticsApiBusinessTypeEnum;
 use \SDKRuntime\Attributes\{Items, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -21,7 +21,7 @@ final class MarketAnalyticsApiPriceDistributionRequestSchema extends DTO
     public ?MarketAnalyticsApiapiSchemaRangesIntRangeSchema11 $bedrooms_range;
 
     #[Required]
-    public AlertsApiOperationEnum $business_type;
+    public MarketAnalyticsApiBusinessTypeEnum $business_type;
 
     public ?MarketAnalyticsApiCharacteristicsRequestSchema $characteristics;
 

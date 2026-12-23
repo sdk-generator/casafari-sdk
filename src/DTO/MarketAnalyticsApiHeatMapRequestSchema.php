@@ -6,7 +6,7 @@ namespace CasafariSDK\DTO;
 use \CasafariSDK\Collections\{
     MarketAnalyticsApiHeatMapRequestSchemaConditions, MarketAnalyticsApiHeatMapRequestSchemaTypes
 };
-use \CasafariSDK\Enums\{AlertsApiOperationEnum, MarketAnalyticsApiDataPointEnum};
+use \CasafariSDK\Enums\{MarketAnalyticsApiBusinessTypeEnum, MarketAnalyticsApiDataPointEnum};
 use \SDKRuntime\Attributes\{Items, Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -21,7 +21,7 @@ final class MarketAnalyticsApiHeatMapRequestSchema extends DTO
     public ?MarketAnalyticsApiapiSchemaRangesIntRangeSchema11 $bedrooms_range;
 
     #[Required]
-    public AlertsApiOperationEnum $business_type;
+    public MarketAnalyticsApiBusinessTypeEnum $business_type;
 
     public ?MarketAnalyticsApiCharacteristicsRequestSchema $characteristics;
 

@@ -7,9 +7,7 @@ use \CasafariSDK\Collections\{
     ApiPropertiesSearchResponseV2FeaturesCharacteristics, ApiPropertiesSearchResponseV2FeaturesDirections,
     ApiPropertiesSearchResponseV2FeaturesViews
 };
-use \CasafariSDK\Enums\{
-    AlertsApiDirectionEnum, AlertsApiFloorCategoryEnum, AlertsApiOrientationEnum, AlertsApiViewEnum
-};
+use \CasafariSDK\Enums\{Direction, Floor, Orientation, View};
 use \SDKRuntime\Attributes\{NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,19 +17,19 @@ final class ApiPropertiesSearchResponseV2Features extends DTO
     public ?ApiPropertiesSearchResponseV2FeaturesCharacteristics $characteristics;
 
     #[Required, NullableField]
-    public ?AlertsApiDirectionEnum $direction;
+    public ?Direction $direction;
 
     #[Required, NullableField]
     public ?ApiPropertiesSearchResponseV2FeaturesDirections $directions;
 
     #[Required, NullableField]
-    public ?AlertsApiFloorCategoryEnum $floor;
+    public ?Floor $floor;
 
     #[Required, NullableField]
-    public ?AlertsApiOrientationEnum $orientation;
+    public ?Orientation $orientation;
 
     #[Required, NullableField]
-    public ?AlertsApiViewEnum $view;
+    public ?View $view;
 
     #[Required, NullableField]
     public ?ApiPropertiesSearchResponseV2FeaturesViews $views;

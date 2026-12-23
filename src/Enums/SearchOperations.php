@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Enums;
 
-enum ApiPropertiesSearchRequestV1SearchOperationsItem: string
+enum SearchOperations: string
 {
     case Rent = 'rent';
     case RentHold = 'rent_hold';

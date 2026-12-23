@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Enums;
 
-enum ApiCreateSmartLinkRequestV1SettingsComponentsToIncludeItem: string
+enum ComponentsToInclude: string
 {
     case Comparables = 'comparables';
     case DaysOnMarket = 'days_on_market';

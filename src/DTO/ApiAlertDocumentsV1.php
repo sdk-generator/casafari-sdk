@@ -4,10 +4,7 @@ declare(strict_types=1);
 namespace CasafariSDK\DTO;
 
 use \CasafariSDK\Collections\{ApiAlertDocumentsV1LocationsStructure, ApiAlertDocumentsV1Operations, Strings};
-use \CasafariSDK\Enums\{
-    AlertType, AlertsApiAlertSubtypeEnum, AlertsApiConditionEnum, AlertsApiRentStatusEnum, AlertsApiSaleStatusEnum,
-    RentPeriod, Type
-};
+use \CasafariSDK\Enums\{AlertSubtype, AlertType, Condition, RentPeriod, RentStatus, SaleStatus, Type};
 use \SDKRuntime\Attributes\{Format, NullableField, Required, ResponseOnly};
 use \SDKRuntime\Models\DTO;
 
@@ -35,7 +32,7 @@ final class ApiAlertDocumentsV1 extends DTO
     public int $alert_id;
 
     #[Required, NullableField]
-    public ?AlertsApiAlertSubtypeEnum $alert_subtype;
+    public ?AlertSubtype $alert_subtype;
 
     #[Required]
     public AlertType $alert_type;
@@ -56,7 +53,7 @@ final class ApiAlertDocumentsV1 extends DTO
     public ?string $cadastral_reference;
 
     #[Required]
-    public AlertsApiConditionEnum $condition;
+    public Condition $condition;
 
     #[Required]
     public int $construction_year;
@@ -164,7 +161,7 @@ final class ApiAlertDocumentsV1 extends DTO
     public float $rent_price_per_sqm_base;
 
     #[Required]
-    public AlertsApiRentStatusEnum $rent_status;
+    public RentStatus $rent_status;
 
     #[Required]
     public int $rooms;
@@ -185,7 +182,7 @@ final class ApiAlertDocumentsV1 extends DTO
     public float $sale_price_per_sqm_base;
 
     #[Required]
-    public AlertsApiSaleStatusEnum $sale_status;
+    public SaleStatus $sale_status;
 
     #[Required]
     public string $source_name;

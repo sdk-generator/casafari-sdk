@@ -9,8 +9,8 @@ use \CasafariSDK\Collections\{
     ApiSearchComparablesRequestV1Floors, ApiSearchComparablesRequestV1Views, Integers, Strings
 };
 use \CasafariSDK\Enums\{
-    AlertsApiConditionEnum, AlertsApiDirectionEnum, AlertsApiFloorCategoryEnum, AlertsApiOperationEnum,
-    AlertsApiOrientationEnum, AlertsApiViewEnum, MarketAnalyticsApiExternalEnergyRatingEnum, Type
+    BusinessType, ComparablesType, Condition, Direction, EnergyCertificate, Floor, Operation, Orientation, PropertyType,
+    View
 };
 use \SDKRuntime\Attributes\{Format, NullableField, Range, Required};
 use \SDKRuntime\Models\DTO;
@@ -23,19 +23,19 @@ final class ApiSearchComparablesRequestV1 extends DTO
     #[Range(min: 0.0, max: 15000.0)]
     public int $bedrooms;
 
-    public AlertsApiOperationEnum $business_type;
+    public BusinessType $business_type;
 
     public ApiSearchComparablesRequestV1Characteristics $characteristics;
 
     #[Required, Range(min: 1.0, max: 50.0)]
     public int $comparables_count;
 
-    public Type $comparables_type;
+    public ComparablesType $comparables_type;
 
     #[Required]
     public ApiSearchComparablesRequestV1ComparablesTypes $comparables_types;
 
-    public AlertsApiConditionEnum $condition;
+    public Condition $condition;
 
     #[Range(min: 1.0, max: 3000.0)]
     public int $construction_year;
@@ -48,14 +48,14 @@ final class ApiSearchComparablesRequestV1 extends DTO
     #[Range(min: 1.0, max: 10000.0)]
     public int $days_on_market_to;
 
-    public AlertsApiDirectionEnum $direction;
+    public Direction $direction;
 
     public ApiSearchComparablesRequestV1Directions $directions;
 
     #[Range(min: 0.05, max: 50.0)]
     public float $distance;
 
-    public MarketAnalyticsApiExternalEnergyRatingEnum $energy_certificate;
+    public EnergyCertificate $energy_certificate;
 
     public ApiSearchComparablesRequestV1EnergyCertificates $energy_certificates;
 
@@ -63,7 +63,7 @@ final class ApiSearchComparablesRequestV1 extends DTO
 
     public bool $exclude_outliers;
 
-    public AlertsApiFloorCategoryEnum $floor;
+    public Floor $floor;
 
     public Integers $floor_number;
 
@@ -79,14 +79,14 @@ final class ApiSearchComparablesRequestV1 extends DTO
     public int $min_price;
 
     #[Required]
-    public AlertsApiOperationEnum $operation;
+    public Operation $operation;
 
-    public AlertsApiOrientationEnum $orientation;
+    public Orientation $orientation;
 
     #[Range(min: 20.0, max: 10000000.0)]
     public int $plot_area;
 
-    public Type $property_type;
+    public PropertyType $property_type;
 
     #[Range(min: 0.0, max: 15000.0)]
     public int $rooms;
@@ -99,7 +99,7 @@ final class ApiSearchComparablesRequestV1 extends DTO
     #[Range(min: 5.0, max: 10000000.0)]
     public int $total_area;
 
-    public AlertsApiViewEnum $view;
+    public View $view;
 
     public ApiSearchComparablesRequestV1Views $views;
 

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Enums;
 
-enum ApiLocationsTypeAheadFilterV1CountryCodesItem: string
+enum CountryCodes: string
 {
     case ES = 'ES';
     case PT = 'PT';

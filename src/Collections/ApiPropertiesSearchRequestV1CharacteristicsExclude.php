@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Collections;
 
-use \CasafariSDK\Enums\AlertsApiCharacteristicEnum;
+use \CasafariSDK\Enums\Exclude;
 use \TypedArray\TypedCollection;
 
 final class ApiPropertiesSearchRequestV1CharacteristicsExclude extends TypedCollection
 {
-    protected AlertsApiCharacteristicEnum $type;
+    protected Exclude $type;
 }
