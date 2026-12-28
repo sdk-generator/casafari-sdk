@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Query\Api\V1\Properties\Search;
 
-use \CasafariSDK\Enums\QueryOrder;
-use \CasafariSDK\Enums\Api\V1\Properties\Search\Post\QueryOrderBy;
+use \CasafariSDK\Enums\Api\V1\Properties\Search\Post\{QueryOrder, QueryOrderBy};
 use \SDKRuntime\Attributes\Range;
 use \SDKRuntime\Request\QueryParams;
 

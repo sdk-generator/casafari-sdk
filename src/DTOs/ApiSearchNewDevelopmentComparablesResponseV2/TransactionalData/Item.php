@@ -6,7 +6,7 @@ namespace CasafariSDK\DTOs\ApiSearchNewDevelopmentComparablesResponseV2\Transact
 use \CasafariSDK\Collections\ApiSearchNewDevelopmentComparablesResponseV2\TransactionalData\Item\LocationsStructure;
 use \CasafariSDK\DTOs\ApiSearchNewDevelopmentComparablesResponseV2\TransactionalData\Item\{Coordinates, Location};
 use \CasafariSDK\Enums\ApiAlertDocumentsV1Type;
-use \CasafariSDK\Enums\ApiSearchComparablesResponseV2\TransactionalData\ItemCountryCode;
+use \CasafariSDK\Enums\ApiSearchNewDevelopmentComparablesResponseV2\TransactionalData\ItemCountryCode;
 use \SDKRuntime\Attributes\{Format, NullableField, Pattern, Required, ResponseOnly};
 use \SDKRuntime\Models\DTO;
 

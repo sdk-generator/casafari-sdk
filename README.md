@@ -12,131 +12,53 @@ The code in `src/` is **generated** from the API's OpenAPI contract (`contract/o
 [sdk-runtime](https://github.com/sdk-generator/sdk-runtime). It provides typed input models and typed response
 collections. Regenerate `src/` from the saved contract.
 
-## Runtime 4 preview
+## Install
 
-Import [`ApiTypesV1`](docs/RUNTIME_4.md#dto-imports) from `CasafariSDK\DTOs`. Check [extra response fields](docs/RUNTIME_4.md#extra-response-fields) before reusing a DTO in a request.
-
-Use [`ApiAlertsSearchFilterV1View`](docs/RUNTIME_4.md#enum-example) for `ApiAlertsFeedV1\Filter::$view`.
-
-This branch uses [static resource methods](src/Api) and a connector. See [the migration guide](docs/RUNTIME_4.md) for authentication and setup. With a configured connector, fetch the available reference types in one call.
-
-```php
-use \CasafariSDK\Api\Api\V1\References\TypesApi;
-
-$types = TypesApi::get(connector: $connector);
-```
-
-PHP checks native property types on assignment. The runtime validates request fields before sending them. The [tests](Tests/BehaviorTest.php) use simulated HTTP responses.
-
-## Published 0.11.0 on Runtime 3
-
-The installation, authentication, operation, error and middleware examples below apply to version 0.11.0.
-
-> **0.6.0 replaced the CRM API v1 with this API.** The two share no operations. For the CRM API v1 use 0.5.x.
-
-## Installation
-
-PHP 8.4 or later. The package uses sdk-runtime 3.x.
+Version `0.12.0` requires PHP 8.4 or later. Composer installs [SDK Runtime 5](https://github.com/sdk-generator/sdk-runtime/tree/v5.0.0), [SDK Client](https://github.com/sdk-generator/sdk-client) and [Typed Array 2](https://github.com/sdk-generator/typed-array) with the SDK.
 
 ```bash
-composer require sdk-generator/casafari-sdk
+composer require "sdk-generator/casafari-sdk:^0.12.0"
 ```
 
-## Setup and authentication
+## Quick start
 
-The production server (`https://api.casafari.com`) is the default. The API declares two security schemes; give the
-SDK whichever you have, keyed by the scheme's name.
-
-**OAuth2 client credentials.** Create a client in Casafari's Settings under API Clients. Set
-`CASAFARI_CLIENT_ID` and `CASAFARI_CLIENT_SECRET` in the environment. The runtime obtains a token and caches it
-until it nears the expiry reported by the token endpoint.
+Fetch the reference types available to your account with a bearer token. Set `CASAFARI_ACCESS_TOKEN` in your environment.
 
 ```php
-use CasafariSDK\Client;
-use CasafariSDK\Configuration;
-use SDKGenerator\Runtime\Security\{OAuth2Client, OAuth2ClientCredentials, OAuth2Endpoints, OAuth2Options, SecurityCredentials};
+<?php
+require __DIR__ . '/vendor/autoload.php';
 
-$clientId = getenv('CASAFARI_CLIENT_ID');
-$clientSecret = getenv('CASAFARI_CLIENT_SECRET');
-if ($clientId === false || $clientSecret === false) {
-    throw new RuntimeException('Set CASAFARI_CLIENT_ID and CASAFARI_CLIENT_SECRET.');
-}
+use \CasafariSDK\Api\Api\V1\References\TypesApi;
+use \SDKClient\Authentication\{Bearer, Security};
+use \SDKRuntime\Connector;
 
-$configuration = new Configuration();
-$configuration->securityCredentials = new SecurityCredentials([
-    'OAuth2ClientCredentials' => new OAuth2ClientCredentials(
-        new OAuth2Endpoints('https://api.casafari.com/oauth/token'),
-        new OAuth2Client($clientId, $clientSecret),
-        new OAuth2Options(scopes: ['api']),
-    ),
-]);
+$token = getenv('CASAFARI_ACCESS_TOKEN') ?: throw new RuntimeException('Set CASAFARI_ACCESS_TOKEN.');
+$connector = new Connector(
+    TypesApi::SERVERS[0]['url'],
+    http_errors: true,
+    security: new Security(['HTTPBearer' => new Bearer($token)]),
+);
 
-$client = Client::connect($configuration);
+$types = TypesApi::get(connector: $connector);
+echo count($types), " reference types\n";
 ```
 
-**Bearer token.** `POST /login` returns an `access_token` and a `refresh_token`; pass the access token as a string
-and renew it yourself with `GET /refresh-token`:
+Browse the [operation index](docs/OPERATIONS.md#operation-index) for all 46 calls and their signatures.
 
-```php
-$configuration->securityCredentials = new SecurityCredentials(['HTTPBearer' => $accessToken]);
-```
+## Upgrading from 0.11.0
 
-`Configuration` also takes `httpClient` (any PSR-18 client), `middleware`, `retryPolicy`, `redirectPolicy`; see the
-[runtime documentation](https://github.com/sdk-generator/sdk-runtime/tree/main/docs).
+The generated classes and method signatures have changed. The [previous guide](https://github.com/sdk-generator/casafari-sdk/blob/v0.11.0/README.md) covers the earlier release.
 
-## Calling operations
+- Import resources from `CasafariSDK\Api` and check the [DTO imports](docs/OPERATIONS.md#dto-imports). Named DTOs follow the schema hierarchy. Inline DTOs follow their route.
+- Replace `Configuration` with `SDKRuntime\Connector`. Pass `connector:` to keep accounts separate, or call `\CasafariSDK\CasafariSDK::connect($connector)` once to set a default for this SDK.
+- PHP checks native types on assignment. The runtime checks request constraints before sending. Extra JSON fields on a response DTO can appear in its next payload. Review them before reusing a response as input.
+- Use the enum declared on the property. See the [example](docs/OPERATIONS.md#enum-example).
 
-Each route is one class under `CasafariSDK\Resources\` (instance). Static facades mirror the paths under `CasafariSDK\`.
-For routes beginning with `/api`, the static classes are under `CasafariSDK\Api\`. Request bodies and
-query parameters use separate inputs.
+For OAuth2 client credentials, request logging and typed queries, see the [migration guide](docs/OPERATIONS.md#connect-once-or-choose-a-connector-per-call). The CRM API v1 remains on 0.5.x and shares no operations with this API.
 
-```php
-use CasafariSDK\Params\Query\Api\V1\References\Locations\ByCoordinates\Get as ByCoordinates;
-use CasafariSDK\Resources\Api\V1\References\Locations\ByCoordinates as LocationByCoordinates;
+## Handling errors
 
-$params = new ByCoordinates(latitude: 41.3874, longitude: 2.1686);
-
-$location = $client->resource(LocationByCoordinates::class)->get($params);   // ReferenceLocationV1
-if (isset($location->name)) {
-    echo $location->name, PHP_EOL;
-}
-```
-
-Or with the facade, configured once:
-
-```php
-\CasafariSDK\CasafariAPISDK::configure($configuration);
-$types = \CasafariSDK\Api\V1\References\Types::get();
-```
-
-A body can also be built from decoded JSON: `new RequestSchema($jsonObject)`. Reading a property that was never set
-throws; test with `isset()`.
-
-## Errors
-
-| Exception | When |
-| --- | --- |
-| `SDKGenerator\Runtime\ApiException` | The API answered with a failing status. `$e->getCode()` is the status, `$e->response->body` the raw body. |
-| `SDKGenerator\Runtime\InvalidResponseException` | A success body cannot be decoded into the declared PHP types. For example, the body contains invalid JSON or an unknown enum case. `$e->response` keeps the raw answer. |
-| `UnexpectedValueException` / `TypeError` | A value fails a rule or its PHP type check while you construct or assign an input. |
-
-An input's properties are checked when assigned, so `$login->password = ''` fails immediately. An operation serializes
-the resulting input. To explicitly recheck a parameter object, call `$params->validate()`. To check a request DTO's
-required fields and nested values before sending, call `$body->validateForRequest()`.
-
-Decoding can leave a missing response field uninitialized. Use `isset()` before reading data the server may omit.
-To check required fields and schema rules on a returned DTO, call `$answer->validateForResponse()`. For a typed
-collection, `$list->validateContents()` checks the stored types and its collection rules. Validate individual DTOs when
-you need their field rules checked. [Runtime validation](https://github.com/sdk-generator/sdk-runtime/blob/main/docs/validation.md)
-
-## Middleware
-
-`CasafariSDK\Middlewares\LogMiddleware` (error log) and `EchoMiddleware` (standard output) show requests and responses.
-They implement the runtime's `HttpMiddlewareInterface`. They log URLs and bodies, including data returned by login.
-
-```php
-$configuration->middleware = [new \CasafariSDK\Middlewares\LogMiddleware()];
-```
+Keep `http_errors: true` on the connector. Catch `SDKRuntime\ApiException` for HTTP errors and failed response decoding. Read the status with `$error->response->getStatusCode()`. When available, `$error->error` contains the decoded error. A request that fails model validation raises `SDKRuntime\Models\ValidationException` before any HTTP call.
 
 ## Regenerating
 

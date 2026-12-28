@@ -7,7 +7,7 @@ use \CasafariSDK\Collections\Strings;
 use \CasafariSDK\Collections\ApiSearchComparablesResponseV2\DvfResults\Item\LocationsStructure;
 use \CasafariSDK\DTOs\ApiSearchComparablesResponseV2\DvfResults\Item\{Coordinates, Location};
 use \CasafariSDK\Enums\{ApiAlertDocumentsV1SaleStatus, ApiAlertDocumentsV1Type};
-use \CasafariSDK\Enums\ApiSearchComparablesResponseV1\Results\ItemTypeGroup;
+use \CasafariSDK\Enums\ApiSearchComparablesResponseV2\DvfResults\ItemTypeGroup;
 use \SDKRuntime\Attributes\{NullableField, Required, ResponseOnly};
 use \SDKRuntime\Models\DTO;
 

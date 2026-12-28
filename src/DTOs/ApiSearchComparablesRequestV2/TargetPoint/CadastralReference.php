@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs\ApiSearchComparablesRequestV2\TargetPoint;
 
-use \CasafariSDK\Enums\ApiComparablesPricesRequestV1\TargetPoint\CadastralReferenceCountryCode;
+use \CasafariSDK\Enums\ApiSearchComparablesRequestV2\TargetPoint\CadastralReferenceCountryCode;
 use \SDKRuntime\Attributes\{RequestOnly, Required};
 use \SDKRuntime\Models\DTO;
 

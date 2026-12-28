@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CasafariSDK\Query\Api\V1\ListingAlerts\Search;
 
 use \CasafariSDK\Enums\ApiAlertDocumentsV1AlertSubtype;
-use \CasafariSDK\Enums\Api\V1\ListingAlerts\Feeds\ById\Get\QueryOrderBy;
+use \CasafariSDK\Enums\Api\V1\ListingAlerts\Search\Post\QueryOrderBy;
 use \SDKRuntime\Attributes\Range;
 use \SDKRuntime\Request\QueryParams;
 

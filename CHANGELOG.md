@@ -1,12 +1,12 @@
 # Changelog
 
-## Unreleased
+## [0.12.0] — 2026-12-28
 
-- Verify that [new JSON fields](docs/RUNTIME_4.md#extra-response-fields) on a response remain editable and appear in the next payload with the matching runtime preview.
-
-- Reuse matching inline enums and parameter groups in the Runtime 4 preview. Check [enum imports](docs/RUNTIME_4.md#enum-example) when upgrading.
-- Update [DTO imports](docs/RUNTIME_4.md#dto-imports) for the Runtime 4 preview. Named types follow the schema and inline types follow the route.
-- Migrate the 46 contract operations to Runtime 4 and SDK Client. Use a shared connector or select one per call. See [the migration guide](docs/RUNTIME_4.md).
+- **Breaking change.** Regenerate [all 46 operations](docs/OPERATIONS.md#operation-index) with SDK Generator 6.0.0. This release requires SDK Runtime 5, SDK Client 0.2 and Typed Array 2.
+- Replace the previous configuration with `SDKRuntime\Connector` and import resources from `CasafariSDK\Api`. See the [quick start](README.md#quick-start) and [upgrade notes](README.md#upgrading-from-0110).
+- Verify that [new JSON fields](docs/OPERATIONS.md#extra-response-fields) on a response remain editable and appear in the next payload with SDK Runtime 5.
+- Reuse matching inline enums and parameter groups. Check [enum imports](docs/OPERATIONS.md#enum-example) when upgrading.
+- Update [DTO imports](docs/OPERATIONS.md#dto-imports). Named types follow the schema and inline types follow the route.
 - Check authentication, typed responses, errors, request validation and contract coverage using simulated HTTP and the saved OpenAPI document.
 - Register the logger as a request callback and status hook. Exclude query strings, headers and bodies from output.
 

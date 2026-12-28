@@ -13,7 +13,7 @@ use \CasafariSDK\Enums\{
     ApiAlertDocumentsV1Condition, ApiAlertDocumentsV1RentPeriod, ApiAlertDocumentsV1RentStatus,
     ApiAlertDocumentsV1SaleStatus, ApiAlertDocumentsV1Type
 };
-use \CasafariSDK\Enums\ApiSearchComparablesResponseV1\Results\ItemTypeGroup;
+use \CasafariSDK\Enums\ApiSearchComparablesResponseV2\Results\ItemTypeGroup;
 use \SDKRuntime\Attributes\{Format, NullableField, Required, ResponseOnly};
 use \SDKRuntime\Models\DTO;
 

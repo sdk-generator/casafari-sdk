@@ -1,6 +1,6 @@
 # Releasing Casafari SDK
 
-The root `VERSION` file records the release version. SDK regeneration uses `sdk-generator/sdk-generator ^4.0.0`. The SDK requires `sdk-generator/sdk-runtime ^3.0.0` and `sdk-generator/typed-array ^1.5.0`. Confirm these versions are available from Packagist before publishing the SDK. [Regeneration commands](README.md#regenerating)
+The root `VERSION` file records the release version. SDK regeneration uses `sdk-generator/sdk-generator ^6.0`. This release requires SDK Runtime 5, SDK Client 0.2 and Typed Array 2. Confirm these versions are available from Packagist before publishing the SDK. [Regeneration commands](README.md#regenerating)
 
 - Package: https://packagist.org/packages/sdk-generator/casafari-sdk
 - Default branch: `master` (protected)
