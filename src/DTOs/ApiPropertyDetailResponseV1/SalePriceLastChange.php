@@ -1,0 +1,19 @@
+<?php
+declare(strict_types=1);
+
+namespace CasafariSDK\DTOs\ApiPropertyDetailResponseV1;
+
+use \SDKRuntime\Attributes\{Format, Required};
+use \SDKRuntime\Models\DTO;
+
+final class SalePriceLastChange extends DTO
+{
+    #[Required, Format('date')]
+    public string $change_date;
+
+    #[Required]
+    public int $new_value;
+
+    #[Required]
+    public int $old_value;
+}

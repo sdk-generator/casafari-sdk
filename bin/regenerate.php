@@ -8,17 +8,15 @@ declare(strict_types=1);
  */
 require __DIR__ . '/../vendor/autoload.php';
 
-use SDKGenerator\Generator\Generation\PhpExecutableEmitter;
-use SDKGenerator\Generator\Parsing\SpecificationNormalizer;
+use SDKGenerator\Generator\Compiler;
+use SDKGenerator\Generator\Compiler\Source;
 
 $root = dirname(__DIR__);
 $check = in_array('--check', $argv, true);
-$contract = (new SpecificationNormalizer(validateFormats: true))->fromJson(
-    (string) file_get_contents($root . '/contract/openapi.json'),
-    strict: true,
-);
+$contract = (new Source())->read($root . '/contract/openapi.json', validateFormats: true, repair: true);
+$compiler = new Compiler('CasafariSDK', 'sdk-generator/casafari-sdk');
 $generated = [];
-foreach ((new PhpExecutableEmitter('CasafariSDK', 'sdk-generator/casafari-sdk'))->emit($contract) as $path => $content) {
+foreach ($compiler->files($contract) as $path => $content) {
     if (str_starts_with($path, 'src/')) {
         $generated[$path] = str_replace("\r\n", "\n", $content);
     }
@@ -42,11 +40,15 @@ if ($check) {
     exit(0);
 }
 
-foreach (array_keys($existing) as $path) {
-    unlink($root . '/' . $path);
-}
-foreach ($generated as $path => $content) {
+foreach (array_diff_assoc($generated, $existing) as $path => $content) {
     @mkdir(dirname($root . '/' . $path), 0777, true);
-    file_put_contents($root . '/' . $path, $content);
+    if (file_put_contents($root . '/' . $path, $content) !== strlen($content)) {
+        throw new RuntimeException("Cannot write $path");
+    }
+}
+foreach (array_diff_key($existing, $generated) as $path => $_) {
+    if (str_ends_with($path, '.php')) {
+        unlink($root . '/' . $path);
+    }
 }
 echo 'Wrote ', count($generated), " files to src/.\n";

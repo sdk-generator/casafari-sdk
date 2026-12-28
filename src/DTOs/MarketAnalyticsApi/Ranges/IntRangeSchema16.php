@@ -3,41 +3,14 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs\MarketAnalyticsApi\Ranges;
 
-/**
- * IntRangeSchema
- */
-final class IntRangeSchema16 extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{NullableField, Range};
+use \SDKRuntime\Models\DTO;
+
+final class IntRangeSchema16 extends DTO
 {
-    protected const array VALIDATION = [
-    'max' => [
-        'minimum' => 0.0,
-        'maximum' => 10.0,
-    ],
-    'min' => [
-        'minimum' => 0.0,
-        'maximum' => 10.0,
-    ],
-];
+    #[Range(min: 0.0, max: 10.0), NullableField]
+    public ?int $max;
 
-    public ?int $max {
-        set {
-            $this->assigning('max', $value);
-            $this->max = $value;
-        }
-    }
-    public ?int $min {
-        set {
-            $this->assigning('min', $value);
-            $this->min = $value;
-        }
-    }
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'max' => $value === null || is_int($value) ? $this->max = $value : parent::assignMember($name, $value),
-            'min' => $value === null || is_int($value) ? $this->min = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Range(min: 0.0, max: 10.0), NullableField]
+    public ?int $min;
 }

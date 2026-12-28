@@ -3,135 +3,128 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Tests;
 
-use CasafariSDK\Client;
-use CasafariSDK\Configuration;
-use CasafariSDK\DTOs\Api\ReferenceLocationV1;
-use CasafariSDK\DTOs\Api\TypesV1;
-use CasafariSDK\DTOs\UserManagement\Login\RequestSchema;
-use CasafariSDK\Params\Query\Api\V1\References\Locations\ByCoordinates\Get as ByCoordinates;
-use CasafariSDK\Middlewares\EchoMiddleware;
-use CasafariSDK\Middlewares\LogMiddleware;
-use CasafariSDK\Resources\Api\V1\References\Locations\ByCoordinates as ByCoordinatesResource;
-use CasafariSDK\Resources\Api\V1\References\Types;
-use SDKGenerator\Runtime\ApiException;
-use SDKGenerator\Runtime\InvalidResponseException;
-use SDKGenerator\Runtime\Security\OAuth2Client;
-use SDKGenerator\Runtime\Security\OAuth2ClientCredentials;
-use SDKGenerator\Runtime\Security\OAuth2Endpoints;
-use SDKGenerator\Runtime\Security\OAuth2Options;
-use SDKGenerator\Runtime\Security\SecurityCredentials;
-use GuzzleHttp\Client as Guzzle;
-use GuzzleHttp\Handler\MockHandler;
-use GuzzleHttp\HandlerStack;
-use GuzzleHttp\Middleware;
-use GuzzleHttp\Psr7\Response;
-use PHPUnit\Framework\TestCase;
+use \CasafariSDK\Api\LoginApi;
+use \CasafariSDK\Api\Api\V1\References\TypesApi;
+use \CasafariSDK\Api\Api\V1\References\Locations\ByCoordinatesApi;
+use \CasafariSDK\CasafariSDK;
+use \CasafariSDK\DTOs\{ApiReferenceLocationV1, ApiTypesV1, UserManagementLoginRequestSchema};
+use \CasafariSDK\Middlewares\{EchoMiddleware, LogMiddleware};
+use \CasafariSDK\Query\Api\V1\References\Locations\ByCoordinates\Get as CoordinatesQuery;
+use \GuzzleHttp\Psr7\Response;
+use \InvalidArgumentException;
+use \PHPUnit\Framework\TestCase;
+use \Psr\Http\Message\{RequestInterface, ResponseInterface};
+use \SDKClient\Authentication\{Bearer, Security};
+use \SDKClient\Authentication\OAuth2\ClientCredentials;
+use \SDKClient\Hooks;
+use \SDKClient\Transport\Transport;
+use \SDKRuntime\{ApiException, Connector};
+use \SDKRuntime\Models\ValidationException;
+use \SDKRuntime\Request\Headers;
 
 final class BehaviorTest extends TestCase
 {
     private const string TYPES = '[{"types":[],"types_with_countries":[]}]';
 
-    /**
-     * @param list<Response> $answers
-     * @param list<array<string, mixed>> $history
-     */
-    private static function guzzle(array $answers, array &$history): Guzzle
+    /** @var list<RequestInterface> */
+    private array $requests = [];
+
+    private function transport(string $body, int $status = 200): Transport
     {
-        $stack = HandlerStack::create(new MockHandler($answers));
-        $stack->push(Middleware::history($history));
-        return new Guzzle(['handler' => $stack]);
+        $response = new Response($status, ['Content-Type' => 'application/json'], $body);
+        return new class($response, $this->requests) implements Transport {
+            public function __construct(private Response $response, private array &$requests) {}
+
+            public function send(RequestInterface $request, bool $stream = false): ResponseInterface
+            {
+                $this->requests[] = $request;
+                return $this->response;
+            }
+        };
     }
 
-    /**
-     * @param list<Response> $answers
-     * @param list<array<string, mixed>> $history
-     */
-    private static function configuration(array $answers, array &$history, mixed $credential = 'TEST_TOKEN'): Configuration
-    {
-        $configuration = new Configuration();
-        $configuration->httpClient = self::guzzle($answers, $history);
-        if ($credential !== null) {
-            $configuration->securityCredentials = new SecurityCredentials(['HTTPBearer' => $credential]);
-        }
-        return $configuration;
-    }
-
-    private static function json(string $body, int $status = 200): Response
-    {
-        return new Response($status, ['Content-Type' => 'application/json'], $body);
+    private function connector(
+        string $body = self::TYPES,
+        int $status = 200,
+        ?Security $security = new Security(['HTTPBearer' => new Bearer('TEST_TOKEN')]),
+        ?LogMiddleware $logger = null,
+    ): Connector {
+        return new Connector(
+            CasafariSDK::SERVERS[0]['url'],
+            http_errors: true,
+            headers: new Headers(['Accept' => 'application/json']),
+            transport: $this->transport($body, $status),
+            middleware: $logger ? [$logger->beforeRequest(...)] : [],
+            hooks: $logger ? new Hooks(afterResponse: $logger->afterResponse(...)) : null,
+            security: $security,
+        );
     }
 
     public function testACallGoesToTheProductionServerWithTheBearerTokenAndComesBackTyped(): void
     {
-        $history = [];
-        $client = Client::connect(self::configuration([self::json(self::TYPES)], $history));
+        $types = TypesApi::get($this->connector());
 
-        $types = $client->resource(Types::class)->get();
-
-        $request = $history[0]['request'];
+        $request = $this->requests[0];
         self::assertSame('GET', $request->getMethod());
         self::assertSame('https://api.casafari.com/api/v1/references/types', (string) $request->getUri());
         self::assertSame('Bearer TEST_TOKEN', $request->getHeaderLine('Authorization'));
         self::assertSame('application/json', $request->getHeaderLine('Accept'));
         self::assertCount(1, $types);
-        self::assertInstanceOf(TypesV1::class, $types[0]);
+        self::assertInstanceOf(ApiTypesV1::class, $types[0]);
     }
 
     public function testTheStaticFacadeUsesTheConfiguredClient(): void
     {
-        $history = [];
-        \CasafariSDK\Api\V1\References\Types::configure(self::configuration([self::json(self::TYPES)], $history));
-        $types = \CasafariSDK\Api\V1\References\Types::get();
-        self::assertCount(1, $history);
+        CasafariSDK::connect($this->connector());
+        $types = TypesApi::get();
+        self::assertCount(1, $this->requests);
         self::assertCount(1, $types);
     }
 
     public function testTheOauthClientCredentialsFlowFetchesATokenAndSendsIt(): void
     {
-        $tokenHistory = [];
-        $callHistory = [];
-        $oauth = new OAuth2ClientCredentials(
-            new OAuth2Endpoints('https://api.casafari.com/oauth/token'),
-            new OAuth2Client('the-id', 'the-secret'),
-            new OAuth2Options(scopes: ['api'], http: self::guzzle([self::json('{"access_token":"OAUTH_TOKEN","token_type":"Bearer","expires_in":1800}')], $tokenHistory)),
+        $oauth = new ClientCredentials(
+            'https://api.casafari.com/oauth/token',
+            'the-id',
+            'the-secret',
+            scopes: ['api'],
+            transport: $this->transport('{"access_token":"OAUTH_TOKEN","token_type":"Bearer","expires_in":1800}'),
         );
-        $configuration = self::configuration([self::json(self::TYPES)], $callHistory, null);
-        $configuration->securityCredentials = new SecurityCredentials(['OAuth2ClientCredentials' => $oauth]);
+        $security = new Security(['OAuth2ClientCredentials' => new Bearer($oauth)]);
+        TypesApi::get($this->connector(security: $security));
 
-        Client::connect($configuration)->resource(Types::class)->get();
-
-        $token = $tokenHistory[0]['request'];
+        self::assertCount(2, $this->requests);
+        [$token, $call] = $this->requests;
         self::assertSame('POST', $token->getMethod());
         self::assertSame('https://api.casafari.com/oauth/token', (string) $token->getUri());
         self::assertSame('Basic ' . base64_encode('the-id:the-secret'), $token->getHeaderLine('Authorization'));
         parse_str((string) $token->getBody(), $form);
         self::assertSame(['grant_type' => 'client_credentials', 'scope' => 'api'], $form);
-        self::assertSame('Bearer OAUTH_TOKEN', $callHistory[0]['request']->getHeaderLine('Authorization'));
+        self::assertSame('Bearer OAUTH_TOKEN', $call->getHeaderLine('Authorization'));
     }
 
     public function testWithoutCredentialsNothingIsSent(): void
     {
-        $history = [];
-        $client = Client::connect(self::configuration([self::json(self::TYPES)], $history, null));
+        $connector = $this->connector(security: null);
         try {
-            $client->resource(Types::class)->get();
+            TypesApi::get($connector);
             self::fail('A call that needs credentials must not be sent without them.');
-        } catch (\InvalidArgumentException) {
-            self::assertSame([], $history);
+        } catch (InvalidArgumentException) {
+            self::assertSame([], $this->requests);
         }
     }
 
     public function testLoginIsOpenAndSendsTheJsonBody(): void
     {
-        $history = [];
-        $client = Client::connect(self::configuration([self::json('{"access_token":"a","refresh_token":"r"}')], $history, null));
-        $login = new RequestSchema();
+        $this->expectOutputString('>>> Request: POST https://api.casafari.com/login' . PHP_EOL . '<<< Response: 200' . PHP_EOL);
+        $connector = $this->connector('{"access_token":"a","refresh_token":"r"}', security: null, logger: new EchoMiddleware());
+        $login = new UserManagementLoginRequestSchema();
         $login->email = 'ada@example.com';
         $login->password = 'secret';
 
-        $token = $client->resource(\CasafariSDK\Resources\Login::class)->post($login);
+        $token = LoginApi::post($login, $connector);
 
-        $request = $history[0]['request'];
+        $request = $this->requests[0];
         self::assertSame('POST', $request->getMethod());
         self::assertSame('https://api.casafari.com/login', (string) $request->getUri());
         self::assertFalse($request->hasHeader('Authorization'));
@@ -140,90 +133,78 @@ final class BehaviorTest extends TestCase
         self::assertSame('r', $token->refresh_token);
     }
 
-    public function testQueryParametersAreSerializedAndTheirRangesAreCheckedOnAssignment(): void
+    public function testQueryParametersAreSerializedAndCheckedBeforeSending(): void
     {
-        $history = [];
-        $client = Client::connect(self::configuration([self::json('{"administrative_level":"city","location_id":7,"locations_structure":[],"name":"Barcelona","parent_id":3}')], $history));
-        $params = new ByCoordinates(latitude: 41.3874, longitude: 2.1686);
+        $connector = $this->connector('{"administrative_level":"city","location_id":7,"locations_structure":[],"name":"Barcelona","parent_id":3}');
+        $params = new CoordinatesQuery(['latitude' => 41.3874, 'longitude' => 2.1686]);
+        $location = ByCoordinatesApi::get($params, $connector);
 
-        $location = $client->resource(ByCoordinatesResource::class)->get($params);
-
-        parse_str($history[0]['request']->getUri()->getQuery(), $query);
+        parse_str($this->requests[0]->getUri()->getQuery(), $query);
         self::assertSame(['latitude' => '41.3874', 'longitude' => '2.1686'], $query);
-        self::assertInstanceOf(ReferenceLocationV1::class, $location);
+        self::assertInstanceOf(ApiReferenceLocationV1::class, $location);
         self::assertSame('Barcelona', $location->name);
 
-        // A value is checked where it is assigned (a `set` hook), not when the call is made.
-        $before = count($history);
+        $params->latitude = 91.0;
         try {
-            $params->latitude = 91.0;
-            self::fail('A latitude outside -90..90 must be refused where it is assigned.');
-        } catch (\UnexpectedValueException) {
-            self::assertSame(41.3874, $params->latitude, 'The refused value was not stored.');
-            self::assertCount($before, $history, 'Nothing is sent.');
+            ByCoordinatesApi::get($params, $connector);
+            self::fail('A latitude outside -90..90 must be refused before transport.');
+        } catch (ValidationException $error) {
+            self::assertSame('latitude', $error->field);
+            self::assertSame('maxValue', $error->rule);
+            self::assertCount(1, $this->requests);
         }
     }
 
     public function testAnHttpErrorIsAnApiExceptionWithTheRawResponse(): void
     {
-        $history = [];
-        $client = Client::connect(self::configuration([self::json('{"detail":"Unauthorized"}', 401)], $history));
         try {
-            $client->resource(Types::class)->get();
+            TypesApi::get($this->connector('{"detail":"Unauthorized"}', 401));
             self::fail('A 401 must throw.');
         } catch (ApiException $error) {
             self::assertSame(401, $error->getCode());
-            self::assertStringContainsString('Unauthorized', $error->response->body);
+            self::assertStringContainsString('Unauthorized', (string) $error->response->getBody());
+            self::assertSame('Unauthorized', $error->error->detail);
         }
     }
 
-    public function testAnUnknownFieldInAnAnswerIsIgnored(): void
+    public function testAnUnknownResponseFieldIsEditableAndIncludedInThePayload(): void
     {
-        $history = [];
-        $client = Client::connect(self::configuration([self::json('[{"types":[],"types_with_countries":[],"added_by_the_server":1}]')], $history));
-        self::assertCount(1, $client->resource(Types::class)->get());
+        $connector = $this->connector('[{"types":[],"types_with_countries":[],"added_by_the_server":1}]');
+        $types = TypesApi::get($connector);
+        self::assertCount(1, $types);
+        self::assertSame(1, $types[0]->added_by_the_server);
+        $types[0]->added_by_the_server = 2;
+        self::assertSame(2, $types[0]->payload()->added_by_the_server);
     }
 
-    public function testAMissingResponseFieldIsCheckedOnlyOnDemand(): void
+    public function testAMissingResponseFieldIsCheckedOnlyWhenBuildingAnOutgoingPayload(): void
     {
-        $history = [];
-        $client = Client::connect(self::configuration([self::json('[{"types":[]}]')], $history));
-
-        $types = $client->resource(Types::class)->get();
-
+        $types = TypesApi::get($this->connector('[{"types":[]}]'));
         self::assertCount(1, $types);
         self::assertFalse(isset($types[0]->types_with_countries));
-        $types->validateContents();
 
-        $this->expectException(\UnexpectedValueException::class);
+        $this->expectException(ValidationException::class);
         $this->expectExceptionMessage('types_with_countries');
-        $types[0]->validateForResponse();
+        $types[0]->payload();
     }
 
     public function testAnUndecodableSuccessResponseKeepsTheRawResponse(): void
     {
-        $history = [];
         $body = '{"types":[]}';
-        $client = Client::connect(self::configuration([self::json($body)], $history));
-
         try {
-            $client->resource(Types::class)->get();
+            TypesApi::get($this->connector($body));
             self::fail('A JSON object cannot be decoded into a typed list.');
-        } catch (InvalidResponseException $error) {
-            self::assertSame($body, $error->response->body);
+        } catch (ApiException $error) {
+            self::assertSame(200, $error->getCode());
+            self::assertNotNull($error->getPrevious());
+            self::assertSame($body, (string) $error->response->getBody());
         }
     }
 
     public function testMiddlewaresSeeRequestsAndResponses(): void
     {
-        $history = [];
-        $configuration = self::configuration([self::json(self::TYPES)], $history);
-        $configuration->middleware = [new EchoMiddleware()];
-        ob_start();
-        Client::connect($configuration)->resource(Types::class)->get();
-        $output = (string) ob_get_clean();
-        self::assertStringContainsString('>>> Request: GET https://api.casafari.com/api/v1/references/types', $output);
-        self::assertStringContainsString('<<< Response: 200', $output);
+        $this->expectOutputString('>>> Request: GET https://api.casafari.com/api/v1/references/types' . PHP_EOL . '<<< Response: 200' . PHP_EOL);
+        TypesApi::get($this->connector(logger: new EchoMiddleware()));
     }
 
     public function testLogMiddlewareWritesToTheErrorLogWithoutTheToken(): void
@@ -231,15 +212,12 @@ final class BehaviorTest extends TestCase
         $file = tempnam(sys_get_temp_dir(), 'casafari-log');
         $previous = ini_set('error_log', $file);
         try {
-            $history = [];
-            $configuration = self::configuration([self::json(self::TYPES)], $history);
-            $configuration->middleware = [new LogMiddleware()];
-            Client::connect($configuration)->resource(Types::class)->get();
+            TypesApi::get($this->connector(logger: new LogMiddleware()));
+            $log = (string) file_get_contents($file);
         } finally {
             ini_set('error_log', $previous === false ? '' : $previous);
+            unlink($file);
         }
-        $log = (string) file_get_contents($file);
-        unlink($file);
         self::assertStringContainsString('>>> Request: GET', $log);
         self::assertStringContainsString('<<< Response: 200', $log);
         self::assertStringNotContainsString('TEST_TOKEN', $log);
