@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CasafariSDK\DTOs;
 
 use \stdClass;
-use \CasafariSDK\Collections\UserManagementValidationErrorLoc;
+use \CasafariSDK\Collections\UserManagementValidationError\Loc;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -15,7 +15,7 @@ final class UserManagementValidationError extends DTO
     public mixed $input;
 
     #[Required]
-    public UserManagementValidationErrorLoc $loc;
+    public Loc $loc;
 
     #[Required]
     public string $msg;

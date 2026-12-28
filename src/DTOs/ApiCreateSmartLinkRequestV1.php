@@ -5,14 +5,14 @@ namespace CasafariSDK\DTOs;
 
 use \CasafariSDK\Collections\Integers;
 use \CasafariSDK\DTOs\ApiCreateSmartLinkRequestV1\{Company, Settings, User};
-use \SDKRuntime\Attributes\{Items, Required};
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class ApiCreateSmartLinkRequestV1 extends DTO
 {
     public Company $company;
 
-    #[Required, Items(min: 1, max: 10)]
+    #[Required, Length(min: 1, max: 10)]
     public Integers $primary_listing_ids;
 
     #[Required]

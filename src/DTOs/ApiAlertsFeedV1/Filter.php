@@ -3,14 +3,16 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs\ApiAlertsFeedV1;
 
-use \CasafariSDK\Collections\{
-    ApiAlertsFeedV1FilterAlertSubtypes, ApiAlertsFeedV1FilterCharacteristics, ApiAlertsFeedV1FilterConditions,
-    ApiAlertsFeedV1FilterCustomLocation, ApiAlertsFeedV1FilterCustomLocations, ApiAlertsFeedV1FilterDirections,
-    ApiAlertsFeedV1FilterFloors, ApiAlertsFeedV1FilterStatuses, ApiAlertsFeedV1FilterTypes, ApiAlertsFeedV1FilterViews,
-    Integers, Strings
+use \CasafariSDK\Collections\{Integers, Strings};
+use \CasafariSDK\Collections\ApiAlertsFeedV1\Filter\{
+    AlertSubtypes, Characteristics, Conditions, CustomLocation, CustomLocations, Directions, Floors, Statuses, Types,
+    Views
 };
-use \CasafariSDK\Enums\ApiAlertsFeedV1\{FilterDirection, FilterFloor, FilterOperation, FilterOrientation, FilterView};
-use \SDKRuntime\Attributes\{Format, Items, Range, Required};
+use \CasafariSDK\Enums\{
+    ApiAlertsSearchFilterV1Direction, ApiAlertsSearchFilterV1Floor, ApiAlertsSearchFilterV1Operation,
+    ApiAlertsSearchFilterV1Orientation, ApiAlertsSearchFilterV1View
+};
+use \SDKRuntime\Attributes\{Format, Length, Range, Required};
 use \SDKRuntime\Models\DTO;
 
 final class Filter extends DTO
@@ -21,7 +23,7 @@ final class Filter extends DTO
     #[Format('date')]
     public string $alert_date_to;
 
-    public ApiAlertsFeedV1FilterAlertSubtypes $alert_subtypes;
+    public AlertSubtypes $alert_subtypes;
 
     public bool $auction;
 
@@ -39,9 +41,9 @@ final class Filter extends DTO
     #[Range(min: 0.0, max: 15000.0)]
     public int $bedrooms_to;
 
-    public ApiAlertsFeedV1FilterCharacteristics $characteristics;
+    public Characteristics $characteristics;
 
-    public ApiAlertsFeedV1FilterConditions $conditions;
+    public Conditions $conditions;
 
     #[Range(min: 1.0, max: 3000.0)]
     public int $construction_year_from;
@@ -61,21 +63,21 @@ final class Filter extends DTO
     #[Format('date-time')]
     public string $created_at_with_photos_to;
 
-    #[Items(min: 4)]
-    public ApiAlertsFeedV1FilterCustomLocation $custom_location;
+    #[Length(min: 4)]
+    public CustomLocation $custom_location;
 
-    #[Items(max: 4)]
-    public ApiAlertsFeedV1FilterCustomLocations $custom_locations;
+    #[Length(max: 4)]
+    public CustomLocations $custom_locations;
 
-    public FilterDirection $direction;
+    public ApiAlertsSearchFilterV1Direction $direction;
 
-    public ApiAlertsFeedV1FilterDirections $directions;
+    public Directions $directions;
 
     public bool $exclusive;
 
-    public FilterFloor $floor;
+    public ApiAlertsSearchFilterV1Floor $floor;
 
-    public ApiAlertsFeedV1FilterFloors $floors;
+    public Floors $floors;
 
     public bool $has_agency_name;
 
@@ -85,18 +87,18 @@ final class Filter extends DTO
 
     public Strings $listing_agents;
 
-    #[Items(max: 100)]
+    #[Length(max: 100)]
     public Integers $listing_ids;
 
-    #[Items(max: 100)]
+    #[Length(max: 100)]
     public Integers $location_ids;
 
     public bool $new_development;
 
     #[Required]
-    public FilterOperation $operation;
+    public ApiAlertsSearchFilterV1Operation $operation;
 
-    public FilterOrientation $orientation;
+    public ApiAlertsSearchFilterV1Orientation $orientation;
 
     #[Range(min: 1.0, max: 10000000.0)]
     public int $plot_area_from;
@@ -118,12 +120,12 @@ final class Filter extends DTO
 
     public bool $private;
 
-    #[Items(max: 100)]
+    #[Length(max: 100)]
     public Integers $property_ids;
 
     public Strings $ref_numbers;
 
-    public ApiAlertsFeedV1FilterStatuses $statuses;
+    public Statuses $statuses;
 
     #[Range(min: 1.0, max: 10000000.0)]
     public int $total_area_from;
@@ -131,11 +133,11 @@ final class Filter extends DTO
     #[Range(min: 1.0, max: 10000000.0)]
     public int $total_area_to;
 
-    public ApiAlertsFeedV1FilterTypes $types;
+    public Types $types;
 
-    public FilterView $view;
+    public ApiAlertsSearchFilterV1View $view;
 
-    public ApiAlertsFeedV1FilterViews $views;
+    public Views $views;
 
     public Strings $with_agencies;
 

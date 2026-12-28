@@ -3,14 +3,12 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs\ApiPropertiesSearchRequestV1;
 
-use \CasafariSDK\Collections\{
-    ApiPropertiesSearchRequestV1CharacteristicsExclude, ApiPropertiesSearchRequestV1CharacteristicsMustHave
-};
+use \CasafariSDK\Collections\ApiPropertiesSearchRequestV1\Characteristics\{Exclude, MustHave};
 use \SDKRuntime\Models\DTO;
 
 final class Characteristics extends DTO
 {
-    public ApiPropertiesSearchRequestV1CharacteristicsExclude $exclude;
+    public Exclude $exclude;
 
-    public ApiPropertiesSearchRequestV1CharacteristicsMustHave $must_have;
+    public MustHave $must_have;
 }

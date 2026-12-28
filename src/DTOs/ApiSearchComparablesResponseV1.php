@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs;
 
-use \CasafariSDK\Collections\ApiSearchComparablesResponseV1Results;
+use \CasafariSDK\Collections\ApiSearchComparablesResponseV1\Results;
 use \CasafariSDK\DTOs\ApiSearchComparablesResponseV1\{EstimatedPrices, Statistics};
 use \SDKRuntime\Attributes\{Format, NullableField, Pattern, Required};
 use \SDKRuntime\Models\DTO;
@@ -17,7 +17,7 @@ final class ApiSearchComparablesResponseV1 extends DTO
     public ?EstimatedPrices $estimated_prices;
 
     #[Required]
-    public ApiSearchComparablesResponseV1Results $results;
+    public Results $results;
 
     #[Required, NullableField]
     public ?Statistics $statistics;

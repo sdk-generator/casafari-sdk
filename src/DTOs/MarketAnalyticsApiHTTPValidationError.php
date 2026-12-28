@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs;
 
-use \CasafariSDK\Collections\MarketAnalyticsApiHTTPValidationErrorDetail;
+use \CasafariSDK\Collections\MarketAnalyticsApiValidationErrorArray;
 use \SDKRuntime\Models\DTO;
 
 final class MarketAnalyticsApiHTTPValidationError extends DTO
 {
-    public MarketAnalyticsApiHTTPValidationErrorDetail $detail;
+    public MarketAnalyticsApiValidationErrorArray $detail;
 }

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs;
 
-use \CasafariSDK\Collections\ApiReferenceLocationV1LocationsStructure;
+use \CasafariSDK\Collections\ApiReferenceLocationV1\LocationsStructure;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -16,7 +16,7 @@ final class ApiReferenceLocationV1 extends DTO
     public int $location_id;
 
     #[Required]
-    public ApiReferenceLocationV1LocationsStructure $locations_structure;
+    public LocationsStructure $locations_structure;
 
     #[Required]
     public string $name;

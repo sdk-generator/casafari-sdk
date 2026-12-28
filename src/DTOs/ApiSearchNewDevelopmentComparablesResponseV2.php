@@ -3,10 +3,7 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs;
 
-use \CasafariSDK\Collections\{
-    ApiSearchNewDevelopmentComparablesResponseV2DvfResults, ApiSearchNewDevelopmentComparablesResponseV2Results,
-    ApiSearchNewDevelopmentComparablesResponseV2TransactionalData
-};
+use \CasafariSDK\Collections\ApiSearchNewDevelopmentComparablesResponseV2\{DvfResults, Results, TransactionalData};
 use \CasafariSDK\DTOs\ApiSearchNewDevelopmentComparablesResponseV2\{EstimatedPrices, Gap, Statistics};
 use \SDKRuntime\Attributes\{Format, NullableField, Pattern, Required};
 use \SDKRuntime\Models\DTO;
@@ -16,7 +13,7 @@ final class ApiSearchNewDevelopmentComparablesResponseV2 extends DTO
     #[Required, Pattern('^(?:[a-z0-9.+-]*)://(?:[^\\s:@/]+(?::[^\\s:@/]*)?@)?(?:(?:0|25[0-5]|2[0-4][0-9]|1[0-9]?[0-9]?|[1-9][0-9]?)(?:\\.(?:0|25[0-5]|2[0-4][0-9]|1[0-9]?[0-9]?|[1-9][0-9]?)){3}|\\[[0-9a-f:.]+\\]|([a-z¡-￿0-9](?:[a-z¡-￿0-9-]{0,61}[a-z¡-￿0-9])?(?:\\.(?!-)[a-z¡-￿0-9-]{1,63}(?<!-))*\\.(?!-)(?:[a-z¡-￿-]{2,63}|xn--[a-z0-9]{1,59})(?<!-)\\.?|localhost))(?::[0-9]{1,5})?(?:[/?#][^\\s]*)?\\z'), Format('uri'), NullableField]
     public ?string $casafari_link;
 
-    public ApiSearchNewDevelopmentComparablesResponseV2DvfResults $dvf_results;
+    public DvfResults $dvf_results;
 
     #[Required, NullableField]
     public ?EstimatedPrices $estimated_prices;
@@ -25,12 +22,12 @@ final class ApiSearchNewDevelopmentComparablesResponseV2 extends DTO
     public ?Gap $gap;
 
     #[Required]
-    public ApiSearchNewDevelopmentComparablesResponseV2Results $results;
+    public Results $results;
 
     #[Required, NullableField]
     public ?Statistics $statistics;
 
-    public ?ApiSearchNewDevelopmentComparablesResponseV2TransactionalData $transactional_data;
+    public ?TransactionalData $transactional_data;
 
     public ?int $valuation_id;
 }

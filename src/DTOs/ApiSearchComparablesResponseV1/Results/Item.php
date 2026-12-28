@@ -4,16 +4,16 @@ declare(strict_types=1);
 namespace CasafariSDK\DTOs\ApiSearchComparablesResponseV1\Results;
 
 use \stdClass;
-use \CasafariSDK\Collections\{
-    ApiSearchComparablesResponseV1ResultsItemLocationsStructure, ApiSearchComparablesResponseV1ResultsItemOperations,
-    Strings
-};
+use \CasafariSDK\Collections\Strings;
+use \CasafariSDK\Collections\ApiSearchComparablesResponseV1\Results\Item\{LocationsStructure, Operations};
 use \CasafariSDK\DTOs\ApiSearchComparablesResponseV1\Results\Item\{
     Coordinates, Features, Location, RentPriceLastChange, SalePriceLastChange
 };
-use \CasafariSDK\Enums\ApiSearchComparablesResponseV1\Results\{
-    ItemCondition, ItemRentPeriod, ItemRentStatus, ItemSaleStatus, ItemType, ItemTypeGroup
+use \CasafariSDK\Enums\{
+    ApiAlertDocumentsV1Condition, ApiAlertDocumentsV1RentPeriod, ApiAlertDocumentsV1RentStatus,
+    ApiAlertDocumentsV1SaleStatus, ApiAlertDocumentsV1Type
 };
+use \CasafariSDK\Enums\ApiSearchComparablesResponseV1\Results\ItemTypeGroup;
 use \SDKRuntime\Attributes\{Format, NullableField, Required, ResponseOnly};
 use \SDKRuntime\Models\DTO;
 
@@ -29,7 +29,7 @@ final class Item extends DTO
     public ?int $bedrooms;
 
     #[Required]
-    public ItemCondition $condition;
+    public ApiAlertDocumentsV1Condition $condition;
 
     #[Required]
     public int $construction_year;
@@ -79,10 +79,10 @@ final class Item extends DTO
     public Location $location;
 
     #[Required]
-    public ApiSearchComparablesResponseV1ResultsItemLocationsStructure $locations_structure;
+    public LocationsStructure $locations_structure;
 
     #[Required]
-    public ApiSearchComparablesResponseV1ResultsItemOperations $operations;
+    public Operations $operations;
 
     #[ResponseOnly]
     public Strings $pictures;
@@ -106,7 +106,7 @@ final class Item extends DTO
     public string $rent_currency;
 
     #[Required]
-    public ItemRentPeriod $rent_period;
+    public ApiAlertDocumentsV1RentPeriod $rent_period;
 
     #[Required]
     public int $rent_price;
@@ -124,7 +124,7 @@ final class Item extends DTO
     public float $rent_price_per_sqm_base;
 
     #[Required]
-    public ItemRentStatus $rent_status;
+    public ApiAlertDocumentsV1RentStatus $rent_status;
 
     #[ResponseOnly]
     public ?stdClass $rent_time_on_market;
@@ -157,7 +157,7 @@ final class Item extends DTO
     public float $sale_price_per_sqm_base;
 
     #[Required]
-    public ItemSaleStatus $sale_status;
+    public ApiAlertDocumentsV1SaleStatus $sale_status;
 
     #[ResponseOnly]
     public ?stdClass $sale_time_on_market;
@@ -187,7 +187,7 @@ final class Item extends DTO
     public float $total_sale_price_change;
 
     #[Required]
-    public ItemType $type;
+    public ApiAlertDocumentsV1Type $type;
 
     #[Required]
     public ItemTypeGroup $type_group;

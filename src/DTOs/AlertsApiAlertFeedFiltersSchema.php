@@ -3,24 +3,21 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs;
 
-use \CasafariSDK\Collections\{
-    AlertsApiAlertFeedFiltersSchemaAlertSubtypes, AlertsApiAlertFeedFiltersSchemaCharacteristics,
-    AlertsApiAlertFeedFiltersSchemaConditions, AlertsApiAlertFeedFiltersSchemaCustomLocations,
-    AlertsApiAlertFeedFiltersSchemaDirections, AlertsApiAlertFeedFiltersSchemaFloors,
-    AlertsApiAlertFeedFiltersSchemaStatuses, AlertsApiAlertFeedFiltersSchemaTypes, AlertsApiAlertFeedFiltersSchemaViews,
-    Integers, Strings
+use \CasafariSDK\Collections\{Integers, Strings};
+use \CasafariSDK\Collections\AlertsApiAlertFeedFiltersSchema\{
+    AlertSubtypes, Characteristics, Conditions, CustomLocations, Directions, Floors, Statuses, Types, Views
 };
 use \CasafariSDK\DTOs\AlertsApi\Ranges\{
     IntRangeSchema1, IntRangeSchema2, IntRangeSchema3, IntRangeSchema4, IntRangeSchema5, IntRangeSchema6,
     IntRangeSchema7
 };
 use \CasafariSDK\Enums\{AlertsApiOperationEnum, AlertsApiOrientationEnum};
-use \SDKRuntime\Attributes\{Items, NullableField, Required};
+use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
 final class AlertsApiAlertFeedFiltersSchema extends DTO
 {
-    public ?AlertsApiAlertFeedFiltersSchemaAlertSubtypes $alert_subtypes;
+    public ?AlertSubtypes $alert_subtypes;
 
     public ?bool $auction;
 
@@ -33,22 +30,22 @@ final class AlertsApiAlertFeedFiltersSchema extends DTO
     #[Required]
     public AlertsApiOperationEnum $business_type;
 
-    #[Items(min: 1), NullableField]
-    public ?AlertsApiAlertFeedFiltersSchemaCharacteristics $characteristics;
+    #[Length(min: 1), NullableField]
+    public ?Characteristics $characteristics;
 
-    #[Items(min: 1), NullableField]
-    public ?AlertsApiAlertFeedFiltersSchemaConditions $conditions;
+    #[Length(min: 1), NullableField]
+    public ?Conditions $conditions;
 
     public ?IntRangeSchema6 $construction_year_range;
 
-    #[Items(min: 1, max: 4), NullableField]
-    public ?AlertsApiAlertFeedFiltersSchemaCustomLocations $custom_locations;
+    #[Length(min: 1, max: 4), NullableField]
+    public ?CustomLocations $custom_locations;
 
-    #[Items(min: 1), NullableField]
-    public ?AlertsApiAlertFeedFiltersSchemaDirections $directions;
+    #[Length(min: 1), NullableField]
+    public ?Directions $directions;
 
-    #[Items(min: 1), NullableField]
-    public ?AlertsApiAlertFeedFiltersSchemaFloors $floors;
+    #[Length(min: 1), NullableField]
+    public ?Floors $floors;
 
     public ?bool $has_agency_name;
 
@@ -56,10 +53,10 @@ final class AlertsApiAlertFeedFiltersSchema extends DTO
 
     public ?bool $has_phone;
 
-    #[Items(min: 1, max: 100), NullableField]
+    #[Length(min: 1, max: 100), NullableField]
     public ?Integers $listing_ids;
 
-    #[Items(min: 1, max: 100), NullableField]
+    #[Length(min: 1, max: 100), NullableField]
     public ?Integers $location_ids;
 
     public ?bool $new_development;
@@ -74,17 +71,17 @@ final class AlertsApiAlertFeedFiltersSchema extends DTO
 
     public ?bool $private;
 
-    #[Items(min: 1, max: 100), NullableField]
+    #[Length(min: 1, max: 100), NullableField]
     public ?Strings $ref_numbers;
 
-    #[Items(min: 1), NullableField]
-    public ?AlertsApiAlertFeedFiltersSchemaStatuses $statuses;
+    #[Length(min: 1), NullableField]
+    public ?Statuses $statuses;
 
     public ?IntRangeSchema5 $total_area_range;
 
-    #[Items(min: 1), NullableField]
-    public ?AlertsApiAlertFeedFiltersSchemaTypes $types;
+    #[Length(min: 1), NullableField]
+    public ?Types $types;
 
-    #[Items(min: 1), NullableField]
-    public ?AlertsApiAlertFeedFiltersSchemaViews $views;
+    #[Length(min: 1), NullableField]
+    public ?Views $views;
 }

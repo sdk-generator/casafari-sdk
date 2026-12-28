@@ -3,16 +3,13 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs;
 
-use \CasafariSDK\Collections\{
-    MarketAnalyticsApiBedroomsDistributionRequestSchemaConditions,
-    MarketAnalyticsApiBedroomsDistributionRequestSchemaTypes
-};
+use \CasafariSDK\Collections\MarketAnalyticsApiBedroomsDistributionRequestSchema\{Conditions, Types};
 use \CasafariSDK\DTOs\MarketAnalyticsApi\Ranges\{
     IntRangeSchema10, IntRangeSchema12, IntRangeSchema13, IntRangeSchema14, IntRangeSchema15, IntRangeSchema16,
     IntRangeSchema8, IntRangeSchema9
 };
 use \CasafariSDK\Enums\MarketAnalyticsApiBusinessTypeEnum;
-use \SDKRuntime\Attributes\{Items, Required};
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class MarketAnalyticsApiBedroomsDistributionRequestSchema extends DTO
@@ -30,8 +27,8 @@ final class MarketAnalyticsApiBedroomsDistributionRequestSchema extends DTO
 
     public ?MarketAnalyticsApiCharacteristicsRequestSchema $characteristics;
 
-    #[Items(min: 1)]
-    public MarketAnalyticsApiBedroomsDistributionRequestSchemaConditions $conditions;
+    #[Length(min: 1)]
+    public Conditions $conditions;
 
     public ?IntRangeSchema15 $construction_year_range;
 
@@ -52,6 +49,6 @@ final class MarketAnalyticsApiBedroomsDistributionRequestSchema extends DTO
 
     public ?IntRangeSchema13 $total_area_range;
 
-    #[Required, Items(min: 1)]
-    public MarketAnalyticsApiBedroomsDistributionRequestSchemaTypes $types;
+    #[Required, Length(min: 1)]
+    public Types $types;
 }

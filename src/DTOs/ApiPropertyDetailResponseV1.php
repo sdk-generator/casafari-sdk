@@ -3,19 +3,18 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs;
 
-use \CasafariSDK\Collections\{
-    ApiPropertyDetailResponseV1History, ApiPropertyDetailResponseV1Listings,
-    ApiPropertyDetailResponseV1LocationsStructure, ApiPropertyDetailResponseV1Operations,
-    ApiPropertyDetailResponseV1RentPriceHistory, ApiPropertyDetailResponseV1RentStatusHistory,
-    ApiPropertyDetailResponseV1SalePriceHistory, ApiPropertyDetailResponseV1SaleStatusHistory, Integers, Strings
+use \CasafariSDK\Collections\{Integers, Strings};
+use \CasafariSDK\Collections\ApiPropertyDetailResponseV1\{
+    History, Listings, LocationsStructure, Operations, RentPriceHistory, RentStatusHistory, SalePriceHistory,
+    SaleStatusHistory
 };
 use \CasafariSDK\DTOs\ApiPropertyDetailResponseV1\{
     Coordinates, Features, Location, RentPriceLastChange, RentTimeOnMarket, RetailData, SalePriceLastChange,
     SaleTimeOnMarket
 };
 use \CasafariSDK\Enums\{
-    ApiPropertyDetailResponseV1Condition, ApiPropertyDetailResponseV1RentPeriod, ApiPropertyDetailResponseV1RentStatus,
-    ApiPropertyDetailResponseV1SaleStatus, ApiPropertyDetailResponseV1Type
+    ApiAlertDocumentsV1Condition, ApiAlertDocumentsV1RentPeriod, ApiAlertDocumentsV1RentStatus,
+    ApiAlertDocumentsV1SaleStatus, ApiAlertDocumentsV1Type
 };
 use \SDKRuntime\Attributes\{Format, NullableField, Required, ResponseOnly};
 use \SDKRuntime\Models\DTO;
@@ -41,7 +40,7 @@ final class ApiPropertyDetailResponseV1 extends DTO
     public string $changed_at;
 
     #[Required]
-    public ApiPropertyDetailResponseV1Condition $condition;
+    public ApiAlertDocumentsV1Condition $condition;
 
     #[Required]
     public int $construction_year;
@@ -70,7 +69,7 @@ final class ApiPropertyDetailResponseV1 extends DTO
     #[Required]
     public float $gross_yield;
 
-    public ApiPropertyDetailResponseV1History $history;
+    public History $history;
 
     #[Required]
     public bool $is_auction_property;
@@ -82,7 +81,7 @@ final class ApiPropertyDetailResponseV1 extends DTO
     public bool $is_private_property;
 
     #[Required]
-    public ApiPropertyDetailResponseV1Listings $listings;
+    public Listings $listings;
 
     #[Required]
     public int $living_area;
@@ -91,7 +90,7 @@ final class ApiPropertyDetailResponseV1 extends DTO
     public Location $location;
 
     #[Required]
-    public ApiPropertyDetailResponseV1LocationsStructure $locations_structure;
+    public LocationsStructure $locations_structure;
 
     #[Required, NullableField]
     public ?int $min_rent_area;
@@ -99,7 +98,7 @@ final class ApiPropertyDetailResponseV1 extends DTO
     public ?int $number_of_parkings;
 
     #[Required]
-    public ApiPropertyDetailResponseV1Operations $operations;
+    public Operations $operations;
 
     #[ResponseOnly]
     public Strings $pictures;
@@ -123,7 +122,7 @@ final class ApiPropertyDetailResponseV1 extends DTO
     public string $rent_currency;
 
     #[Required]
-    public ApiPropertyDetailResponseV1RentPeriod $rent_period;
+    public ApiAlertDocumentsV1RentPeriod $rent_period;
 
     #[Required]
     public int $rent_price;
@@ -131,7 +130,7 @@ final class ApiPropertyDetailResponseV1 extends DTO
     #[Required]
     public int $rent_price_base;
 
-    public ApiPropertyDetailResponseV1RentPriceHistory $rent_price_history;
+    public RentPriceHistory $rent_price_history;
 
     #[Required, NullableField]
     public ?RentPriceLastChange $rent_price_last_change;
@@ -143,9 +142,9 @@ final class ApiPropertyDetailResponseV1 extends DTO
     public float $rent_price_per_sqm_base;
 
     #[Required]
-    public ApiPropertyDetailResponseV1RentStatus $rent_status;
+    public ApiAlertDocumentsV1RentStatus $rent_status;
 
-    public ApiPropertyDetailResponseV1RentStatusHistory $rent_status_history;
+    public RentStatusHistory $rent_status_history;
 
     #[Required, NullableField]
     public ?RentTimeOnMarket $rent_time_on_market;
@@ -164,7 +163,7 @@ final class ApiPropertyDetailResponseV1 extends DTO
     #[Required]
     public int $sale_price_base;
 
-    public ApiPropertyDetailResponseV1SalePriceHistory $sale_price_history;
+    public SalePriceHistory $sale_price_history;
 
     #[Required, NullableField]
     public ?SalePriceLastChange $sale_price_last_change;
@@ -176,9 +175,9 @@ final class ApiPropertyDetailResponseV1 extends DTO
     public float $sale_price_per_sqm_base;
 
     #[Required]
-    public ApiPropertyDetailResponseV1SaleStatus $sale_status;
+    public ApiAlertDocumentsV1SaleStatus $sale_status;
 
-    public ApiPropertyDetailResponseV1SaleStatusHistory $sale_status_history;
+    public SaleStatusHistory $sale_status_history;
 
     #[Required, NullableField]
     public ?SaleTimeOnMarket $sale_time_on_market;
@@ -198,7 +197,7 @@ final class ApiPropertyDetailResponseV1 extends DTO
     public int $total_area;
 
     #[Required]
-    public ApiPropertyDetailResponseV1Type $type;
+    public ApiAlertDocumentsV1Type $type;
 
     #[Required]
     public string $type_group;

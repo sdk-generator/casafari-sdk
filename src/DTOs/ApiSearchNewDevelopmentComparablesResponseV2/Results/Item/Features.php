@@ -3,13 +3,12 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs\ApiSearchNewDevelopmentComparablesResponseV2\Results\Item;
 
-use \CasafariSDK\Collections\{
-    ApiSearchNewDevelopmentComparablesResponseV2ResultsItemFeaturesCharacteristics,
-    ApiSearchNewDevelopmentComparablesResponseV2ResultsItemFeaturesDirections,
-    ApiSearchNewDevelopmentComparablesResponseV2ResultsItemFeaturesViews
+use \CasafariSDK\Collections\ApiSearchNewDevelopmentComparablesResponseV2\Results\Item\Features\{
+    Characteristics, Directions, Views
 };
-use \CasafariSDK\Enums\ApiSearchNewDevelopmentComparablesResponseV2\Results\Item\{
-    FeaturesDirection, FeaturesFloor, FeaturesOrientation, FeaturesView
+use \CasafariSDK\Enums\{
+    ApiAlertsSearchFilterV1Direction, ApiAlertsSearchFilterV1Floor, ApiAlertsSearchFilterV1Orientation,
+    ApiAlertsSearchFilterV1View
 };
 use \SDKRuntime\Attributes\{NullableField, Required};
 use \SDKRuntime\Models\DTO;
@@ -17,23 +16,23 @@ use \SDKRuntime\Models\DTO;
 final class Features extends DTO
 {
     #[Required, NullableField]
-    public ?ApiSearchNewDevelopmentComparablesResponseV2ResultsItemFeaturesCharacteristics $characteristics;
+    public ?Characteristics $characteristics;
 
     #[Required, NullableField]
-    public ?FeaturesDirection $direction;
+    public ?ApiAlertsSearchFilterV1Direction $direction;
 
     #[Required, NullableField]
-    public ?ApiSearchNewDevelopmentComparablesResponseV2ResultsItemFeaturesDirections $directions;
+    public ?Directions $directions;
 
     #[Required, NullableField]
-    public ?FeaturesFloor $floor;
+    public ?ApiAlertsSearchFilterV1Floor $floor;
 
     #[Required, NullableField]
-    public ?FeaturesOrientation $orientation;
+    public ?ApiAlertsSearchFilterV1Orientation $orientation;
 
     #[Required, NullableField]
-    public ?FeaturesView $view;
+    public ?ApiAlertsSearchFilterV1View $view;
 
     #[Required, NullableField]
-    public ?ApiSearchNewDevelopmentComparablesResponseV2ResultsItemFeaturesViews $views;
+    public ?Views $views;
 }

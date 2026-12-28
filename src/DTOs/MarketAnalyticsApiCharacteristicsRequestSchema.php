@@ -3,14 +3,12 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs;
 
-use \CasafariSDK\Collections\{
-    MarketAnalyticsApiCharacteristicsRequestSchemaExclude, MarketAnalyticsApiCharacteristicsRequestSchemaMustHave
-};
+use \CasafariSDK\Collections\MarketAnalyticsApiCharacteristicsRequestSchema\{Exclude, MustHave};
 use \SDKRuntime\Models\DTO;
 
 final class MarketAnalyticsApiCharacteristicsRequestSchema extends DTO
 {
-    public MarketAnalyticsApiCharacteristicsRequestSchemaExclude $exclude;
+    public Exclude $exclude;
 
-    public MarketAnalyticsApiCharacteristicsRequestSchemaMustHave $must_have;
+    public MustHave $must_have;
 }

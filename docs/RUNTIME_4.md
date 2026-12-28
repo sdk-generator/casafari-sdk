@@ -10,14 +10,26 @@ use \CasafariSDK\DTOs\ApiTypesV1;
 
 This branch is a preview. The [generated API classes](../src/Api) expose the 46 contract operations as static methods. Use the [behavior tests](../Tests/BehaviorTest.php) to try the client with simulated responses.
 
-## Enum example
+## Extra response fields
 
-For [`Filter`](../src/DTOs/ApiAlertsFeedV1/Filter.php), check that `view` is set before comparing it with [`FilterView`](../src/Enums/ApiAlertsFeedV1/FilterView.php). The following Runtime 4 example uses the wire value `city`.
+With the matching runtime preview, new JSON fields on a DTO are editable and included in `payload()`. For example, if the server adds a field to a type, you can read it before regenerating the SDK.
 
 ```php
-use \CasafariSDK\Enums\ApiAlertsFeedV1\FilterView;
+$type = $types[0];
+if (property_exists($type, 'added_by_the_server')) {
+    $value = $type->added_by_the_server;
+    unset($type->added_by_the_server); // Leave it out of the next payload.
+}
+```
 
-$matches = isset($record->view) && $record->view === FilterView::City;
+## Enum example
+
+For [`Filter`](../src/DTOs/ApiAlertsFeedV1/Filter.php), check that `view` is set before comparing it with [`ApiAlertsSearchFilterV1View`](../src/Enums/ApiAlertsSearchFilterV1View.php). The following Runtime 4 example uses the wire value `city`.
+
+```php
+use \CasafariSDK\Enums\ApiAlertsSearchFilterV1View;
+
+$matches = isset($record->view) && $record->view === ApiAlertsSearchFilterV1View::City;
 ```
 
 ## Connect once or choose a connector per call
@@ -25,9 +37,10 @@ $matches = isset($record->view) && $record->view === FilterView::City;
 Set `CASAFARI_ACCESS_TOKEN` in your environment. The first call uses the SDK's default connector. The second explicitly selects a connector for that call only.
 
 ```php
-use \CasafariSDK\Api\{ApiV1ReferencesLocationsByCoordinatesApi, ApiV1ReferencesTypesApi};
+use \CasafariSDK\Api\Api\V1\References\TypesApi;
+use \CasafariSDK\Api\Api\V1\References\Locations\ByCoordinatesApi;
 use \CasafariSDK\CasafariSDK;
-use \CasafariSDK\Query\ApiGetV1ReferencesLocationsByCoordinatesQuery;
+use \CasafariSDK\Query\Api\V1\References\Locations\ByCoordinates\Get as CoordinatesQuery;
 use \SDKClient\Authentication\{Bearer, Security};
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\Headers;
@@ -41,13 +54,13 @@ $connector = new Connector(
 );
 CasafariSDK::connect($connector);
 
-$types = ApiV1ReferencesTypesApi::get();
+$types = TypesApi::get();
 
-$query = new ApiGetV1ReferencesLocationsByCoordinatesQuery([
+$query = new CoordinatesQuery([
     'latitude' => 41.3874,
     'longitude' => 2.1686,
 ]);
-$location = ApiV1ReferencesLocationsByCoordinatesApi::get($query, connector: $connector);
+$location = ByCoordinatesApi::get($query, connector: $connector);
 ```
 
 Keep separate connectors for different accounts. Supply `connector:` on each call when requests can overlap. Generated operations require `http_errors: true`. Catch `SDKRuntime\ApiException` to inspect the PSR-7 response via `$error->response` and the decoded error via `$error->error`.

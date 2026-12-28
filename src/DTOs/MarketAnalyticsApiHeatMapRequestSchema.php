@@ -3,15 +3,13 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs;
 
-use \CasafariSDK\Collections\{
-    MarketAnalyticsApiHeatMapRequestSchemaConditions, MarketAnalyticsApiHeatMapRequestSchemaTypes
-};
+use \CasafariSDK\Collections\MarketAnalyticsApiHeatMapRequestSchema\{Conditions, Types};
 use \CasafariSDK\DTOs\MarketAnalyticsApi\Ranges\{
     DateRangeSchema3, IntRangeSchema10, IntRangeSchema11, IntRangeSchema12, IntRangeSchema13, IntRangeSchema14,
     IntRangeSchema15, IntRangeSchema8, IntRangeSchema9
 };
 use \CasafariSDK\Enums\{MarketAnalyticsApiBusinessTypeEnum, MarketAnalyticsApiDataPointEnum};
-use \SDKRuntime\Attributes\{Items, Range, Required};
+use \SDKRuntime\Attributes\{Length, Range, Required};
 use \SDKRuntime\Models\DTO;
 
 final class MarketAnalyticsApiHeatMapRequestSchema extends DTO
@@ -29,8 +27,8 @@ final class MarketAnalyticsApiHeatMapRequestSchema extends DTO
 
     public ?MarketAnalyticsApiCharacteristicsRequestSchema $characteristics;
 
-    #[Items(min: 1)]
-    public MarketAnalyticsApiHeatMapRequestSchemaConditions $conditions;
+    #[Length(min: 1)]
+    public Conditions $conditions;
 
     public ?IntRangeSchema15 $construction_year_range;
 
@@ -57,6 +55,6 @@ final class MarketAnalyticsApiHeatMapRequestSchema extends DTO
 
     public ?IntRangeSchema13 $total_area_range;
 
-    #[Required, Items(min: 1)]
-    public MarketAnalyticsApiHeatMapRequestSchemaTypes $types;
+    #[Required, Length(min: 1)]
+    public Types $types;
 }

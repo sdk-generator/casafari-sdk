@@ -3,17 +3,14 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs\ApiSearchComparablesRequestV1;
 
-use \CasafariSDK\Collections\{
-    ApiSearchComparablesRequestV1CharacteristicsExclude, ApiSearchComparablesRequestV1CharacteristicsMustHave,
-    ApiSearchComparablesRequestV1CharacteristicsNiceToHave
-};
+use \CasafariSDK\Collections\ApiSearchComparablesRequestV1\Characteristics\{Exclude, MustHave, NiceToHave};
 use \SDKRuntime\Models\DTO;
 
 final class Characteristics extends DTO
 {
-    public ApiSearchComparablesRequestV1CharacteristicsExclude $exclude;
+    public Exclude $exclude;
 
-    public ApiSearchComparablesRequestV1CharacteristicsMustHave $must_have;
+    public MustHave $must_have;
 
-    public ApiSearchComparablesRequestV1CharacteristicsNiceToHave $nice_to_have;
+    public NiceToHave $nice_to_have;
 }

@@ -3,17 +3,16 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs;
 
-use \CasafariSDK\Collections\{
-    ApiAlertsSearchFilterV1AlertSubtypes, ApiAlertsSearchFilterV1Characteristics, ApiAlertsSearchFilterV1Conditions,
-    ApiAlertsSearchFilterV1CustomLocation, ApiAlertsSearchFilterV1CustomLocations, ApiAlertsSearchFilterV1Directions,
-    ApiAlertsSearchFilterV1Floors, ApiAlertsSearchFilterV1Statuses, ApiAlertsSearchFilterV1Types,
-    ApiAlertsSearchFilterV1Views, Integers, Strings
+use \CasafariSDK\Collections\{Integers, Strings};
+use \CasafariSDK\Collections\ApiAlertsSearchFilterV1\{
+    AlertSubtypes, Characteristics, Conditions, CustomLocation, CustomLocations, Directions, Floors, Statuses, Types,
+    Views
 };
 use \CasafariSDK\Enums\{
     ApiAlertsSearchFilterV1Direction, ApiAlertsSearchFilterV1Floor, ApiAlertsSearchFilterV1Operation,
     ApiAlertsSearchFilterV1Orientation, ApiAlertsSearchFilterV1View
 };
-use \SDKRuntime\Attributes\{Format, Items, Range, Required};
+use \SDKRuntime\Attributes\{Format, Length, Range, Required};
 use \SDKRuntime\Models\DTO;
 
 final class ApiAlertsSearchFilterV1 extends DTO
@@ -24,7 +23,7 @@ final class ApiAlertsSearchFilterV1 extends DTO
     #[Format('date')]
     public string $alert_date_to;
 
-    public ApiAlertsSearchFilterV1AlertSubtypes $alert_subtypes;
+    public AlertSubtypes $alert_subtypes;
 
     public bool $auction;
 
@@ -42,9 +41,9 @@ final class ApiAlertsSearchFilterV1 extends DTO
     #[Range(min: 0.0, max: 15000.0)]
     public int $bedrooms_to;
 
-    public ApiAlertsSearchFilterV1Characteristics $characteristics;
+    public Characteristics $characteristics;
 
-    public ApiAlertsSearchFilterV1Conditions $conditions;
+    public Conditions $conditions;
 
     #[Range(min: 1.0, max: 3000.0)]
     public int $construction_year_from;
@@ -64,21 +63,21 @@ final class ApiAlertsSearchFilterV1 extends DTO
     #[Format('date-time')]
     public string $created_at_with_photos_to;
 
-    #[Items(min: 4)]
-    public ApiAlertsSearchFilterV1CustomLocation $custom_location;
+    #[Length(min: 4)]
+    public CustomLocation $custom_location;
 
-    #[Items(max: 4)]
-    public ApiAlertsSearchFilterV1CustomLocations $custom_locations;
+    #[Length(max: 4)]
+    public CustomLocations $custom_locations;
 
     public ApiAlertsSearchFilterV1Direction $direction;
 
-    public ApiAlertsSearchFilterV1Directions $directions;
+    public Directions $directions;
 
     public bool $exclusive;
 
     public ApiAlertsSearchFilterV1Floor $floor;
 
-    public ApiAlertsSearchFilterV1Floors $floors;
+    public Floors $floors;
 
     public bool $has_agency_name;
 
@@ -88,10 +87,10 @@ final class ApiAlertsSearchFilterV1 extends DTO
 
     public Strings $listing_agents;
 
-    #[Items(max: 100)]
+    #[Length(max: 100)]
     public Integers $listing_ids;
 
-    #[Items(max: 100)]
+    #[Length(max: 100)]
     public Integers $location_ids;
 
     public bool $new_development;
@@ -121,12 +120,12 @@ final class ApiAlertsSearchFilterV1 extends DTO
 
     public bool $private;
 
-    #[Items(max: 100)]
+    #[Length(max: 100)]
     public Integers $property_ids;
 
     public Strings $ref_numbers;
 
-    public ApiAlertsSearchFilterV1Statuses $statuses;
+    public Statuses $statuses;
 
     #[Range(min: 1.0, max: 10000000.0)]
     public int $total_area_from;
@@ -134,11 +133,11 @@ final class ApiAlertsSearchFilterV1 extends DTO
     #[Range(min: 1.0, max: 10000000.0)]
     public int $total_area_to;
 
-    public ApiAlertsSearchFilterV1Types $types;
+    public Types $types;
 
     public ApiAlertsSearchFilterV1View $view;
 
-    public ApiAlertsSearchFilterV1Views $views;
+    public Views $views;
 
     public Strings $with_agencies;
 

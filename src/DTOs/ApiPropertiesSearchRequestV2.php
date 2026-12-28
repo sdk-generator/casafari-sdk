@@ -3,19 +3,16 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs;
 
-use \CasafariSDK\Collections\{
-    ApiPropertiesSearchRequestV2Conditions, ApiPropertiesSearchRequestV2Directions,
-    ApiPropertiesSearchRequestV2EnergyCertificates, ApiPropertiesSearchRequestV2EnergyRatings,
-    ApiPropertiesSearchRequestV2Floors, ApiPropertiesSearchRequestV2PropertyTypes,
-    ApiPropertiesSearchRequestV2SearchOperations, ApiPropertiesSearchRequestV2Types, ApiPropertiesSearchRequestV2Views,
-    Integers, Strings
+use \CasafariSDK\Collections\{Integers, Strings};
+use \CasafariSDK\Collections\ApiPropertiesSearchRequestV2\{
+    Conditions, Directions, EnergyCertificates, EnergyRatings, Floors, PropertyTypes, SearchOperations, Types, Views
 };
 use \CasafariSDK\DTOs\ApiPropertiesSearchRequestV2\{Characteristics, CustomLocationBoundary};
 use \CasafariSDK\Enums\{
-    ApiPropertiesSearchRequestV2Direction, ApiPropertiesSearchRequestV2EnergyCertificate,
-    ApiPropertiesSearchRequestV2Floor, ApiPropertiesSearchRequestV2Orientation, ApiPropertiesSearchRequestV2View
+    ApiAlertsSearchFilterV1Direction, ApiAlertsSearchFilterV1Floor, ApiAlertsSearchFilterV1Orientation,
+    ApiAlertsSearchFilterV1View, ApiComparablesPricesRequestV1EnergyCertificate
 };
-use \SDKRuntime\Attributes\{Format, Items, Range, Required};
+use \SDKRuntime\Attributes\{Format, Length, Range, Required};
 use \SDKRuntime\Models\DTO;
 
 final class ApiPropertiesSearchRequestV2 extends DTO
@@ -40,7 +37,7 @@ final class ApiPropertiesSearchRequestV2 extends DTO
 
     public Characteristics $characteristics;
 
-    public ApiPropertiesSearchRequestV2Conditions $conditions;
+    public Conditions $conditions;
 
     #[Range(min: 1.0, max: 3000.0)]
     public int $construction_year_from;
@@ -62,23 +59,23 @@ final class ApiPropertiesSearchRequestV2 extends DTO
     #[Range(min: 1.0, max: 10000.0)]
     public int $days_on_market_to;
 
-    public ApiPropertiesSearchRequestV2Direction $direction;
+    public ApiAlertsSearchFilterV1Direction $direction;
 
-    public ApiPropertiesSearchRequestV2Directions $directions;
+    public Directions $directions;
 
-    public ApiPropertiesSearchRequestV2EnergyCertificate $energy_certificate;
+    public ApiComparablesPricesRequestV1EnergyCertificate $energy_certificate;
 
-    public ApiPropertiesSearchRequestV2EnergyCertificates $energy_certificates;
+    public EnergyCertificates $energy_certificates;
 
-    public ApiPropertiesSearchRequestV2EnergyRatings $energy_ratings;
+    public EnergyRatings $energy_ratings;
 
     public bool $exclusive;
 
-    public ApiPropertiesSearchRequestV2Floor $floor;
+    public ApiAlertsSearchFilterV1Floor $floor;
 
     public Integers $floor_numbers;
 
-    public ApiPropertiesSearchRequestV2Floors $floors;
+    public Floors $floors;
 
     #[Range(min: 1.0, max: 20.0)]
     public float $gross_yield_from;
@@ -94,7 +91,7 @@ final class ApiPropertiesSearchRequestV2 extends DTO
     #[Range(min: 1.0, max: 10000000.0)]
     public int $living_area_to;
 
-    #[Items(max: 100)]
+    #[Length(max: 100)]
     public Integers $location_ids;
 
     #[Range(min: 1.0, max: 15000.0)]
@@ -103,7 +100,7 @@ final class ApiPropertiesSearchRequestV2 extends DTO
     #[Range(min: 1.0, max: 15000.0)]
     public int $number_of_parkings_to;
 
-    public ApiPropertiesSearchRequestV2Orientation $orientation;
+    public ApiAlertsSearchFilterV1Orientation $orientation;
 
     #[Range(min: 1.0, max: 10000000.0)]
     public int $plot_area_from;
@@ -131,7 +128,7 @@ final class ApiPropertiesSearchRequestV2 extends DTO
     #[Format('date')]
     public string $property_date_to;
 
-    public ApiPropertiesSearchRequestV2PropertyTypes $property_types;
+    public PropertyTypes $property_types;
 
     public Strings $ref_numbers;
 
@@ -142,7 +139,7 @@ final class ApiPropertiesSearchRequestV2 extends DTO
     public int $rooms_to;
 
     #[Required]
-    public ApiPropertiesSearchRequestV2SearchOperations $search_operations;
+    public SearchOperations $search_operations;
 
     #[Range(min: 1.0, max: 10000000.0)]
     public int $total_area_from;
@@ -150,7 +147,7 @@ final class ApiPropertiesSearchRequestV2 extends DTO
     #[Range(min: 1.0, max: 10000000.0)]
     public int $total_area_to;
 
-    public ApiPropertiesSearchRequestV2Types $types;
+    public Types $types;
 
     #[Format('date-time')]
     public string $updated_date_from;
@@ -158,9 +155,9 @@ final class ApiPropertiesSearchRequestV2 extends DTO
     #[Format('date-time')]
     public string $updated_date_to;
 
-    public ApiPropertiesSearchRequestV2View $view;
+    public ApiAlertsSearchFilterV1View $view;
 
-    public ApiPropertiesSearchRequestV2Views $views;
+    public Views $views;
 
     public Strings $with_agencies;
 

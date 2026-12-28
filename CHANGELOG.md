@@ -2,9 +2,10 @@
 
 ## Unreleased
 
-- Name inline enums after their parent and field in the Runtime 4 preview. Check [enum imports](docs/RUNTIME_4.md#enum-example) when upgrading.
+- Verify that [new JSON fields](docs/RUNTIME_4.md#extra-response-fields) on a response remain editable and appear in the next payload with the matching runtime preview.
+
+- Reuse matching inline enums and parameter groups in the Runtime 4 preview. Check [enum imports](docs/RUNTIME_4.md#enum-example) when upgrading.
 - Update [DTO imports](docs/RUNTIME_4.md#dto-imports) for the Runtime 4 preview. Named types follow the schema and inline types follow the route.
-- Use `View` for `ApiAlertsFeedV1Filter::$view`. The wire values are unchanged.
 - Migrate the 46 contract operations to Runtime 4 and SDK Client. Use a shared connector or select one per call. See [the migration guide](docs/RUNTIME_4.md).
 - Check authentication, typed responses, errors, request validation and contract coverage using simulated HTTP and the saved OpenAPI document.
 - Register the logger as a request callback and status hook. Exclude query strings, headers and bodies from output.

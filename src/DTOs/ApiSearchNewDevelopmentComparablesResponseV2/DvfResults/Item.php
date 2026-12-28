@@ -3,11 +3,11 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs\ApiSearchNewDevelopmentComparablesResponseV2\DvfResults;
 
-use \CasafariSDK\Collections\{ApiSearchNewDevelopmentComparablesResponseV2DvfResultsItemLocationsStructure, Strings};
+use \CasafariSDK\Collections\Strings;
+use \CasafariSDK\Collections\ApiSearchNewDevelopmentComparablesResponseV2\DvfResults\Item\LocationsStructure;
 use \CasafariSDK\DTOs\ApiSearchNewDevelopmentComparablesResponseV2\DvfResults\Item\{Coordinates, Location};
-use \CasafariSDK\Enums\ApiSearchNewDevelopmentComparablesResponseV2\DvfResults\{
-    ItemSaleStatus, ItemType, ItemTypeGroup
-};
+use \CasafariSDK\Enums\{ApiAlertDocumentsV1SaleStatus, ApiAlertDocumentsV1Type};
+use \CasafariSDK\Enums\ApiSearchComparablesResponseV1\Results\ItemTypeGroup;
 use \SDKRuntime\Attributes\{NullableField, Required, ResponseOnly};
 use \SDKRuntime\Models\DTO;
 
@@ -32,7 +32,7 @@ final class Item extends DTO
     public Location $location;
 
     #[Required]
-    public ApiSearchNewDevelopmentComparablesResponseV2DvfResultsItemLocationsStructure $locations_structure;
+    public LocationsStructure $locations_structure;
 
     #[Required]
     public int $plot_area;
@@ -50,7 +50,7 @@ final class Item extends DTO
 
     public float $sale_price_psqm_base;
 
-    public ItemSaleStatus $sale_status;
+    public ApiAlertDocumentsV1SaleStatus $sale_status;
 
     #[ResponseOnly]
     public ?string $sold_at;
@@ -62,7 +62,7 @@ final class Item extends DTO
     public int $total_area;
 
     #[Required]
-    public ItemType $type;
+    public ApiAlertDocumentsV1Type $type;
 
     #[Required]
     public ItemTypeGroup $type_group;

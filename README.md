@@ -14,19 +14,19 @@ collections. Regenerate `src/` from the saved contract.
 
 ## Runtime 4 preview
 
-Import [`ApiTypesV1`](docs/RUNTIME_4.md#dto-imports) from `CasafariSDK\DTOs`.
+Import [`ApiTypesV1`](docs/RUNTIME_4.md#dto-imports) from `CasafariSDK\DTOs`. Check [extra response fields](docs/RUNTIME_4.md#extra-response-fields) before reusing a DTO in a request.
 
-Use [`FilterView`](docs/RUNTIME_4.md#enum-example) for `ApiAlertsFeedV1\Filter::$view`.
+Use [`ApiAlertsSearchFilterV1View`](docs/RUNTIME_4.md#enum-example) for `ApiAlertsFeedV1\Filter::$view`.
 
 This branch uses [static resource methods](src/Api) and a connector. See [the migration guide](docs/RUNTIME_4.md) for authentication and setup. With a configured connector, fetch the available reference types in one call.
 
 ```php
-use \CasafariSDK\Api\ApiV1ReferencesTypesApi;
+use \CasafariSDK\Api\Api\V1\References\TypesApi;
 
-$types = ApiV1ReferencesTypesApi::get(connector: $connector);
+$types = TypesApi::get(connector: $connector);
 ```
 
-PHP checks native property types on assignment. Schema rules run before the request is sent. The [tests](Tests/BehaviorTest.php) use simulated HTTP responses.
+PHP checks native property types on assignment. The runtime validates request fields before sending them. The [tests](Tests/BehaviorTest.php) use simulated HTTP responses.
 
 ## Published 0.11.0 on Runtime 3
 

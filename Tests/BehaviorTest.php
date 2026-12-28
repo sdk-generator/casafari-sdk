@@ -3,11 +3,13 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Tests;
 
-use \CasafariSDK\Api\{ApiV1ReferencesLocationsByCoordinatesApi, ApiV1ReferencesTypesApi, LoginApi};
+use \CasafariSDK\Api\LoginApi;
+use \CasafariSDK\Api\Api\V1\References\TypesApi;
+use \CasafariSDK\Api\Api\V1\References\Locations\ByCoordinatesApi;
 use \CasafariSDK\CasafariSDK;
 use \CasafariSDK\DTOs\{ApiReferenceLocationV1, ApiTypesV1, UserManagementLoginRequestSchema};
 use \CasafariSDK\Middlewares\{EchoMiddleware, LogMiddleware};
-use \CasafariSDK\Query\ApiGetV1ReferencesLocationsByCoordinatesQuery;
+use \CasafariSDK\Query\Api\V1\References\Locations\ByCoordinates\Get as CoordinatesQuery;
 use \GuzzleHttp\Psr7\Response;
 use \InvalidArgumentException;
 use \PHPUnit\Framework\TestCase;
@@ -60,7 +62,7 @@ final class BehaviorTest extends TestCase
 
     public function testACallGoesToTheProductionServerWithTheBearerTokenAndComesBackTyped(): void
     {
-        $types = ApiV1ReferencesTypesApi::get($this->connector());
+        $types = TypesApi::get($this->connector());
 
         $request = $this->requests[0];
         self::assertSame('GET', $request->getMethod());
@@ -74,7 +76,7 @@ final class BehaviorTest extends TestCase
     public function testTheStaticFacadeUsesTheConfiguredClient(): void
     {
         CasafariSDK::connect($this->connector());
-        $types = ApiV1ReferencesTypesApi::get();
+        $types = TypesApi::get();
         self::assertCount(1, $this->requests);
         self::assertCount(1, $types);
     }
@@ -89,7 +91,7 @@ final class BehaviorTest extends TestCase
             transport: $this->transport('{"access_token":"OAUTH_TOKEN","token_type":"Bearer","expires_in":1800}'),
         );
         $security = new Security(['OAuth2ClientCredentials' => new Bearer($oauth)]);
-        ApiV1ReferencesTypesApi::get($this->connector(security: $security));
+        TypesApi::get($this->connector(security: $security));
 
         self::assertCount(2, $this->requests);
         [$token, $call] = $this->requests;
@@ -105,7 +107,7 @@ final class BehaviorTest extends TestCase
     {
         $connector = $this->connector(security: null);
         try {
-            ApiV1ReferencesTypesApi::get($connector);
+            TypesApi::get($connector);
             self::fail('A call that needs credentials must not be sent without them.');
         } catch (InvalidArgumentException) {
             self::assertSame([], $this->requests);
@@ -134,8 +136,8 @@ final class BehaviorTest extends TestCase
     public function testQueryParametersAreSerializedAndCheckedBeforeSending(): void
     {
         $connector = $this->connector('{"administrative_level":"city","location_id":7,"locations_structure":[],"name":"Barcelona","parent_id":3}');
-        $params = new ApiGetV1ReferencesLocationsByCoordinatesQuery(['latitude' => 41.3874, 'longitude' => 2.1686]);
-        $location = ApiV1ReferencesLocationsByCoordinatesApi::get($params, $connector);
+        $params = new CoordinatesQuery(['latitude' => 41.3874, 'longitude' => 2.1686]);
+        $location = ByCoordinatesApi::get($params, $connector);
 
         parse_str($this->requests[0]->getUri()->getQuery(), $query);
         self::assertSame(['latitude' => '41.3874', 'longitude' => '2.1686'], $query);
@@ -144,7 +146,7 @@ final class BehaviorTest extends TestCase
 
         $params->latitude = 91.0;
         try {
-            ApiV1ReferencesLocationsByCoordinatesApi::get($params, $connector);
+            ByCoordinatesApi::get($params, $connector);
             self::fail('A latitude outside -90..90 must be refused before transport.');
         } catch (ValidationException $error) {
             self::assertSame('latitude', $error->field);
@@ -156,7 +158,7 @@ final class BehaviorTest extends TestCase
     public function testAnHttpErrorIsAnApiExceptionWithTheRawResponse(): void
     {
         try {
-            ApiV1ReferencesTypesApi::get($this->connector('{"detail":"Unauthorized"}', 401));
+            TypesApi::get($this->connector('{"detail":"Unauthorized"}', 401));
             self::fail('A 401 must throw.');
         } catch (ApiException $error) {
             self::assertSame(401, $error->getCode());
@@ -165,17 +167,19 @@ final class BehaviorTest extends TestCase
         }
     }
 
-    public function testAnUnknownFieldInAnAnswerIsIgnored(): void
+    public function testAnUnknownResponseFieldIsEditableAndIncludedInThePayload(): void
     {
         $connector = $this->connector('[{"types":[],"types_with_countries":[],"added_by_the_server":1}]');
-        $types = ApiV1ReferencesTypesApi::get($connector);
+        $types = TypesApi::get($connector);
         self::assertCount(1, $types);
-        self::assertFalse(property_exists($types[0], 'added_by_the_server'));
+        self::assertSame(1, $types[0]->added_by_the_server);
+        $types[0]->added_by_the_server = 2;
+        self::assertSame(2, $types[0]->payload()->added_by_the_server);
     }
 
     public function testAMissingResponseFieldIsCheckedOnlyWhenBuildingAnOutgoingPayload(): void
     {
-        $types = ApiV1ReferencesTypesApi::get($this->connector('[{"types":[]}]'));
+        $types = TypesApi::get($this->connector('[{"types":[]}]'));
         self::assertCount(1, $types);
         self::assertFalse(isset($types[0]->types_with_countries));
 
@@ -188,7 +192,7 @@ final class BehaviorTest extends TestCase
     {
         $body = '{"types":[]}';
         try {
-            ApiV1ReferencesTypesApi::get($this->connector($body));
+            TypesApi::get($this->connector($body));
             self::fail('A JSON object cannot be decoded into a typed list.');
         } catch (ApiException $error) {
             self::assertSame(200, $error->getCode());
@@ -200,7 +204,7 @@ final class BehaviorTest extends TestCase
     public function testMiddlewaresSeeRequestsAndResponses(): void
     {
         $this->expectOutputString('>>> Request: GET https://api.casafari.com/api/v1/references/types' . PHP_EOL . '<<< Response: 200' . PHP_EOL);
-        ApiV1ReferencesTypesApi::get($this->connector(logger: new EchoMiddleware()));
+        TypesApi::get($this->connector(logger: new EchoMiddleware()));
     }
 
     public function testLogMiddlewareWritesToTheErrorLogWithoutTheToken(): void
@@ -208,7 +212,7 @@ final class BehaviorTest extends TestCase
         $file = tempnam(sys_get_temp_dir(), 'casafari-log');
         $previous = ini_set('error_log', $file);
         try {
-            ApiV1ReferencesTypesApi::get($this->connector(logger: new LogMiddleware()));
+            TypesApi::get($this->connector(logger: new LogMiddleware()));
             $log = (string) file_get_contents($file);
         } finally {
             ini_set('error_log', $previous === false ? '' : $previous);

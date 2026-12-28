@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs;
 
-use \CasafariSDK\Collections\{ApiAlertDocumentsV1LocationsStructure, ApiAlertDocumentsV1Operations, Strings};
+use \CasafariSDK\Collections\Strings;
+use \CasafariSDK\Collections\ApiAlertDocumentsV1\{LocationsStructure, Operations};
 use \CasafariSDK\DTOs\ApiAlertDocumentsV1\{ContactsInfo, Coordinates, Features, Location};
 use \CasafariSDK\Enums\{
     ApiAlertDocumentsV1AlertSubtype, ApiAlertDocumentsV1AlertType, ApiAlertDocumentsV1Condition,
@@ -120,7 +121,7 @@ final class ApiAlertDocumentsV1 extends DTO
     public Location $location;
 
     #[Required]
-    public ApiAlertDocumentsV1LocationsStructure $locations_structure;
+    public LocationsStructure $locations_structure;
 
     #[Required]
     public string $new_value;
@@ -129,7 +130,7 @@ final class ApiAlertDocumentsV1 extends DTO
     public string $old_value;
 
     #[Required]
-    public ApiAlertDocumentsV1Operations $operations;
+    public Operations $operations;
 
     #[ResponseOnly]
     public Strings $pictures;

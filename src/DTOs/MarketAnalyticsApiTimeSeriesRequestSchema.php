@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs;
 
-use \CasafariSDK\Collections\{
-    MarketAnalyticsApiTimeSeriesRequestSchemaConditions, MarketAnalyticsApiTimeSeriesRequestSchemaTypes
-};
+use \CasafariSDK\Collections\MarketAnalyticsApiTimeSeriesRequestSchema\{Conditions, Types};
 use \CasafariSDK\DTOs\MarketAnalyticsApi\Ranges\{
     DateRangeSchema2, IntRangeSchema10, IntRangeSchema11, IntRangeSchema12, IntRangeSchema13, IntRangeSchema14,
     IntRangeSchema15, IntRangeSchema8, IntRangeSchema9
@@ -13,7 +11,7 @@ use \CasafariSDK\DTOs\MarketAnalyticsApi\Ranges\{
 use \CasafariSDK\Enums\{
     MarketAnalyticsApiBusinessTypeEnum, MarketAnalyticsApiDataPointEnum, MarketAnalyticsApiDataPointIntervalEnum
 };
-use \SDKRuntime\Attributes\{Items, Required};
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class MarketAnalyticsApiTimeSeriesRequestSchema extends DTO
@@ -31,8 +29,8 @@ final class MarketAnalyticsApiTimeSeriesRequestSchema extends DTO
 
     public ?MarketAnalyticsApiCharacteristicsRequestSchema $characteristics;
 
-    #[Items(min: 1)]
-    public MarketAnalyticsApiTimeSeriesRequestSchemaConditions $conditions;
+    #[Length(min: 1)]
+    public Conditions $conditions;
 
     public ?IntRangeSchema15 $construction_year_range;
 
@@ -62,6 +60,6 @@ final class MarketAnalyticsApiTimeSeriesRequestSchema extends DTO
 
     public ?IntRangeSchema13 $total_area_range;
 
-    #[Required, Items(min: 1)]
-    public MarketAnalyticsApiTimeSeriesRequestSchemaTypes $types;
+    #[Required, Length(min: 1)]
+    public Types $types;
 }

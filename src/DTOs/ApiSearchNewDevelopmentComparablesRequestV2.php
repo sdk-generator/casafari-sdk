@@ -3,13 +3,12 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs;
 
-use \CasafariSDK\Collections\{
-    ApiSearchNewDevelopmentComparablesRequestV2ComparablesTypes, ApiSearchNewDevelopmentComparablesRequestV2Directions,
-    ApiSearchNewDevelopmentComparablesRequestV2EnergyRatings, ApiSearchNewDevelopmentComparablesRequestV2Floors,
-    ApiSearchNewDevelopmentComparablesRequestV2Views, Integers, Strings
+use \CasafariSDK\Collections\{Integers, Strings};
+use \CasafariSDK\Collections\ApiSearchNewDevelopmentComparablesRequestV2\{
+    ComparablesTypes, Directions, EnergyRatings, Floors, Views
 };
 use \CasafariSDK\DTOs\ApiSearchNewDevelopmentComparablesRequestV2\{Characteristics, LocationBoundary};
-use \CasafariSDK\Enums\ApiSearchNewDevelopmentComparablesRequestV2Orientation;
+use \CasafariSDK\Enums\ApiAlertsSearchFilterV1Orientation;
 use \SDKRuntime\Attributes\{Format, NullableField, Range, Required, Wire};
 use \SDKRuntime\Models\DTO;
 
@@ -27,7 +26,7 @@ final class ApiSearchNewDevelopmentComparablesRequestV2 extends DTO
     public int $comparables_count;
 
     #[Required]
-    public ApiSearchNewDevelopmentComparablesRequestV2ComparablesTypes $comparables_types;
+    public ComparablesTypes $comparables_types;
 
     #[Range(min: 1.0, max: 3000.0)]
     public int $construction_year;
@@ -38,15 +37,15 @@ final class ApiSearchNewDevelopmentComparablesRequestV2 extends DTO
     #[Range(min: 1.0, max: 10000.0)]
     public int $days_on_market_to;
 
-    public ApiSearchNewDevelopmentComparablesRequestV2Directions $directions;
+    public Directions $directions;
 
-    public ApiSearchNewDevelopmentComparablesRequestV2EnergyRatings $energy_ratings;
+    public EnergyRatings $energy_ratings;
 
     public bool $exclude_outliers;
 
     public Integers $floor_number;
 
-    public ApiSearchNewDevelopmentComparablesRequestV2Floors $floors;
+    public Floors $floors;
 
     public bool $include_gap;
 
@@ -62,7 +61,7 @@ final class ApiSearchNewDevelopmentComparablesRequestV2 extends DTO
     #[Wire('operation')]
     public const string OPERATION = 'sale';
 
-    public ApiSearchNewDevelopmentComparablesRequestV2Orientation $orientation;
+    public ApiAlertsSearchFilterV1Orientation $orientation;
 
     #[Range(min: 20.0, max: 10000000.0)]
     public int $plot_area;
@@ -76,7 +75,7 @@ final class ApiSearchNewDevelopmentComparablesRequestV2 extends DTO
     #[Range(min: 5.0, max: 10000000.0)]
     public int $total_area;
 
-    public ApiSearchNewDevelopmentComparablesRequestV2Views $views;
+    public Views $views;
 
     public Strings $with_agencies;
 

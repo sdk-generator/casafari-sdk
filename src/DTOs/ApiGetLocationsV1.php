@@ -3,19 +3,20 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs;
 
-use \CasafariSDK\Collections\{ApiGetLocationsV1Coordinates, Strings};
-use \SDKRuntime\Attributes\Items;
+use \CasafariSDK\Collections\Strings;
+use \CasafariSDK\Collections\ApiGetLocationsV1\Coordinates;
+use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 
 final class ApiGetLocationsV1 extends DTO
 {
-    #[Items(min: 4)]
-    public ApiGetLocationsV1Coordinates $coordinates;
+    #[Length(min: 4)]
+    public Coordinates $coordinates;
 
     public string $lang;
 
     public string $name;
 
-    #[Items(max: 15)]
+    #[Length(max: 15)]
     public Strings $zip_codes;
 }

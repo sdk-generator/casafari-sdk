@@ -3,7 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\Tests;
 
+use \FilesystemIterator;
 use \PHPUnit\Framework\TestCase;
+use \RecursiveDirectoryIterator;
+use \RecursiveIteratorIterator;
 use \ReflectionClass;
 use \ReflectionMethod;
 
@@ -35,9 +38,15 @@ final class ContractOperationsTest extends TestCase
     public function testEveryRouteHasExactlyOnePublicStaticMethod(): void
     {
         $routes = [];
-        foreach (glob(__DIR__ . '/../src/Api/*.php') as $file) {
-            $api = new ReflectionClass('CasafariSDK\\Api\\' . basename($file, '.php'));
-            $lines = file($file);
+        $root = __DIR__ . '/../src/Api/';
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)) as $file) {
+            if ($file->getExtension() !== 'php') {
+                continue;
+            }
+
+            $relative = substr($file->getPathname(), strlen($root), -4);
+            $api = new ReflectionClass('CasafariSDK\\Api\\' . str_replace(DIRECTORY_SEPARATOR, '\\', $relative));
+            $lines = file($file->getPathname());
             foreach ($api->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
                 if ($method->class !== $api->name) {
                     continue;

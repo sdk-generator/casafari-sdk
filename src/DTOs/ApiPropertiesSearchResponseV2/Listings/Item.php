@@ -3,9 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs\ApiPropertiesSearchResponseV2\Listings;
 
-use \CasafariSDK\Collections\{ApiPropertiesSearchResponseV2ListingsItemCompanies, Strings};
+use \CasafariSDK\Collections\Strings;
+use \CasafariSDK\Collections\ApiPropertiesSearchResponseV2\Listings\Item\Companies;
 use \CasafariSDK\DTOs\ApiPropertiesSearchResponseV2\Listings\Item\ContactsInfo;
-use \CasafariSDK\Enums\ApiPropertiesSearchResponseV2\Listings\{ItemRentStatus, ItemSaleStatus};
+use \CasafariSDK\Enums\{ApiAlertDocumentsV1RentStatus, ApiAlertDocumentsV1SaleStatus};
 use \SDKRuntime\Attributes\{Format, NullableField, Required, ResponseOnly};
 use \SDKRuntime\Models\DTO;
 
@@ -33,7 +34,7 @@ final class Item extends DTO
     public ?float $commission;
 
     #[Required]
-    public ApiPropertiesSearchResponseV2ListingsItemCompanies $companies;
+    public Companies $companies;
 
     #[Required]
     public int $construction_year;
@@ -90,7 +91,7 @@ final class Item extends DTO
     public int $rent_price_base;
 
     #[Required]
-    public ItemRentStatus $rent_status;
+    public ApiAlertDocumentsV1RentStatus $rent_status;
 
     #[Required]
     public int $rooms;
@@ -105,7 +106,7 @@ final class Item extends DTO
     public int $sale_price_base;
 
     #[Required]
-    public ItemSaleStatus $sale_status;
+    public ApiAlertDocumentsV1SaleStatus $sale_status;
 
     #[Required]
     public string $source_name;

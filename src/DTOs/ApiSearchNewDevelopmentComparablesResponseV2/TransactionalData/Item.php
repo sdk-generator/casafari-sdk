@@ -3,9 +3,10 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs\ApiSearchNewDevelopmentComparablesResponseV2\TransactionalData;
 
-use \CasafariSDK\Collections\ApiSearchNewDevelopmentComparablesResponseV2TransactionalDataItemLocationsStructure;
+use \CasafariSDK\Collections\ApiSearchNewDevelopmentComparablesResponseV2\TransactionalData\Item\LocationsStructure;
 use \CasafariSDK\DTOs\ApiSearchNewDevelopmentComparablesResponseV2\TransactionalData\Item\{Coordinates, Location};
-use \CasafariSDK\Enums\ApiSearchNewDevelopmentComparablesResponseV2\TransactionalData\{ItemCountryCode, ItemType};
+use \CasafariSDK\Enums\ApiAlertDocumentsV1Type;
+use \CasafariSDK\Enums\ApiSearchComparablesResponseV2\TransactionalData\ItemCountryCode;
 use \SDKRuntime\Attributes\{Format, NullableField, Pattern, Required, ResponseOnly};
 use \SDKRuntime\Models\DTO;
 
@@ -51,7 +52,7 @@ final class Item extends DTO
     public ?int $location_id;
 
     #[Required]
-    public ApiSearchNewDevelopmentComparablesResponseV2TransactionalDataItemLocationsStructure $locations_structure;
+    public LocationsStructure $locations_structure;
 
     #[Required, NullableField]
     public ?float $plot_area;
@@ -81,7 +82,7 @@ final class Item extends DTO
     public ?float $total_area;
 
     #[Required]
-    public ItemType $type;
+    public ApiAlertDocumentsV1Type $type;
 
     #[Required, NullableField]
     public ?string $type_group;

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs\ApiLocationsV1\Locations;
 
-use \CasafariSDK\Collections\ApiLocationsV1LocationsItemLocationsStructure;
+use \CasafariSDK\Collections\ApiLocationsV1\Locations\Item\LocationsStructure;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -16,7 +16,7 @@ final class Item extends DTO
     public int $location_id;
 
     #[Required]
-    public ApiLocationsV1LocationsItemLocationsStructure $locations_structure;
+    public LocationsStructure $locations_structure;
 
     #[Required]
     public string $name;

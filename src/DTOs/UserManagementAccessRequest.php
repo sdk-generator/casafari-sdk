@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs;
 
-use \CasafariSDK\Collections\{StringMap, UserManagementAccessRequestHeaders, ValueMap};
+use \CasafariSDK\Collections\{StringMap, ValueMap};
+use \CasafariSDK\Collections\UserManagementAccessRequest\Headers;
 use \CasafariSDK\Enums\{UserManagementHTTPMethod, UserManagementServiceEnum};
 use \SDKRuntime\Attributes\{Format, Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
@@ -14,7 +15,7 @@ final class UserManagementAccessRequest extends DTO
     public string $endpoint_name;
 
     #[Required]
-    public UserManagementAccessRequestHeaders $headers;
+    public Headers $headers;
 
     #[Required]
     public UserManagementHTTPMethod $method;

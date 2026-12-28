@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs\ApiTypeAheadV1\Typeahead;
 
-use \CasafariSDK\Collections\ApiTypeAheadV1TypeaheadItemBreadcrumbs;
+use \CasafariSDK\Collections\ApiTypeAheadV1\Typeahead\Item\Breadcrumbs;
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -13,7 +13,7 @@ final class Item extends DTO
     public ?string $administrative_level;
 
     #[Required]
-    public ApiTypeAheadV1TypeaheadItemBreadcrumbs $breadcrumbs;
+    public Breadcrumbs $breadcrumbs;
 
     #[Required]
     public int $location_id;

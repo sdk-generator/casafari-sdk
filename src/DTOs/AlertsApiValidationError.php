@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CasafariSDK\DTOs;
 
 use \stdClass;
-use \CasafariSDK\Collections\AlertsApiValidationErrorLoc;
+use \CasafariSDK\Collections\AlertsApiValidationError\Loc;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -15,7 +15,7 @@ final class AlertsApiValidationError extends DTO
     public mixed $input;
 
     #[Required]
-    public AlertsApiValidationErrorLoc $loc;
+    public Loc $loc;
 
     #[Required]
     public string $msg;

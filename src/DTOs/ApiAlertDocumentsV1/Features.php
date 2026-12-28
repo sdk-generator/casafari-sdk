@@ -3,33 +3,34 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs\ApiAlertDocumentsV1;
 
-use \CasafariSDK\Collections\{
-    ApiAlertDocumentsV1FeaturesCharacteristics, ApiAlertDocumentsV1FeaturesDirections, ApiAlertDocumentsV1FeaturesViews
+use \CasafariSDK\Collections\ApiAlertDocumentsV1\Features\{Characteristics, Directions, Views};
+use \CasafariSDK\Enums\{
+    ApiAlertsSearchFilterV1Direction, ApiAlertsSearchFilterV1Floor, ApiAlertsSearchFilterV1Orientation,
+    ApiAlertsSearchFilterV1View
 };
-use \CasafariSDK\Enums\ApiAlertDocumentsV1\{FeaturesDirection, FeaturesFloor, FeaturesOrientation, FeaturesView};
 use \SDKRuntime\Attributes\{NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
 final class Features extends DTO
 {
     #[Required, NullableField]
-    public ?ApiAlertDocumentsV1FeaturesCharacteristics $characteristics;
+    public ?Characteristics $characteristics;
 
     #[Required, NullableField]
-    public ?FeaturesDirection $direction;
+    public ?ApiAlertsSearchFilterV1Direction $direction;
 
     #[Required, NullableField]
-    public ?ApiAlertDocumentsV1FeaturesDirections $directions;
+    public ?Directions $directions;
 
     #[Required, NullableField]
-    public ?FeaturesFloor $floor;
+    public ?ApiAlertsSearchFilterV1Floor $floor;
 
     #[Required, NullableField]
-    public ?FeaturesOrientation $orientation;
+    public ?ApiAlertsSearchFilterV1Orientation $orientation;
 
     #[Required, NullableField]
-    public ?FeaturesView $view;
+    public ?ApiAlertsSearchFilterV1View $view;
 
     #[Required, NullableField]
-    public ?ApiAlertDocumentsV1FeaturesViews $views;
+    public ?Views $views;
 }

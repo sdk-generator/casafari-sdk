@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs\ApiCreateSmartLinkRequestV1;
 
-use \CasafariSDK\Collections\ApiCreateSmartLinkRequestV1SettingsComponentsToInclude;
+use \CasafariSDK\Collections\ApiCreateSmartLinkRequestV1\Settings\ComponentsToInclude;
 use \CasafariSDK\Enums\ApiCreateSmartLinkRequestV1\SettingsLanguage;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
@@ -13,7 +13,7 @@ final class Settings extends DTO
     #[Length(max: 9)]
     public string $brand_color;
 
-    public ApiCreateSmartLinkRequestV1SettingsComponentsToInclude $components_to_include;
+    public ComponentsToInclude $components_to_include;
 
     public bool $is_hide_source;
 

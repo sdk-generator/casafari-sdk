@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CasafariSDK\DTOs;
 
-use \CasafariSDK\Collections\ApiLocationsTypeAheadFilterV1CountryCodes;
+use \CasafariSDK\Collections\ApiLocationsTypeAheadFilterV1\CountryCodes;
 use \CasafariSDK\Enums\ApiLocationsTypeAheadFilterV1Lang;
 use \SDKRuntime\Attributes\{Length, Range, Required};
 use \SDKRuntime\Models\DTO;
@@ -11,7 +11,7 @@ use \SDKRuntime\Models\DTO;
 final class ApiLocationsTypeAheadFilterV1 extends DTO
 {
     #[Required]
-    public ApiLocationsTypeAheadFilterV1CountryCodes $country_codes;
+    public CountryCodes $country_codes;
 
     public ApiLocationsTypeAheadFilterV1Lang $lang;
 
